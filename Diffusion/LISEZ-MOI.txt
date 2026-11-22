@@ -1,0 +1,41 @@
+GESTIONNAIRE ROMS — version 1.0
+
+Configuration requise
+  - Un Mac à puce Apple (M1 ou plus récent).
+  - macOS 15 ou plus récent.
+
+Installer
+  1. Glissez « Gestionnaire ROMS » dans le dossier Applications.
+  2. Éjectez ce disque.
+
+Premier lancement
+  L'application n'est pas signée par un développeur identifié auprès d'Apple.
+  Au premier lancement, macOS refuse donc de l'ouvrir et affiche un message.
+  C'est normal, et cela ne se produit qu'une fois.
+
+  1. Lancez l'application une première fois, puis fermez le message de macOS.
+  2. Ouvrez Réglages Système > Confidentialité et sécurité.
+  3. Descendez jusqu'à la section Sécurité : une ligne mentionne
+     « Gestionnaire ROMS ». Cliquez « Ouvrir quand même ».
+  4. Confirmez avec votre mot de passe ou Touch ID.
+
+  Les lancements suivants se font normalement.
+
+Aide
+  L'application embarque son aide : menu Aide > Aide de Gestionnaire ROMS.
+  Commencez par « Premiers pas ».
+
+Mise à jour
+  L'application ne se met pas à jour toute seule. Choisissez
+  Gestionnaire ROMS > Rechercher les mises à jour… pour savoir si une version
+  plus récente est publiée.
+
+Licence et code source
+  Gestionnaire ROMS est un logiciel libre, distribué sous la licence publique
+  générale GNU version 3 (fichier LICENCE.txt de ce disque), sans aucune
+  garantie. Son code source et les licences des composants tiers sont
+  disponibles à l'adresse :
+  https://github.com/AdaptedSoft/gestionnaire-roms
+
+  L'application ne fournit aucun jeu, aucun BIOS et aucun fichier protégé :
+  vous n'y gérez que les fichiers que vous possédez.

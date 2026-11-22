@@ -1,0 +1,41 @@
+GESTIONNAIRE ROMS — version 1.0
+
+Requirements
+  - A Mac with Apple silicon (M1 or later).
+  - macOS 15 or later.
+
+Installing
+  1. Drag "Gestionnaire ROMS" into the Applications folder.
+  2. Eject this disk.
+
+First launch
+  The application is not signed by a developer registered with Apple.
+  The first time you launch it, macOS therefore refuses to open it and shows
+  a message. This is expected and happens only once.
+
+  1. Launch the application once, then close the macOS message.
+  2. Open System Settings > Privacy & Security.
+  3. Scroll down to the Security section: a line mentions
+     "Gestionnaire ROMS". Click "Open Anyway".
+  4. Confirm with your password or Touch ID.
+
+  Later launches work normally.
+
+Help
+  The application includes its own help: Help > Gestionnaire ROMS Help.
+  Start with "Getting Started".
+
+Updating
+  The application never updates itself. Choose
+  Gestionnaire ROMS > Check for Updates… to see whether a newer version has
+  been published.
+
+Licence and source code
+  Gestionnaire ROMS is free software, distributed under the GNU General
+  Public License version 3 (file LICENCE.txt on this disk), without any
+  warranty. Its source code and the licences of third-party components are
+  available at:
+  https://github.com/AdaptedSoft/gestionnaire-roms
+
+  The application ships no game, no BIOS and no protected file: you only
+  manage files you own.

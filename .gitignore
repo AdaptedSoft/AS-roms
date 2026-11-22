@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcresult
+
+# Identifiants développeur (NF-11) : jamais dans le dépôt
+Config/Secrets.xcconfig
+
+# Jeu d'essai : aucune rom, aucun BIOS, aucun DAT protégé (CLAUDE.md)
+TestData/
+JeuEssai/
+*.zip
+*.7z
+*.rar
+*.chd
+*.iso
+*.cue
+*.gdi
+*.ccd
+*.nes
+*.sfc
+*.smc
+*.gba
+*.gb
+*.dat
+*.xml.gz

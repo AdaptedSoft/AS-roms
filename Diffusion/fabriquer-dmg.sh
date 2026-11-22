@@ -1,0 +1,59 @@
+#!/bin/zsh
+# Fabrique le fichier d'installation « Gestionnaire-ROMS-<version>.dmg » (non signé par Apple).
+#
+# 1. construit l'application en Release ;
+# 2. la copie hors du dossier du projet, sans les attributs que macOS pose dans un dossier synchronisé
+#    (ils font échouer le contrôle strict de la signature) ;
+# 3. contrôle la signature, puis l'absence de toute information personnelle ;
+# 4. assemble le disque : application, raccourci vers Applications, notices, licence ;
+# 5. vérifie le .dmg produit.
+#
+# Rien n'est fabriqué si un contrôle échoue. Usage : Diffusion/fabriquer-dmg.sh
+set -euo pipefail
+
+ROOT="${0:A:h:h}"
+cd "$ROOT"
+NAME="Gestionnaire ROMS"
+STAGE="$(mktemp -d "${TMPDIR:-/tmp}/gestionnaire-roms-dmg.XXXXXX")"
+trap 'rm -rf "$STAGE"' EXIT
+
+echo "== Construction (Release)"
+xcodebuild -project "$NAME.xcodeproj" -scheme "$NAME" -configuration Release \
+    -derivedDataPath build/DerivedData -destination 'platform=macOS' build 2>&1 \
+    | grep -E "error:|\*\* BUILD" || true
+BUILT="build/DerivedData/Build/Products/Release/$NAME.app"
+[[ -d "$BUILT" ]] || { echo "Application introuvable : construction échouée."; exit 1; }
+VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$BUILT/Contents/Info.plist")"
+
+echo "== Copie propre"
+mkdir "$STAGE/disque"
+ditto --noextattr --norsrc "$BUILT" "$STAGE/disque/$NAME.app"
+codesign --verify --deep --strict "$STAGE/disque/$NAME.app"
+echo "Signature : valide (contrôle strict)"
+
+echo "== Contrôle de confidentialité"
+python3 Diffusion/controle-confidentialite.py "$STAGE/disque"
+
+echo "== Assemblage du disque"
+ln -s /Applications "$STAGE/disque/Applications"
+cp Diffusion/LISEZ-MOI.txt Diffusion/READ-ME.txt "$STAGE/disque/"
+cp LICENSE "$STAGE/disque/LICENCE.txt"
+mkdir -p build/diffusion
+DMG="build/diffusion/Gestionnaire-ROMS-$VERSION.dmg"
+hdiutil create -quiet -volname "$NAME $VERSION" -srcfolder "$STAGE/disque" -fs HFS+ -format UDZO -ov "$DMG"
+
+echo "== Vérification du .dmg"
+hdiutil verify -quiet "$DMG"
+MOUNT="$STAGE/monte"
+mkdir "$MOUNT"
+hdiutil attach -quiet -nobrowse -readonly -mountpoint "$MOUNT" "$DMG"
+{
+    ls -1 "$MOUNT"
+    codesign --verify --deep --strict "$MOUNT/$NAME.app" && echo "Signature dans le .dmg : valide"
+    python3 Diffusion/controle-confidentialite.py "$MOUNT"
+} || { hdiutil detach -quiet "$MOUNT"; exit 1; }
+hdiutil detach -quiet "$MOUNT"
+
+echo "== Terminé"
+echo "$DMG ($(du -h "$DMG" | cut -f1 | tr -d ' ')), version $VERSION"
+shasum -a 256 "$DMG" | cut -d' ' -f1

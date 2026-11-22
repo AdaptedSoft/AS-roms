@@ -1,0 +1,15 @@
+// Réglages partagés de la cible application.
+// Les identifiants développeur ScreenScraper (NF-11) viennent de Secrets.xcconfig,
+// fichier local exclu de Git. Copier Secrets.example.xcconfig vers Secrets.xcconfig
+// et y saisir ses propres identifiants. Sans ce fichier, les valeurs restent vides.
+SCREENSCRAPER_DEV_ID =
+SCREENSCRAPER_DEV_PASSWORD =
+
+// Version diffusée (Release) : les symboles de débogage sont retirés du programme. Sans cela, il
+// garde le chemin complet de chaque fichier source sur le Mac qui l'a construit (dossier personnel
+// compris). Les symboles restent disponibles à part, dans le fichier .dSYM, qui n'est pas diffusé.
+DEPLOYMENT_POSTPROCESSING[config=Release] = YES
+STRIP_INSTALLED_PRODUCT[config=Release] = YES
+STRIP_STYLE[config=Release] = non-global
+
+#include? "Secrets.xcconfig"
