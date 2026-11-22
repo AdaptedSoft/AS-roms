@@ -33,7 +33,7 @@ It ships no game, no BIOS and no DAT file: you only manage files you already own
 
 ## Installing
 
-1. Download the `.dmg` file from the [releases page](https://github.com/AdaptedSoft/gestionnaire-roms/releases).
+1. Download the `.dmg` file from the [releases page](https://github.com/AdaptedSoft/AS-roms/releases).
 2. Open it and drag "Gestionnaire ROMS" into the Applications folder.
 3. Eject the disk image.
 
@@ -73,7 +73,7 @@ ScreenScraper also requires developer credentials specific to the application. T
 You need Xcode 16 or later.
 
 ```bash
-git clone https://github.com/AdaptedSoft/gestionnaire-roms.git
+git clone https://github.com/AdaptedSoft/AS-roms.git
 ```
 
 Open `Gestionnaire ROMS.xcodeproj` and build the "Gestionnaire ROMS" scheme. The business logic lives in the local Swift package `RomCore`, which has its own tests:
