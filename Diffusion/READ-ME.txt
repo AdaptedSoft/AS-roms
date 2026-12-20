@@ -35,7 +35,7 @@ Licence and source code
   Public License version 3 (file LICENCE.txt on this disk), without any
   warranty. Its source code and the licences of third-party components are
   available at:
-  https://github.com/AdaptedSoft/gestionnaire-roms
+  https://github.com/AdaptedSoft/AS-roms
 
   The application ships no game, no BIOS and no protected file: you only
   manage files you own.

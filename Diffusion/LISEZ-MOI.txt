@@ -35,7 +35,7 @@ Licence et code source
   générale GNU version 3 (fichier LICENCE.txt de ce disque), sans aucune
   garantie. Son code source et les licences des composants tiers sont
   disponibles à l'adresse :
-  https://github.com/AdaptedSoft/gestionnaire-roms
+  https://github.com/AdaptedSoft/AS-roms
 
   L'application ne fournit aucun jeu, aucun BIOS et aucun fichier protégé :
   vous n'y gérez que les fichiers que vous possédez.

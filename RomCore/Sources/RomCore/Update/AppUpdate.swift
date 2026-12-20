@@ -52,7 +52,7 @@ public struct UpdateSource: Sendable, Equatable {
 
     /// Dépôt de publication de l'application (« compte/dépôt »). Tant qu'aucune version n'y est
     /// publiée, GitHub répond « introuvable » et la recherche affiche « aucune version publiée ».
-    public static let application = UpdateSource(path: "AdaptedSoft/gestionnaire-roms")
+    public static let application = UpdateSource(path: "AdaptedSoft/AS-roms")
 
     public static let apiHost = "api.github.com"
     public static let pageHost = "github.com"
