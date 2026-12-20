@@ -4,7 +4,7 @@
 # 1. construit l'application en Release ;
 # 2. la copie hors du dossier du projet, sans les attributs que macOS pose dans un dossier synchronisé
 #    (ils font échouer le contrôle strict de la signature) ;
-# 3. contrôle la signature, puis l'absence de toute information personnelle ;
+# 3. contrôle la signature, l'absence d'identifiant développeur, puis de toute information personnelle ;
 # 4. assemble le disque : application, raccourci vers Applications, notices, licence ;
 # 5. vérifie le .dmg produit.
 #
@@ -24,6 +24,20 @@ xcodebuild -project "$NAME.xcodeproj" -scheme "$NAME" -configuration Release \
 BUILT="build/DerivedData/Build/Products/Release/$NAME.app"
 [[ -d "$BUILT" ]] || { echo "Application introuvable : construction échouée."; exit 1; }
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$BUILT/Contents/Info.plist")"
+
+echo "== Identifiants développeur"
+# Une version diffusée ne doit contenir aucun identifiant développeur ScreenScraper : ils seraient
+# lisibles en clair dans Info.plist. Ils y arrivent si Config/Secrets.xcconfig existe au moment de
+# la construction. Les valeurs ne sont jamais affichées.
+for KEY in ScreenScraperDevID ScreenScraperDevPassword; do
+    VALUE="$(/usr/libexec/PlistBuddy -c "Print :$KEY" "$BUILT/Contents/Info.plist" 2>/dev/null || true)"
+    if [[ -n "${VALUE//[[:space:]]/}" ]]; then
+        echo "Refus : l'application contient l'identifiant développeur ScreenScraper ($KEY)."
+        echo "Renommez Config/Secrets.xcconfig (par exemple en Secrets.xcconfig.off), puis relancez ce script."
+        exit 1
+    fi
+done
+echo "Aucun identifiant développeur dans l'application"
 
 echo "== Copie propre"
 mkdir "$STAGE/disque"

@@ -33,7 +33,7 @@ Elle ne fournit aucun jeu, aucun BIOS et aucun fichier DAT : vous n'y gérez que
 
 ## Installation
 
-1. Téléchargez le fichier `.dmg` depuis la [page des versions](https://github.com/AdaptedSoft/gestionnaire-roms/releases).
+1. Téléchargez le fichier `.dmg` depuis la [page des versions](https://github.com/AdaptedSoft/AS-roms/releases).
 2. Ouvrez-le et glissez « Gestionnaire ROMS » dans le dossier Applications.
 3. Éjectez le disque du `.dmg`.
 
@@ -73,7 +73,7 @@ ScreenScraper exige en plus des identifiants développeur propres à l'applicati
 Il faut Xcode 16 ou plus récent.
 
 ```bash
-git clone https://github.com/AdaptedSoft/gestionnaire-roms.git
+git clone https://github.com/AdaptedSoft/AS-roms.git
 ```
 
 Ouvrez `Gestionnaire ROMS.xcodeproj` et construisez le schéma « Gestionnaire ROMS ». La logique métier est dans le paquet Swift local `RomCore`, qui a ses propres tests :

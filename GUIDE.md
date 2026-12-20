@@ -4,7 +4,7 @@ Ce document explique, pour quiconque découvre le projet, comment l'application 
 
 ## À quoi sert l'application
 
-Gestionnaire ROMS est une application macOS native (Apple Silicon, macOS 15 ou plus récent) qui analyse une collection de roms d'émulateurs, la compare à des fichiers de référence (DAT), aide à choisir quoi garder, puis produit un dossier propre, prêt pour un frontend comme RetroBat. Les lots 0 à 3 sont livrés : socle, analyse, disques et BIOS, sélection. Les lots 4 à 7 (sortie et consolidation, arcade, images, recette) restent à faire.
+Gestionnaire ROMS est une application macOS native (Apple Silicon, macOS 15 ou plus récent) qui analyse une collection de roms d'émulateurs, la compare à des fichiers de référence (DAT), aide à choisir quoi garder, puis produit un dossier propre, prêt pour un frontend comme RetroBat. Les lots 0 à 6 sont livrés : socle, analyse, disques et BIOS, sélection, sortie et consolidation, arcade, images.
 
 ## Principes qui ne changent jamais
 
@@ -48,7 +48,7 @@ Revenir à une étape précédente ne perd rien : les étapes suivantes passent 
 
 ### 1. Sources
 
-Deux cadres : les dossiers de roms et, séparément, les dossiers de BIOS. On ajoute un dossier par bouton ou en le glissant dans le cadre. Quand plusieurs dossiers portent le même nom (par exemple trois dossiers « nes » rangés dans des dossiers parents différents), chacun est nommé par le bout de chemin qui le distingue, comme « ROMS_old/nes », partout dans l'application ; le chemin complet s'affiche sous le nom et en info-bulle. L'accès aux dossiers est mémorisé entre deux lancements (bac à sable macOS). Les dossiers d'images locales arriveront au lot 6.
+Deux cadres : les dossiers de roms et, séparément, les dossiers de BIOS. On ajoute un dossier par bouton ou en le glissant dans le cadre. Quand plusieurs dossiers portent le même nom (par exemple trois dossiers « nes » rangés dans des dossiers parents différents), chacun est nommé par le bout de chemin qui le distingue, comme « ROMS_old/nes », partout dans l'application ; le chemin complet s'affiche sous le nom et en info-bulle. L'accès aux dossiers est mémorisé entre deux lancements (bac à sable macOS). Les dossiers d'images locales se désignent à part (voir ci-dessous).
 
 **Dossiers d'images (lot 6).** Les dossiers « images » et « videos » présents dans chaque source (disposition RetroBat / Batocera) sont pris en compte sans rien faire. Tout autre dossier d'images se désigne dans le cadre « Dossiers d'images » : dossier ES-DE (`ES-DE/downloaded_media/<système>`), sortie de Skraper, packs Progetto-Snaps (.zip lus sans extraction). Ces dossiers sont lus seulement, jamais modifiés.
 
@@ -220,7 +220,7 @@ L'application ne se met pas à jour toute seule et ne cherche jamais seule une n
 
 Chaque recherche est inscrite au journal (« Recherche de mise à jour »).
 
-**Tant qu'aucune version n'est publiée**, la commande interroge la page du projet (`AdaptedSoft/gestionnaire-roms` sur GitHub), qui répond qu'il n'y a rien, et l'application affiche « Aucune version publiée pour l'instant ».
+**Tant qu'aucune version n'est publiée**, la commande interroge la page du projet (`AdaptedSoft/AS-roms` sur GitHub), qui répond qu'il n'y a rien, et l'application affiche « Aucune version publiée pour l'instant ».
 
 ## L'aide intégrée
 
@@ -263,7 +263,7 @@ L'application est distribuée sous la forme d'un fichier d'installation `.dmg`, 
 
 Le fichier est écrit dans `build/diffusion/`, qui n'est pas suivi par Git.
 
-**Ce que contient une version publiée.** Aucun identifiant développeur ScreenScraper : les images viennent des dossiers de l'utilisateur et de libretro-thumbnails. Aucun jeu, aucun BIOS, aucun DAT.
+**Ce que contient une version publiée.** Aucun identifiant développeur ScreenScraper : le script refuse de fabriquer le `.dmg` si l'application construite en contient (fichier `Config/Secrets.xcconfig` présent au moment de la construction) ; les images viennent des dossiers de l'utilisateur et de libretro-thumbnails. Aucun jeu, aucun BIOS, aucun DAT.
 
 ## Limites connues
 
