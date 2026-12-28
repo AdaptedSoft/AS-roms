@@ -51,3 +51,32 @@ struct JournalTests {
         #expect(LogStore.filter(entries, text: "   ").count == 3)
     }
 }
+
+@Suite("Entretien des données de l'application")
+struct UpkeepTests {
+    @Test("Journal trop gros : les entrées anciennes vont dans l'archive, aucune n'est perdue")
+    func journalArchive() throws {
+        let store = LogStore(fileURL: try TestFixtures.makeTempDirectory().appendingPathComponent("journal.jsonl"))
+        for index in 0..<30 { try store.append(LogEntry(action: .projectSaved, details: "\(index)")) }
+        #expect(try !store.archiveOldEntries(above: 1_000_000, keeping: 10))
+        #expect(try store.archiveOldEntries(above: 100, keeping: 10))
+        #expect(try store.readAll().map(\.details) == (20..<30).map(String.init))
+        for index in 30..<35 { try store.append(LogEntry(action: .projectSaved, details: "\(index)")) }
+        #expect(try store.archiveOldEntries(above: 100, keeping: 10))
+        #expect(try LogStore(fileURL: store.archiveURL).readAll().map(\.details) == (0..<25).map(String.init))
+    }
+
+    @Test("Cache des empreintes : fichiers disparus retirés, disque débranché conservé")
+    func cacheCleaning() throws {
+        let root = try TestFixtures.makeTempDirectory()
+        let present = root.appendingPathComponent("a.nes").path
+        try Data([1]).write(to: URL(fileURLWithPath: present))
+        func record(_ path: String) -> HashCache.Record { .init(path: path, size: 1, modified: 0, level: .quick, container: .file, roms: []) }
+        let url = root.appendingPathComponent("cache.json")
+        let unplugged = "/Volumes/absent-\(UUID().uuidString)"
+        try HashCache.update(at: url, adding: [record(present), record(root.path + "/parti.nes"), record(unplugged + "/b.nes")], cleaning: [])
+        #expect(HashCache.load(from: url).count == 3)
+        try HashCache.update(at: url, adding: [], cleaning: [root.path, unplugged])
+        #expect(Set(HashCache.load(from: url).records.keys) == [present, unplugged + "/b.nes"])
+    }
+}

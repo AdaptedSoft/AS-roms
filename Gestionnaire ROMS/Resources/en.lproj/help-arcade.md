@@ -14,7 +14,7 @@ Finally, each emulator expects its own version of the sets.
 
 ## The right DAT {#dat}
 
-Take the DAT of the emulator you really use to play: MAME, MAME 2003-Plus or FBNeo. The [2. Reference](help:reference#arcade) page explains how to get it.
+Take the DAT of the emulator you really use to play: MAME, MAME 2003-Plus or FBNeo. The [2. Catalog (DAT)](help:reference#arcade) page explains how to get it.
 
 ## Analysis: the Sets tab {#sets}
 
@@ -50,17 +50,17 @@ Before applying a list, the assistant shows the games of the list that your coll
 
 The “one version per game” rule prefers the parent set to its clones, for the same region.
 
-## Output: the Arcade sets section {#sortie}
+## Destination: the Arcade sets section {#sortie}
 
 **Set layout** decides what each archive holds:
 
 | Layout | Content of the archives |
 | --- | --- |
-| **Non-merged (recommended)** | Each game is self-contained: its archive holds all its files, including those of the parent. |
-| **Split** | A clone's archive only holds its own files. The parent's archive is exported with it. |
-| **Merged** | Selected clones are stored inside their parent's archive. |
+| **Self-contained (non-merged), recommended** | Each game is self-contained: its archive holds all its files, including those of the parent. |
+| **Separate (split)** | A clone's archive only holds its own files. The parent's archive is exported with it. |
+| **Grouped (merged)** | Selected clones are stored inside their parent's archive. |
 
-**Complete sets only** does not export a game that lacks a file, a disc or a device. The simulation lists the games left out for this reason.
+**Complete games only** does not export a game that lacks a file, a disc or a device. The simulation lists the games left out for this reason.
 
 Each archive is rebuilt from the DAT: files are taken wherever they are in your folders, stored under their official name, then verified.
 

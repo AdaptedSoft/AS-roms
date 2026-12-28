@@ -7,6 +7,10 @@ struct BiosTests {
     @Test("Table : systèmes retrouvés d'après le nom du DAT")
     func catalog() {
         #expect(BiosCatalog.system(forDatName: "Sony - PlayStation") == "Sony - PlayStation")
+        #expect(BiosCatalog.system(forDatName: "Sony - PlayStation - Datfile (10853)") == "Sony - PlayStation")
+        // Une autre console, pas une précision du nom (audit, I10).
+        #expect(BiosCatalog.system(forDatName: "Sony - PlayStation 2") != "Sony - PlayStation")
+        #expect(BiosCatalog.system(forDatName: "Sony - PlayStation Portable") != "Sony - PlayStation")
         #expect(BiosCatalog.system(forDatName: "Sega - Saturn") == "Sega - Saturn")
         #expect(BiosCatalog.system(forDatName: "Nintendo - Game Boy Color") == "Nintendo - Game Boy Color")
         #expect(BiosCatalog.system(forDatName: "Nintendo - Game Boy Advance (Parent-Clone)") == "Nintendo - Game Boy Advance")

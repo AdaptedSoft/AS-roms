@@ -129,6 +129,33 @@ struct OneGameTests {
         #expect(result.decision(for: "Beta (Japan)")?.reasons == [.alwaysExcluded])
     }
 
+    @Test("F-05 : tout décocher écarte aussi les autres versions, puis cocher quelques jeux ne garde qu'eux")
+    func uncheckAllThenCheckSome() {
+        var rules = OneGameRules()
+        rules.apply(.europe)
+        let start = settings(rules)
+        let all = Set(alphaFamily.map(\.name))
+        let none = start.settingIncluded(false, games: all, entries: alphaFamily)
+        #expect(kept(SelectionEngine.compute(entries: alphaFamily, settings: none)).isEmpty)
+
+        let one = none.settingIncluded(true, games: ["Alpha (Japan)"], entries: alphaFamily)
+        #expect(kept(SelectionEngine.compute(entries: alphaFamily, settings: one)) == ["Alpha (Japan)"])
+
+        let everything = none.settingIncluded(true, games: all, entries: alphaFamily)
+        #expect(Set(kept(SelectionEngine.compute(entries: alphaFamily, settings: everything))) == all)
+    }
+
+    @Test("F-05 : décocher puis recocher un jeu gardé par les règles ne laisse pas d'exception")
+    func recheckRestoresRules() {
+        var rules = OneGameRules()
+        rules.apply(.europe)
+        let start = settings(rules)
+        let off = start.settingIncluded(false, games: ["Alpha (Europe)"], entries: alphaFamily)
+        #expect(off.oneGame.alwaysExclude == ["Alpha (Europe)"])
+        #expect(off.settingIncluded(true, games: ["Alpha (Europe)"], entries: alphaFamily) == start)
+        #expect(start.settingIncluded(false, games: ["Absent"], entries: alphaFamily) == start)
+    }
+
     @Test("Réglages enregistrés avec le projet, et projets antérieurs sans règles : France par défaut")
     func persistence() throws {
         var rules = OneGameRules()

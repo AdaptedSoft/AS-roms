@@ -14,7 +14,7 @@ Enfin, chaque émulateur attend sa propre version des sets.
 
 ## Le bon DAT {#dat}
 
-Prenez le DAT de l'émulateur que vous utilisez vraiment pour jouer : MAME, MAME 2003-Plus ou FBNeo. La page [2. Référence](help:reference#arcade) explique comment l'obtenir.
+Prenez le DAT de l'émulateur que vous utilisez vraiment pour jouer : MAME, MAME 2003-Plus ou FBNeo. La page [2. Catalogue (DAT)](help:reference#arcade) explique comment l'obtenir.
 
 ## Analyse : l'onglet Sets {#sets}
 
@@ -50,17 +50,17 @@ Avant d'appliquer une liste, l'assistant montre les jeux de la liste qui manquen
 
 La règle « une version par jeu » préfère le set parent à ses clones, à région égale.
 
-## Sortie : la section Sets arcade {#sortie}
+## Destination : la section Sets arcade {#sortie}
 
 **Organisation** décide de ce que contient chaque archive :
 
 | Organisation | Contenu des archives |
 | --- | --- |
-| **Non-merged (recommandé)** | Chaque jeu est autonome : son archive contient tous ses fichiers, ceux du parent compris. |
-| **Split** | L'archive d'un clone ne contient que ses fichiers propres. L'archive du parent est exportée avec lui. |
-| **Merged** | Les clones retenus sont rangés dans l'archive de leur parent. |
+| **Autonome (non-merged), recommandé** | Chaque jeu est autonome : son archive contient tous ses fichiers, ceux du parent compris. |
+| **Séparé (split)** | L'archive d'un clone ne contient que ses fichiers propres. L'archive du parent est exportée avec lui. |
+| **Regroupé (merged)** | Les clones retenus sont rangés dans l'archive de leur parent. |
 
-**Sets complets uniquement** n'exporte pas un jeu auquel il manque un fichier, un disque ou un périphérique. La simulation liste les jeux écartés pour cette raison.
+**Seulement les jeux complets** n'exporte pas un jeu auquel il manque un fichier, un disque ou un périphérique. La simulation liste les jeux écartés pour cette raison.
 
 Chaque archive est reconstruite d'après le DAT : les fichiers sont pris là où ils se trouvent dans vos dossiers, rangés sous leur nom officiel, puis vérifiés.
 

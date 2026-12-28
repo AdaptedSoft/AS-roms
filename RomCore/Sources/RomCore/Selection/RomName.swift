@@ -52,12 +52,35 @@ public struct ParsedName: Codable, Sendable, Equatable, Hashable {
 
     private static let genreKeywords: [GameGenre: [String]] = [
         .cards: ["card game", "cards", "poker", "blackjack", "solitaire", "trump", "hanafuda", "koi-koi", "daifugou"],
-        .mahjong: ["mahjong", "mah-jong", "mahjongg", "jong"],
-        .casino: ["casino", "slot machine", "slots", "roulette", "keno", "bingo"],
+        .mahjong: ["mahjong", "mah-jong", "jong"],
+        .casino: ["casino", "trump castle", "slot machine", "slots", "roulette", "keno", "bingo"],
         .quiz: ["quiz", "trivia", "jeopardy", "wheel of fortune", "millionaire"],
         .pachinko: ["pachinko", "pachi-slot", "pachislot", "pachislo"],
-        .board: ["shogi", "igo", " go ", "othello", "reversi", "chess", "backgammon", "sugoroku", "monopoly", "checkers"],
+        .board: ["shogi", "igo", "othello", "reversi", "chess", "backgammon", "sugoroku", "monopoly", "checkers"],
     ]
+
+    /// Mots assez particuliers pour être reconnus à l'intérieur d'un mot composé (« Pachinkoland »).
+    private static let distinctiveKeywords: Set<String> = [
+        "mahjong", "mah-jong", "pachinko", "pachi-slot", "pachislo", "pachislot", "hanafuda", "koi-koi", "blackjack", "backgammon", "sugoroku",
+    ]
+    /// Noms propres où « Trump » n'est pas le jeu de cartes.
+    private static let cardExceptions = ["trump castle", "donald trump"]
+
+    /// Mot ou groupe de mots entier, pluriel accepté : « igo » n'est pas dans « Amigo ».
+    private static func contains(_ keyword: String, in title: String) -> Bool {
+        if distinctiveKeywords.contains(keyword) { return title.contains(keyword) }
+        var search = title.startIndex..<title.endIndex
+        while let range = title.range(of: keyword, range: search) {
+            let before = range.lowerBound == title.startIndex ? nil : title[title.index(before: range.lowerBound)]
+            var rest = title[range.upperBound...]
+            if rest.first == "s" { rest = rest.dropFirst() }
+            let startsWord = !(before.map { $0.isLetter || $0.isNumber } ?? false)
+            let endsWord = !(rest.first.map { $0.isLetter || $0.isNumber } ?? false)
+            if startsWord, endsWord { return true }
+            search = range.upperBound..<title.endIndex
+        }
+        return false
+    }
 
     /// Décompose « Titre (Région) (Langues) (Rev 1) (Beta) [b] ».
     public static func parse(_ name: String) -> ParsedName {
@@ -73,7 +96,7 @@ public struct ParsedName: Codable, Sendable, Equatable, Hashable {
         // Crochets : [b] mauvais dump, [!] vérifié (GoodTools / TOSEC)
         var bracketTags: [String] = []
         base = extract(from: base, open: "[", close: "]") { bracketTags.append($0) }
-        if bracketTags.contains(where: { $0.lowercased().hasPrefix("b") }) { isBadDump = true }
+        if bracketTags.contains(where: isBadDumpTag) { isBadDump = true }
         var groups: [String] = []
         let title = extract(from: base, open: "(", close: ")") { groups.append($0) }.trimmingCharacters(in: .whitespaces)
 
@@ -216,10 +239,16 @@ public struct ParsedName: Codable, Sendable, Equatable, Hashable {
         return first.isUppercase && second.isLowercase
     }
 
+    /// « [b] », « [b1] » ; pas « [BIOS] ».
+    private static func isBadDumpTag(_ tag: String) -> Bool {
+        tag.first?.lowercased() == "b" && tag.dropFirst().allSatisfy(\.isNumber)
+    }
+
     private static func genres(in title: String) -> Set<GameGenre> {
-        let haystack = " " + title.lowercased() + " "
+        let lower = title.lowercased()
+        let withoutNames = cardExceptions.reduce(lower) { $0.replacingOccurrences(of: $1, with: "") }
         var result = Set<GameGenre>()
-        for (genre, keywords) in genreKeywords where keywords.contains(where: { haystack.contains($0) }) {
+        for (genre, keywords) in genreKeywords where keywords.contains(where: { contains($0, in: genre == .cards ? withoutNames : lower) }) {
             result.insert(genre)
         }
         return result

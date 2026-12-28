@@ -58,6 +58,9 @@ public enum ArcadeCopyPlanner {
     ) -> CopyPlan? {
         guard let target = settings.targetPath else { return nil }
         let source = dat.source
+        if settings.profile.isDevice, settings.profile.arcadeSystemFolder(for: source) == nil {
+            return CopyPlan(targetPath: target, systemFolder: "", items: [], warnings: [.systemNotSupported], settings: settings)
+        }
         let systemFolder = settings.profile.arcadeSystemFolder(for: source) ?? ""
         let base = [settings.profile.romsRoot, systemFolder].filter { !$0.isEmpty }.joined(separator: "/")
         let prefix = base.isEmpty ? "" : base + "/"
@@ -70,6 +73,7 @@ public enum ArcadeCopyPlanner {
 
         var items: [String: PlannedItem] = [:]
         var skipped: [String] = []
+        var notCopied: [String] = []
         var exportedAuxiliary = Set<String>()
 
         func status(_ destination: String, size: Int64) -> PlannedStatus {
@@ -117,8 +121,17 @@ public enum ArcadeCopyPlanner {
             return (item, missing)
         }
 
-        func add(_ item: PlannedItem) {
-            if let existing = items[item.destination] {
+        func add(_ planned: PlannedItem) {
+            let item = settings.profile.adapted(planned) { status($0, size: planned.size) }
+            let key = CopyPlanner.collisionKey(item.destination)
+            if let existing = items[key] {
+                guard existing.action == .compress, item.action == .compress else {
+                    // Deux fichiers différents pour une même place : le premier est gardé, l'autre est signalé.
+                    if existing.sourcePath != item.sourcePath {
+                        notCopied.append((item.gameName ?? (item.sourcePath as NSString).lastPathComponent) + " (" + (item.destination as NSString).lastPathComponent + ")")
+                    }
+                    return
+                }
                 // Même archive (set merged) : les membres s'ajoutent, un nom d'entrée n'apparaît qu'une fois.
                 var merged = existing
                 for member in item.members where !merged.members.contains(where: { $0.name == member.name }) {
@@ -128,9 +141,9 @@ public enum ArcadeCopyPlanner {
                 merged.size = merged.members.reduce(0) { $0 + $1.size }
                 merged.status = status(merged.destination, size: merged.size)
                 for note in item.notes where !merged.notes.contains(note) { merged.notes.append(note) }
-                items[item.destination] = merged
+                items[key] = merged
             } else {
-                items[item.destination] = item
+                items[key] = item
             }
         }
 
@@ -170,6 +183,8 @@ public enum ArcadeCopyPlanner {
                     complete = false
                 }
             }
+            // MiSTer reproduit les cartes d'arcade : ni disques .chd ni samples.
+            if settings.profile == .mister { return complete }
             // Disques .chd, rangés dans le dossier du set propriétaire.
             for disk in game.disks where disk.status != .nodump && !disk.isOptional {
                 let owner: (set: String, romName: String) = disk.isMerged ? ArcadeAnalyzer.owner(of: disk, in: game, games: games) : (game.name, disk.name)
@@ -228,7 +243,7 @@ public enum ArcadeCopyPlanner {
             if let parentItem { add(parentItem) }
             if !addAuxiliary(for: game), settings.arcade.completeSetsOnly {
                 // Les dépendances manquantes rendent le set inexportable : retrait.
-                items[destination] = nil
+                items[CopyPlanner.collisionKey(destination)] = nil
                 skipped.append(game.name)
             }
         }
@@ -244,6 +259,8 @@ public enum ArcadeCopyPlanner {
         }
 
         let sorted = items.values.sorted { $0.destination < $1.destination }
-        return CopyPlan(targetPath: target, systemFolder: systemFolder, items: sorted, warnings: [], settings: settings, skippedSets: skipped.sorted())
+        var plan = CopyPlan(targetPath: target, systemFolder: systemFolder, items: sorted, warnings: [], settings: settings, skippedSets: skipped.sorted())
+        plan.notCopied = notCopied.sorted()
+        return plan
     }
 }

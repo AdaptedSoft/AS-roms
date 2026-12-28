@@ -18,7 +18,7 @@ Une courte signature calculée à partir du contenu d'un fichier (CRC, MD5, SHA-
 
 ### Dump {#dump}
 
-Le résultat de la copie d'un jeu depuis son support d'origine. Un dump « vérifié » a été confirmé par plusieurs copies indépendantes. Un « mauvais dump » est une copie défectueuse.
+Le résultat de la copie d'un jeu depuis son support d'origine. Une « copie de référence vérifiée » a été confirmée par plusieurs copies indépendantes. Une « copie défectueuse » (en anglais, « bad dump ») est une copie défectueuse.
 
 ### BIOS {#bios}
 
@@ -90,15 +90,15 @@ Des enregistrements sonores qui remplacent, pour quelques vieux jeux, des sons q
 
 Trois façons de ranger les jeux d'arcade. **Non-merged** : chaque archive contient tout ce qu'il faut à son jeu. **Split** : l'archive d'un clone ne contient que ses fichiers propres, et a besoin de celle du parent. **Merged** : les clones sont rangés dans l'archive du parent.
 
-## La sortie {#sortie}
+## La destination {#sortie}
 
 ### Frontend {#frontend}
 
 Le programme qui présente votre collection à l'écran et lance les jeux : RetroBat, Batocera, ES-DE…
 
-### Profil {#profile}
+### Appareil ou logiciel de jeu {#profile}
 
-Le réglage qui range les jeux, les BIOS et les images comme un frontend donné les attend.
+Aussi appelé profil : le réglage qui range les jeux, les BIOS et les images comme un frontend donné les attend.
 
 ### Dossier cible {#target}
 
@@ -108,9 +108,9 @@ Le dossier que vous choisissez pour recevoir la collection triée. C'est le seul
 
 La liste, fichier par fichier, de ce qui serait écrit dans le dossier cible. Elle n'écrit rien.
 
-### Consolidation {#consolidation}
+### Copie {#consolidation}
 
-La copie réelle des jeux retenus vers le dossier cible, avec vérification de chaque fichier.
+L'écriture réelle des jeux retenus vers le dossier cible, avec vérification de chaque fichier.
 
 ### TorrentZip {#torrentzip}
 

@@ -13,6 +13,12 @@ public struct BiosEntry: Codable, Sendable, Equatable, Hashable, Identifiable {
 
     public var id: String { system + "/" + fileName }
 
+    /// Description dans la langue de l'application : la table est écrite en français.
+    public var localizedDescription: String {
+        [("BIOS PlayStation extrait de la PSP (toutes régions)", "bios.psp"), ("Japon", "bios.japan"), ("réglages", "bios.settings")]
+            .reduce(description) { $0.replacingOccurrences(of: $1.0, with: CoreText.text($1.1)) }
+    }
+
     public init(system: String, fileName: String, description: String, md5: String?, required: Bool = true) {
         self.system = system
         self.fileName = fileName
@@ -73,7 +79,13 @@ public enum BiosCatalog {
 
     /// Système correspondant à un nom de DAT (préfixe le plus long), ex. « Sega - Saturn » pour « Sega - Saturn ».
     public static func system(forDatName name: String) -> String? {
-        systems.filter { name.hasPrefix($0) }.max { $0.count < $1.count }
+        // Après le nom du système, seulement une précision : « (Parent-Clone) » ou « - … ». Sinon c'est une autre
+        // console : « Sony - PlayStation 2 » n'est pas « Sony - PlayStation ».
+        systems.filter { system in
+            guard name.hasPrefix(system) else { return false }
+            let rest = name.dropFirst(system.count)
+            return rest.isEmpty || rest.hasPrefix(" (") || rest.hasPrefix(" - ")
+        }.max { $0.count < $1.count }
     }
 
     public static func entries(forSystem system: String) -> [BiosEntry] {
@@ -96,6 +108,18 @@ public struct BiosStatus: Codable, Identifiable, Sendable, Equatable {
     public var state: BiosState
     public var foundPath: String?
     public var foundMD5: String?
+    /// BIOS rangé dans une archive : son nom dans l'archive, sa taille et ses empreintes.
+    public var foundEntry: String?
+    public var foundSize: Int64?
+    public var foundCRC32: String?
+    public var foundSHA1: String?
+
+    /// Trouvé dans une archive par une analyse antérieure à `foundEntry` : on ne sait pas quoi en extraire.
+    public var needsReanalysis: Bool {
+        guard state == .present || state == .presentUnverified, foundEntry == nil, let foundPath else { return false }
+        return ContainerKind(fileExtension: (foundPath as NSString).pathExtension).isArchive
+            && !ContainerKind(fileExtension: (entry.fileName as NSString).pathExtension).isArchive
+    }
 
     public var id: String { entry.id }
 
@@ -104,6 +128,16 @@ public struct BiosStatus: Codable, Identifiable, Sendable, Equatable {
         self.state = state
         self.foundPath = foundPath
         self.foundMD5 = foundMD5
+    }
+
+    /// BIOS trouvé, avec sa place dans l'archive s'il y a lieu.
+    init(entry: BiosEntry, state: BiosState, rom: ScannedRom, md5: String?) {
+        self.init(entry: entry, state: state, foundPath: rom.containerPath, foundMD5: md5)
+        guard rom.container.isArchive else { return }
+        foundEntry = rom.entryName
+        foundSize = rom.size
+        foundCRC32 = rom.hashes.crc32Hex
+        foundSHA1 = rom.level == .full ? rom.hashes.sha1 : nil
     }
 }
 
@@ -119,13 +153,13 @@ public enum BiosChecker {
         }
         return entries.map { entry in
             if let md5 = entry.md5, let rom = byMD5[md5] {
-                return BiosStatus(entry: entry, state: .present, foundPath: rom.containerPath, foundMD5: md5)
+                return BiosStatus(entry: entry, state: .present, rom: rom, md5: md5)
             }
             if let rom = byName[entry.fileName.lowercased()] {
                 if let expected = entry.md5, let actual = rom.hashes.md5 {
-                    return BiosStatus(entry: entry, state: actual == expected ? .present : .invalid, foundPath: rom.containerPath, foundMD5: actual)
+                    return BiosStatus(entry: entry, state: actual == expected ? .present : .invalid, rom: rom, md5: actual)
                 }
-                return BiosStatus(entry: entry, state: .presentUnverified, foundPath: rom.containerPath, foundMD5: rom.hashes.md5)
+                return BiosStatus(entry: entry, state: .presentUnverified, rom: rom, md5: rom.hashes.md5)
             }
             return BiosStatus(entry: entry, state: .missing)
         }

@@ -22,6 +22,8 @@ public struct AnalyzedRom: Codable, Identifiable, Sendable, Equatable {
     public var matchedWithoutHeader: Bool
     /// Nombre total d'exemplaires de cette rom du DAT trouvés dans les sources (1 = unique).
     public var copies: Int
+    /// Autres jeux du DAT, complets grâce à ce même contenu et sans fichier à leur nom (C6).
+    public var alsoIn: [GameRomReference]?
 
     public var id: UUID { rom.id }
 
@@ -35,6 +37,26 @@ public struct AnalyzedRom: Codable, Identifiable, Sendable, Equatable {
     }
 
     public var isDuplicate: Bool { copies > 1 }
+
+    /// Cette rom vue comme celle du jeu demandé : sous le nom que le DAT lui donne dans ce jeu.
+    /// Plusieurs valeurs si le jeu utilise ce contenu plusieurs fois.
+    public func credits(forGame game: String) -> [AnalyzedRom] {
+        let others = (alsoIn ?? []).filter { $0.gameName == game }.map { reference in
+            var copy = self
+            copy.gameName = reference.gameName
+            copy.datRomName = reference.romName
+            copy.status = .misnamed
+            copy.alsoIn = nil
+            return copy
+        }
+        return (gameName == game || others.isEmpty ? [self] : []) + others
+    }
+}
+
+/// Une rom d'un jeu du DAT.
+public struct GameRomReference: Codable, Sendable, Equatable {
+    public var gameName: String
+    public var romName: String
 }
 
 /// Une rom du DAT absente des sources.

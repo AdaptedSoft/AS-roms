@@ -6,7 +6,7 @@ En plus de la fenêtre principale, l'application a quatre fenêtres, ouvertes pa
 
 Raccourci ⌘⇧D, ou le bouton en forme de livres dans la barre d'outils.
 
-Elle réunit les [DAT](help:glossary#dat) importés, communs à tous vos projets, avec leur source, leur version, le nombre de jeux et la date d'import. On y importe un DAT ou un pack, et on y lance les téléchargements. Voir [2. Référence](help:reference#bibliotheque).
+Elle réunit les [DAT](help:glossary#dat) importés, communs à tous vos projets, avec leur source, leur version, le nombre de jeux et la date d'import. On y importe un DAT ou un pack, et on y lance les téléchargements. Voir [2. Catalogue (DAT)](help:reference#bibliotheque).
 
 ## Journal {#journal}
 
@@ -23,7 +23,7 @@ Raccourci ⌘, (virgule), ou le menu de l'application.
 | **Général** | La version, l'emplacement des données de l'application (bouton **Afficher dans le Finder**). |
 | **Langue** | Français, anglais, ou la langue de macOS. Le changement demande de relancer l'application. |
 | **Images** | Les types d'images affichés dans l'inspecteur, l'image servant de vignette et sa taille. |
-| **ScreenScraper** | Votre compte ScreenScraper, rangé dans le trousseau de macOS. Le bouton **Vérifier** le contrôle. |
+| **ScreenScraper** | Votre compte ScreenScraper, rangé dans le trousseau de macOS. Le bouton **Vérifier** le contrôle. Grisé tant que ScreenScraper n'est pas disponible dans votre version. |
 
 ## Inspecteur {#inspecteur}
 

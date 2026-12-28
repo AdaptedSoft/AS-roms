@@ -3,11 +3,14 @@ import Foundation
 public enum DatParserError: Error, Equatable, LocalizedError {
     case notADatFile
     case malformed(String)
+    /// Le fichier s'arrête avant sa fin : coupé à la source ou pendant le téléchargement (I8).
+    case truncated
 
     public var errorDescription: String? {
         switch self {
         case .notADatFile: CoreText.text("error.dat.notADat")
         case .malformed(let message): CoreText.text("error.dat.malformed %@", message)
+        case .truncated: CoreText.text("error.dat.truncated")
         }
     }
 }
@@ -23,8 +26,14 @@ public enum DatParser {
 
     /// Lit tout le DAT depuis un fichier, en flux (un -listxml MAME pèse plusieurs centaines de Mo).
     public static func parse(contentsOf url: URL) throws -> DatFile {
-        guard let parser = XMLParser(contentsOf: url) else { throw DatParserError.malformed("unreadable file") }
-        return try run(Delegate(headerOnly: false), parser: parser)
+        guard let parser = XMLParser(contentsOf: url) else { throw DatParserError.malformed(CoreText.text("error.dat.unreadable")) }
+        return try run(Delegate(headerOnly: false), parser: parser) {
+            guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
+            defer { try? handle.close() }
+            let size = (try? handle.seekToEnd()) ?? 0
+            try? handle.seek(toOffset: size > tailLength ? size - tailLength : 0)
+            return try? handle.readToEnd()
+        }
     }
 
     /// Ne lit que l'en-tête, en s'arrêtant au premier jeu (utile pour inventorier un pack).
@@ -34,10 +43,12 @@ public enum DatParser {
     }
 
     private static func run(_ delegate: Delegate, data: Data) throws -> DatFile {
-        try run(delegate, parser: XMLParser(data: data))
+        try run(delegate, parser: XMLParser(data: data)) { data.suffix(Int(tailLength)) }
     }
 
-    private static func run(_ delegate: Delegate, parser: XMLParser) throws -> DatFile {
+    private static let tailLength: UInt64 = 4_096
+
+    private static func run(_ delegate: Delegate, parser: XMLParser, tail: () -> Data?) throws -> DatFile {
         parser.shouldResolveExternalEntities = false
         parser.delegate = delegate
         let completed = parser.parse()
@@ -46,10 +57,12 @@ public enum DatParser {
         } else if !completed {
             if delegate.headerOnly, delegate.sawRoot, !delegate.header.name.isEmpty {
                 // Données tronquées (inventaire d'un pack) : l'en-tête lu suffit.
+            } else if delegate.sawRoot, let end = tail(), !String(decoding: end, as: UTF8.self).contains("</" + delegate.rootElement) {
+                throw DatParserError.truncated
             } else if let error = parser.parserError {
                 throw DatParserError.malformed(error.localizedDescription)
             } else {
-                throw DatParserError.malformed("unknown")
+                throw DatParserError.malformed(CoreText.text("error.dat.unknownCause"))
             }
         }
         guard delegate.sawRoot else { throw DatParserError.notADatFile }

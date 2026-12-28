@@ -75,10 +75,13 @@ public enum RomMatcher {
 
         // Rapprochement de chaque rom trouvée.
         var found: [DatPosition: Int] = [:]
+        var credited: Set<DatPosition> = []
         var foundContainers: [DatPosition: Set<ContainerKind>] = [:]
         var analyzed: [AnalyzedRom] = []
         analyzed.reserveCapacity(roms.count)
         var chosen: [DatPosition?] = []
+        // Fichier trouvé pour chaque rom du DAT au contenu identique à celle retenue.
+        var sameContent: [DatPosition: Int] = [:]
         for scanned in roms {
             var positions = candidates(for: scanned.hashes)
             var withoutHeader = false
@@ -107,6 +110,9 @@ public enum RomMatcher {
             let status: RomStatus = nameMatches(scanned, game: game, rom: rom) ? .matched : .misnamed
             analyzed.append(AnalyzedRom(rom: scanned, status: status, gameName: game.name, datRomName: rom.name, matchedWithoutHeader: withoutHeader))
             chosen.append(best)
+            if positions.count > 1 {
+                for position in positions where position != best && sameContent[position] == nil { sameContent[position] = analyzed.count - 1 }
+            }
             found[best, default: 0] += 1
             foundContainers[best, default: []].insert(scanned.container)
         }
@@ -133,6 +139,21 @@ public enum RomMatcher {
             }
         }
 
+        // Deux jeux au contenu identique : le second est crédité s'il est entier ainsi (C6). L'arcade a ses
+        // propres règles de partage (parents, BIOS).
+        if !sameContent.isEmpty, !dat.isArcade {
+            for (g, game) in dat.games.enumerated() {
+                let positions = game.roms.enumerated().filter { !$0.element.isDisk }.map { DatPosition(game: g, rom: $0.offset) }
+                let lacking = positions.filter { found[$0] == nil }
+                guard !lacking.isEmpty, lacking.allSatisfy({ sameContent[$0] != nil }) else { continue }
+                for position in lacking {
+                    guard let index = sameContent[position] else { continue }
+                    analyzed[index].alsoIn = (analyzed[index].alsoIn ?? []) + [GameRomReference(gameName: game.name, romName: game.roms[position.rom].name)]
+                    credited.insert(position)
+                }
+            }
+        }
+
         // Nombre d'exemplaires par rom du DAT (doublons entre sources ou dans une même source).
         for (i, position) in chosen.enumerated() {
             if let position { analyzed[i].copies = found[position] ?? 1 }
@@ -147,7 +168,8 @@ public enum RomMatcher {
             guard !roms.isEmpty else { continue }
             var present = 0
             for (r, rom) in roms {
-                if found[DatPosition(game: g, rom: r)] != nil {
+                let position = DatPosition(game: g, rom: r)
+                if found[position] != nil || credited.contains(position) {
                     present += 1
                 } else {
                     missing.append(MissingRom(gameName: game.name, romName: rom.name, size: rom.size, crc32: rom.crc32, sha1: rom.sha1))

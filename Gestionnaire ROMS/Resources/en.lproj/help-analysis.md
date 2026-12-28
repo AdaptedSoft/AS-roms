@@ -12,7 +12,7 @@ It reads directly inside .zip, .7z and .rar archives, without extracting anythin
 
 When you reach the step, the analysis starts without a click when there is no report yet, or when the report no longer matches the project: DAT changed, folder added or removed.
 
-The **Cancel** button stops it; what was already computed is kept. A cancelled analysis is not restarted behind your back: use **Analyze Again** whenever you want.
+The **Stop** button stops it; what was already computed is kept. A stopped analysis is not restarted behind your back: use **Analyze Again** whenever you want.
 
 Hashes are remembered from one run to the next. A second analysis only recomputes new or modified files: it is much faster than the first.
 
@@ -34,7 +34,7 @@ Hashes are remembered from one run to the next. A second analysis only recompute
 | **Missing** | The DAT knows this file, your folders do not have it. |
 | **Duplicate** | The same file is present several times; each copy is listed with its folder. |
 
-> A misnamed file is never renamed in your folders. It will be copied under its official name into the target folder, in the Execution step.
+> A misnamed file is never renamed in your folders. It will be copied under its official name into the target folder, in the Copy and Report step.
 
 ## The tabs {#onglets}
 

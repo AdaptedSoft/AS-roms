@@ -89,7 +89,7 @@ struct UpdateTests {
         #expect(request.url?.query == nil)
         #expect((request.httpMethod ?? "GET") == "GET")
         #expect(request.httpBody == nil && request.httpBodyStream == nil)
-        #expect(request.allHTTPHeaderFields == ["User-Agent": "Gestionnaire ROMS", "Accept": "application/vnd.github+json"])
+        #expect(request.allHTTPHeaderFields == ["User-Agent": "AS-ROMS", "Accept": "application/vnd.github+json"])
 
         // Une page annoncée qui n'est pas celle du dépôt n'est jamais ouverte : repli sur la page des versions.
         for foreign in ["https://example.com/malware.dmg", "http://github.com/exemple/gestionnaire-roms/releases/tag/v1.1", "https://github.com/autre/depot/releases/tag/v1.1"] {

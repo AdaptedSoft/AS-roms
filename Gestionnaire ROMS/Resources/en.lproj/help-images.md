@@ -21,7 +21,7 @@ Its type is recognized from its name or its folder:
 | ES-DE | Folder name: `covers`, `screenshots`, `titlescreens`, `marquees`, `videos` |
 | Arcade packs | Name of the folder or of the .zip pack: `snap`, `titles`, `flyers`, `cabinets` |
 
-The “images” and “videos” folders kept with your ROMs are picked up without doing anything. The others are added in the [1. Sources](help:sources#images) step.
+The “images” and “videos” folders kept with your ROMs are picked up without doing anything. The others are added in the [1. My Folders](help:sources#images) step.
 
 ## Viewing the images {#voir}
 
@@ -38,7 +38,7 @@ In the Selection step, the **Online images…** button fetches the images that a
 Two sources are queried, and only these:
 
 - **libretro-thumbnails**, always, with no account;
-- **ScreenScraper**, in addition, if you entered your account in **Settings › ScreenScraper**. It also provides the game's information: year, publisher, genre, summary.
+- **ScreenScraper**, in addition, if you entered your account in **Settings › ScreenScraper**. It also provides the game's information: year, publisher, genre, summary. If this tab is greyed out, ScreenScraper is not available in your version yet.
 
 An image already received is never downloaded again. A game the site does not know is not requested again for thirty days.
 
@@ -46,12 +46,13 @@ Without a connection, the search stops by itself. A failure is never remembered 
 
 ## Copying images to the output {#sortie}
 
-In the Output step, **Copy the images of the selected games** adds one image per ticked type, at the location the profile expects:
+In the Destination step, **Copy the images of the selected games** adds one image per ticked type, at the location the profile expects:
 
 | Profile | Location |
 | --- | --- |
 | RetroBat, Batocera | `roms/<machine>/images/` and `roms/<machine>/videos/` |
-| ES-DE | `ES-DE/downloaded_media/<machine>/` |
+| ES-DE, RetroDECK | `ES-DE/downloaded_media/<machine>/` |
+| MiSTer, Analogue Pocket | no image copied |
 | None | `images/` next to the games |
 
 Like any written file, each image is verified after copying, and undoing moves it to “_annulé”.

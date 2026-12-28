@@ -384,12 +384,13 @@ struct SelectionStepView: View {
                 summaryLabels(result: result, total: total)
             }
             VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 16) {
+                // Fenêtre étroite ou inspecteur ouvert : les commandes passent à la ligne, aucun bouton n'est coupé.
+                FlowLayout(spacing: 12) {
                     commandControls
-                    Spacer(minLength: 0)
                 }
                 summaryLabels(result: result, total: total)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)
     }
@@ -421,12 +422,13 @@ struct SelectionStepView: View {
             .popover(isPresented: $showExclusions, arrowEdge: .bottom) {
                 exclusionsPanel
             }
-            Divider().frame(height: 16)
+            Rectangle().fill(.separator).frame(width: 1, height: 16)
             Toggle("oneGame.enabled", isOn: Binding(
                 get: { settings.oneGame.enabled },
                 set: { value in var updated = settings; updated.oneGame.enabled = value; model.updateSelection(updated, for: project.id) }
             ))
             .toggleStyle(.checkbox)
+            .fixedSize()
             GlossaryButton(term: "1g1r")
             Picker("oneGame.preset", selection: Binding(
                 get: { settings.oneGame.preset?.rawValue ?? "custom" },
@@ -453,7 +455,7 @@ struct SelectionStepView: View {
                     OneGameRulesSheet(projectID: project.id)
                         .environment(model)
                 }
-            Divider().frame(height: 16)
+            Rectangle().fill(.separator).frame(width: 1, height: 16)
             filtersMenu
             Button {
                 showOnlineMedia = true
@@ -706,6 +708,9 @@ struct GameInspectorView: View {
                                 .contentShape(Rectangle())
                                 .onTapGesture { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: file.path)]) }
                                 .help(Text(verbatim: file.entryName.map { file.path + " › " + $0 } ?? file.path))
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel(Text("a11y.media \(Text(kind.titleKey)) \(file.fileName)"))
+                                .accessibilityAddTraits(.isButton)
                         }
                     }
                 }
@@ -738,6 +743,7 @@ struct GameTable: View {
     var isArcade = false
     @Binding var selection: Set<String>
     @Binding var columns: TableColumnCustomization<GameEntry>
+    @State private var generation = TableGeneration()
     @Environment(AppModel.self) private var model
     @AppStorage(MediaPreferences.thumbnailKindKey) private var thumbnailKindRaw = MediaKind.screenshot.rawValue
     @AppStorage(MediaPreferences.thumbnailSizeKey) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
@@ -753,6 +759,7 @@ struct GameTable: View {
             }
             detailColumns
         }
+        .id(generation.id(for: rows.map(\.id)))
         .contextMenu(forSelectionType: String.self) { names in
             // Sélection manuelle (F-05) sur les lignes visées : exception par nom, prioritaire sur les filtres.
             let targets = names.isEmpty ? selection : names
@@ -780,8 +787,10 @@ struct GameTable: View {
             .customizationID("thumbnail")
             .defaultVisibility(.hidden)
         TableColumn("selection.column.title") { entry in titleCell(entry) }
+            .width(min: 140, ideal: 240)
             .customizationID("title")
-        TableColumn(isArcade ? "analysis.column.set" : "selection.column.name", value: \.name)
+        TableColumn(LocalizedStringKey(isArcade ? "analysis.column.set" : "selection.column.name"), content: { (entry: GameEntry) in Text(entry.name).help(entry.name) })
+            .width(min: 140, ideal: 300)
             .customizationID("name")
         TableColumn("selection.column.region") { entry in Text(entry.parsed.regions.joined(separator: ", ")) }
             .width(min: 70, ideal: 110)
@@ -854,30 +863,31 @@ struct GameTable: View {
     /// Pastille d'état ; un clic bascule la sélection manuelle (F-05) : retenu → toujours exclure,
     /// exclu → toujours garder, et une exception → retour aux règles.
     private func includedCell(_ entry: GameEntry) -> some View {
-        let decision = decisions[entry.name]
-        let included = decision?.included == true
+        let included = decisions[entry.name]?.included == true
         let exception = model.exception(forGame: entry.name, in: project.id)
-        let symbol: String
-        let tint: Color
-        switch exception {
-        case .keep: symbol = "pin.circle.fill"; tint = .green
-        case .exclude: symbol = "nosign"; tint = .red
-        case .auto: symbol = included ? "checkmark.circle.fill" : "circle"; tint = included ? .green : .secondary
-        }
-        return Button {
-            guard !entry.isUnknown else { return }
-            let next: GameException = exception == .auto ? (included ? .exclude : .keep) : .auto
-            model.setException(next, forGames: [entry.name], in: project.id)
-        } label: {
-            Image(systemName: symbol).foregroundStyle(tint)
-        }
-        .buttonStyle(.plain)
-        .help(exception == .keep ? Text("selection.keptByException") : exception == .exclude ? Text("exclusion.alwaysExcluded") : (included ? Text("selection.included") : Text("selection.excluded")))
+        let state = exception == .keep ? Text("selection.keptByException") : exception == .exclude ? Text("exclusion.alwaysExcluded") : (included ? Text("selection.included") : Text("selection.excluded"))
+        return Toggle("a11y.selection.keep \(entry.parsed.title)", isOn: Binding(
+            get: { included },
+            set: { value in model.setIncluded(value, forGames: checkTargets(entry), in: project.id) }
+        ))
+        .toggleStyle(.checkbox)
+        .labelsHidden()
+        .disabled(entry.isUnknown)
+        .help(state)
+        .accessibilityHint(state)
+    }
+
+    /// Jeux visés par une case : toutes les lignes sélectionnées si la ligne en fait partie, sinon la ligne seule.
+    /// Une ligne sélectionnée mais masquée par un filtre n'est pas touchée.
+    private func checkTargets(_ entry: GameEntry) -> Set<String> {
+        guard selection.count > 1, selection.contains(entry.name) else { return [entry.name] }
+        return selection.intersection(rows.map(\.name))
     }
 
     private func titleCell(_ entry: GameEntry) -> some View {
         Text(entry.parsed.title)
             .fontWeight(entry.isClone ? .regular : .semibold)
+            .help(entry.parsed.title)
     }
 
     /// Vignette facultative, masquée par défaut : le type choisi dans les Réglages (capture en jeu par
@@ -918,7 +928,10 @@ struct GameTable: View {
     @ViewBuilder
     private func verifiedCell(_ entry: GameEntry) -> some View {
         if entry.isVerified {
-            Image(systemName: "checkmark.seal.fill").foregroundStyle(.blue)
+            Image(systemName: "checkmark.seal.fill")
+                .foregroundStyle(.blue)
+                .help("a11y.selection.verified")
+                .accessibilityLabel(Text("a11y.selection.verified"))
         }
     }
 

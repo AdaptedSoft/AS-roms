@@ -101,6 +101,12 @@ extension AppModel {
         updateSelection(settings, for: projectID)
     }
 
+    /// Case cochée ou décochée dans la liste (F-05), pour un ou plusieurs jeux.
+    func setIncluded(_ included: Bool, forGames names: Set<String>, in projectID: UUID) {
+        guard let settings = project(projectID)?.selection, let session = selectionSession(for: projectID) else { return }
+        updateSelection(settings.settingIncluded(included, games: names, entries: session.entries), for: projectID)
+    }
+
     /// Exception en vigueur pour un jeu.
     func exception(forGame name: String, in projectID: UUID) -> GameException {
         guard let rules = project(projectID)?.selection.oneGame else { return .auto }

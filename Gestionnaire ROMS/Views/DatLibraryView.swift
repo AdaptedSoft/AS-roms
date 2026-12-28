@@ -26,7 +26,6 @@ struct DatLibraryView: View {
                         Label("datLibrary.empty.title", systemImage: "books.vertical")
                     } description: {
                         Text("datLibrary.empty.description")
-                        Text("datLibrary.dropHint")
                     } actions: {
                         Button("datLibrary.import") { showImporter = true }
                             .buttonStyle(.borderedProminent)
@@ -34,7 +33,8 @@ struct DatLibraryView: View {
                     }
                 } else {
                     Table(model.datRecords, selection: $selection) {
-                        TableColumn("datLibrary.column.name", value: \.name)
+                        TableColumn("datLibrary.column.name") { record in Text(record.name).help(record.name) }
+                        .width(min: 220, ideal: 360)
                         TableColumn("datLibrary.column.source") { record in
                             Text(record.source.titleKey)
                         }
@@ -69,6 +69,17 @@ struct DatLibraryView: View {
                         .padding(.vertical, 8)
                         .background(.bar)
                 }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                VStack(spacing: 0) {
+                    Divider()
+                    Text("datLibrary.dropHint")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(12)
+                }
+                .background(.bar)
             }
             .navigationTitle("datLibrary.windowTitle")
             .onAppear { model.isDatLibraryWindowOpen = true }
@@ -115,6 +126,8 @@ struct DatLibraryView: View {
         .dropDestination(for: URL.self) { urls, _ in
             let accepted = urls.filter(DatFileTypes.isAccepted)
             if let url = accepted.first { handle(url) }
+            // Le Finder reste sinon au premier plan, et les boutons de l'application paraissent grisés.
+            NSApp.activate()
             return !accepted.isEmpty
         } isTargeted: { isDropTargeted = $0 }
         .overlay {
@@ -260,6 +273,7 @@ struct DatPackImportSheet: View {
     @State private var entries: [DatPackEntry] = []
     @State private var statuses: [String: DatCandidateStatus] = [:]
     @State private var selected: Set<String> = []
+    @State private var entryGeneration = TableGeneration()
     @State private var filter = ""
     @State private var isLoading = true
     @State private var loadError: String?
@@ -366,6 +380,7 @@ struct DatPackImportSheet: View {
                 }
                 .width(min: 140, ideal: 180)
             }
+            .id(entryGeneration.id(for: filteredEntries.map(\.id)))
         }
     }
 
@@ -466,7 +481,7 @@ struct RedumpSheet: View {
             TextField("datPack.filter", text: $filter)
                 .textFieldStyle(.roundedBorder)
             Table(systems, selection: $selection) {
-                TableColumn("redump.column.system", value: \.name)
+                TableColumn("redump.column.system") { system in Text(system.name).help(system.name) }
                 TableColumn("redump.column.imported") { system in
                     if let record = model.redumpRecord(for: system) {
                         Text(record.version)

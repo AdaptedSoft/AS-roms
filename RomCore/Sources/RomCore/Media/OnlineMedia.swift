@@ -165,7 +165,7 @@ public enum ScreenScraperError: Error, Equatable, LocalizedError {
 /// Construction des requêtes et lecture des réponses de l'API ScreenScraper v2 (api.screenscraper.fr).
 public enum ScreenScraperAPI {
     public static let host = "api.screenscraper.fr"
-    public static let softwareName = "Gestionnaire ROMS"
+    public static let softwareName = "AS-ROMS"
 
     /// Identifiants de systèmes ScreenScraper par préfixe de nom de DAT.
     static let systemIDs: [String: Int] = [

@@ -93,7 +93,7 @@ public struct RedumpDownloader: Sendable {
     public func download(_ system: RedumpSystem) async throws -> Download {
         var request = URLRequest(url: RedumpCatalog.url(for: system))
         request.timeoutInterval = 120
-        request.setValue("Gestionnaire ROMS", forHTTPHeaderField: "User-Agent")
+        request.setValue("AS-ROMS", forHTTPHeaderField: "User-Agent")
         let (data, http) = try await NetworkGate.data(for: request, transport: transport)
         switch http.statusCode {
         case 200: break

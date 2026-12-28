@@ -6,7 +6,7 @@ These rules do not depend on any setting. They always apply.
 
 The app never creates, renames, moves or deletes a file in a folder you give it to analyze. It only reads it.
 
-Everything it writes goes to two places only: the target folder you choose in the Output step, and its own working folder.
+Everything it writes goes to two places only: the target folder you choose in the Destination step, and its own working folder.
 
 ## Nothing is ever deleted {#aucune-suppression}
 
@@ -26,7 +26,7 @@ Everything works offline, except downloads and the update check. The app contact
 
 | You ask for | Site contacted |
 | --- | --- |
-| A Redump DAT | redump.org |
+| A Redump DAT | redump.org (not encrypted: the site does not offer it) |
 | An arcade DAT (MAME 2003-Plus, FBNeo) | GitHub |
 | Online images | libretro-thumbnails, then ScreenScraper if you entered an account |
 | Whether a new version of the app exists | GitHub |

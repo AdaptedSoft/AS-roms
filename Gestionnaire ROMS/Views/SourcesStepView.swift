@@ -20,7 +20,8 @@ struct SourcesStepView: View {
                     folders: project.sources,
                     access: access,
                     onAdd: { urls in for url in urls { model.addSource(url, to: project.id) } },
-                    onRemove: { model.removeSource($0, from: project.id) }
+                    onRemove: { model.removeSource($0, from: project.id) },
+                    onRelink: { model.relinkFolder($0, to: $1, in: project.id) }
                 )
                 FolderBox(
                     titleKey: "sources.section.bios",
@@ -30,7 +31,8 @@ struct SourcesStepView: View {
                     folders: project.biosFolders,
                     access: access,
                     onAdd: { urls in for url in urls { model.addSource(url, to: project.id, asBios: true) } },
-                    onRemove: { model.removeSource($0, from: project.id) }
+                    onRemove: { model.removeSource($0, from: project.id) },
+                    onRelink: { model.relinkFolder($0, to: $1, in: project.id) }
                 )
                 FolderBox(
                     titleKey: "sources.section.media",
@@ -40,19 +42,12 @@ struct SourcesStepView: View {
                     folders: project.mediaFolders,
                     access: access,
                     onAdd: { urls in for url in urls { model.addFolder(url, to: project.id, role: .media) } },
-                    onRemove: { model.removeSource($0, from: project.id) }
+                    onRemove: { model.removeSource($0, from: project.id) },
+                    onRelink: { model.relinkFolder($0, to: $1, in: project.id) }
                 )
             }
             .padding(16)
             Spacer(minLength: 0)
-            Divider()
-            HStack {
-                Text("sources.dropHint")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                Spacer()
-            }
-            .padding(12)
         }
     }
 }
@@ -67,6 +62,7 @@ private struct FolderBox: View {
     let access: [SourceFolder.ID: SourceAccess]
     let onAdd: ([URL]) -> Void
     let onRemove: (SourceFolder.ID) -> Void
+    let onRelink: (SourceFolder.ID, URL) -> Void
     @Environment(AppModel.self) private var model
     @State private var showImporter = false
     @State private var isDropTargeted = false
@@ -96,6 +92,8 @@ private struct FolderBox: View {
                     ForEach(folders) { folder in
                         SourceRow(folder: folder, name: names[folder.id] ?? folder.displayName, access: access[folder.id]) {
                             onRemove(folder.id)
+                        } onRelink: { url in
+                            onRelink(folder.id, url)
                         }
                         .padding(.vertical, 6)
                         if folder.id != folders.last?.id {
@@ -130,6 +128,8 @@ private struct FolderBox: View {
                 return url.hasDirectoryPath || (FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) && isDirectory.boolValue)
             }
             onAdd(directories)
+            // Le Finder reste sinon au premier plan, et les boutons de l'application paraissent grisés.
+            NSApp.activate()
             return !directories.isEmpty
         } isTargeted: { isDropTargeted = $0 }
     }
@@ -140,13 +140,16 @@ private struct SourceRow: View {
     let name: String
     let access: SourceAccess?
     let onRemove: () -> Void
+    let onRelink: (URL) -> Void
     @Environment(AppModel.self) private var model
+    @State private var showPicker = false
 
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: "folder.fill")
                 .font(.title2)
                 .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
                     .font(.headline)
@@ -158,6 +161,16 @@ private struct SourceRow: View {
             }
             Spacer()
             SourceAccessBadge(access: access)
+            if access == .lost {
+                Button("sources.relink") { showPicker = true }
+                    .help("sources.relink.help")
+                    .fileImporter(isPresented: $showPicker, allowedContentTypes: [.folder], allowsMultipleSelection: false) { result in
+                        switch result {
+                        case .success(let urls): if let url = urls.first { onRelink(url) }
+                        case .failure(let error): model.errorMessage = error.localizedDescription
+                        }
+                    }
+            }
             Button {
                 model.revealInFinder(path: folder.path, bookmark: folder.bookmark)
             } label: {

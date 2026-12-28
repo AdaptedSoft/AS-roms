@@ -91,7 +91,8 @@ extension AppModel {
             }
         }
 
-        let cache = HashCache.load(from: directories.hashCacheFile)
+        let cacheURL = directories.hashCacheFile
+        let folders = sources.map(\.url.path)
         // Décompression des .chd et empreintes : travail processeur, jusqu'à 8 fichiers à la fois.
         let scanner = SourceScanner(maxConcurrency: min(8, ProcessInfo.processInfo.activeProcessorCount))
         let datRecord = project.datID.flatMap { datRecord($0) }
@@ -102,6 +103,7 @@ extension AppModel {
         log(.scanStarted, details: "\(project.name) (\(level.rawValue))", files: sources.map(\.url.path), projectID: projectID)
 
         session.task = Task {
+            let cache = await Task.detached { HashCache.load(from: cacheURL) }.value
             let scan = await scanner.scan(sources: sources, level: level, cache: cache) { progress in
                 Task { @MainActor in
                     session.progress = progress
@@ -117,7 +119,16 @@ extension AppModel {
                 }
                 return AnalysisReport.make(projectID: projectID, scan: scan, dat: dat, datID: datID, sourceSignature: signature)
             }.value
-            self.finishScan(session, scan: scan, report: report, cache: cache, projectName: project.name, datMissing: datRecord != nil && !report.hasDat)
+            let cacheError: String? = await Task.detached {
+                do {
+                    try HashCache.update(at: cacheURL, adding: scan.newCacheRecords, cleaning: scan.wasCancelled ? [] : folders)
+                    return nil
+                } catch {
+                    return error.localizedDescription
+                }
+            }.value
+            if let cacheError { self.errorMessage = cacheError }
+            self.finishScan(session, scan: scan, report: report, projectName: project.name, datMissing: datRecord != nil && !report.hasDat)
         }
     }
 
@@ -126,6 +137,8 @@ extension AppModel {
         guard let record = project.datID.flatMap({ datRecord($0) }) else { return false }
         if !report.hasDat { return true }
         if report.datID != record.id || report.datVersion != record.version { return true }
+        // Analyse ancienne : un BIOS rangé dans une archive ne peut pas en être extrait.
+        if report.bios?.contains(where: \.needsReanalysis) == true { return true }
         if let signature = report.sourceSignature, signature != project.scanSignature { return true }
         return false
     }
@@ -152,7 +165,7 @@ extension AppModel {
         scanSessions[projectID]?.task?.cancel()
     }
 
-    private func finishScan(_ session: ScanSession, scan: ScanResult, report: AnalysisReport, cache: HashCache, projectName: String, datMissing: Bool) {
+    private func finishScan(_ session: ScanSession, scan: ScanResult, report: AnalysisReport, projectName: String, datMissing: Bool) {
         for url in session.accessedURLs {
             url.stopAccessingSecurityScopedResource()
         }
@@ -161,16 +174,9 @@ extension AppModel {
         session.report = report
         session.phase = .idle
         session.task = nil
+        // Projet supprimé pendant l'analyse : son rapport ne doit pas réapparaître sur le disque.
+        guard project(session.projectID) != nil else { return }
 
-        var merged = cache
-        merged.merge(scan.newCacheRecords)
-        if !scan.newCacheRecords.isEmpty {
-            do {
-                try merged.save(to: directories.hashCacheFile)
-            } catch {
-                errorMessage = error.localizedDescription
-            }
-        }
         // Le rapport est conservé même partiel (annulation) : il sera remplacé par la prochaine analyse.
         do {
             try analysisStore.save(report)

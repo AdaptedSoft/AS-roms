@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Fabrique le fichier d'installation « Gestionnaire-ROMS-<version>.dmg » (non signé par Apple).
+# Fabrique le fichier d'installation « AS-ROMS-<version>.dmg » (non signé par Apple).
 #
 # 1. construit l'application en Release ;
 # 2. la copie hors du dossier du projet, sans les attributs que macOS pose dans un dossier synchronisé
@@ -13,12 +13,13 @@ set -euo pipefail
 
 ROOT="${0:A:h:h}"
 cd "$ROOT"
-NAME="Gestionnaire ROMS"
+PROJECT="Gestionnaire ROMS"
+NAME="AS-ROMS"
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/gestionnaire-roms-dmg.XXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
 
 echo "== Construction (Release)"
-xcodebuild -project "$NAME.xcodeproj" -scheme "$NAME" -configuration Release \
+xcodebuild -project "$PROJECT.xcodeproj" -scheme "$PROJECT" -configuration Release \
     -derivedDataPath build/DerivedData -destination 'platform=macOS' build 2>&1 \
     | grep -E "error:|\*\* BUILD" || true
 BUILT="build/DerivedData/Build/Products/Release/$NAME.app"
@@ -53,7 +54,9 @@ ln -s /Applications "$STAGE/disque/Applications"
 cp Diffusion/LISEZ-MOI.txt Diffusion/READ-ME.txt "$STAGE/disque/"
 cp LICENSE "$STAGE/disque/LICENCE.txt"
 mkdir -p build/diffusion
-DMG="build/diffusion/Gestionnaire-ROMS-$VERSION.dmg"
+FINAL="build/diffusion/AS-ROMS-$VERSION.dmg"
+# Fabriqué et vérifié hors du dossier synchronisé, puis déposé à sa place.
+DMG="$STAGE/AS-ROMS-$VERSION.dmg"
 hdiutil create -quiet -volname "$NAME $VERSION" -srcfolder "$STAGE/disque" -fs HFS+ -format UDZO -ov "$DMG"
 
 echo "== Vérification du .dmg"
@@ -67,6 +70,9 @@ hdiutil attach -quiet -nobrowse -readonly -mountpoint "$MOUNT" "$DMG"
     python3 Diffusion/controle-confidentialite.py "$MOUNT"
 } || { hdiutil detach -quiet "$MOUNT"; exit 1; }
 hdiutil detach -quiet "$MOUNT"
+cp "$DMG" "$FINAL"
+cmp "$DMG" "$FINAL"
+DMG="$FINAL"
 
 echo "== Terminé"
 echo "$DMG ($(du -h "$DMG" | cut -f1 | tr -d ' ')), version $VERSION"

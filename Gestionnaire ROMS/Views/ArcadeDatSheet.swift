@@ -89,11 +89,12 @@ struct ArcadeDatSheet: View {
                     .font(.callout)
                 HStack(spacing: 12) {
                     importedLabel(model.arcadeRecord(for: item))
-                    if let message = messages[item.id] {
-                        resultLabel(message)
-                    }
                     Spacer()
                     downloadButton(item)
+                }
+                if let message = messages[item.id] {
+                    resultLabel(message)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(4)
@@ -140,6 +141,14 @@ struct ArcadeDatSheet: View {
                         .width(min: 220, ideal: 300)
                     }
                     .frame(minHeight: 200)
+                    // Le tableau est trop étroit pour un message d'échec : il est écrit en entier dessous.
+                    ForEach(fbneoItems.filter { item in if case .failed = messages[item.id] { true } else { false } }) { item in
+                        if case .failed(let message) = messages[item.id] {
+                            Label("\(item.name) : \(message)", systemImage: "xmark.circle")
+                                .foregroundStyle(.red)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
                 }
             }
             .padding(4)
@@ -187,7 +196,7 @@ struct ArcadeDatSheet: View {
         case .upToDate:
             Label("redump.result.upToDate", systemImage: "checkmark.circle").foregroundStyle(.secondary)
         case .failed(let message):
-            Label(message, systemImage: "xmark.circle").foregroundStyle(.red)
+            Label(message, systemImage: "xmark.circle").foregroundStyle(.red).help(message)
         }
     }
 

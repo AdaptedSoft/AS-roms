@@ -1,4 +1,4 @@
-# 2. Reference
+# 2. Catalog (DAT)
 
 In this step you choose the DAT that describes your collection.
 
@@ -17,13 +17,13 @@ DATs are published by groups of volunteers. Each family of machines has its own.
 | Arcade | MAME, MAME 2003-Plus, FBNeo | One DAT per emulator (see below). |
 | Retro computers (Amiga, C64, Atari ST…) | TOSEC | Download the full pack yourself from the TOSEC site, then import it. |
 
-> For No-Intro, choose the “P/Clone XML” format on Dat-o-Matic. It alone tells which versions of a game belong together, which lets the Selection step keep only one.
+> For No-Intro, choose the “P/Clone XML” format on Dat-o-Matic. It alone tells which versions of a game belong together, which lets the Selection step keep only one ([1G1R](help:glossary#1g1r) principle).
 
 ## The DAT Library {#bibliotheque}
 
-Imported DATs are kept in the **DAT Library** (⌘⇧D), shared by all your projects. From the Reference step, two buttons lead to it:
+Imported DATs are kept in the **DAT Library** (⌘⇧D), shared by all your projects. From the Catalog (DAT) step, two buttons lead to it:
 
-- **Import DAT…**: for a DAT file or a .zip pack you already downloaded. You can also drag it into the window. In a pack, you tick the machines to import.
+- **Import DAT…**: for a DAT file or a .zip or .7z pack you already downloaded. You can also drag it into the window. In a pack, you tick the machines to import.
 - **Download DAT files…**: opens the No-Intro and TOSEC sites in your browser, or the Redump and arcade downloads done by the app.
 
 For each DAT, the library shows its source, its version, the number of games and the import date.

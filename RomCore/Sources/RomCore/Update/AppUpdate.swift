@@ -138,7 +138,7 @@ public struct UpdateChecker: Sendable {
     public static func request(for source: UpdateSource) -> URLRequest {
         var request = URLRequest(url: source.latestReleaseURL)
         request.timeoutInterval = 20
-        request.setValue("Gestionnaire ROMS", forHTTPHeaderField: "User-Agent")
+        request.setValue("AS-ROMS", forHTTPHeaderField: "User-Agent")
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         return request
     }

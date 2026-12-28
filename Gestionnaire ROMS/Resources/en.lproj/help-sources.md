@@ -1,4 +1,4 @@
-# 1. Sources
+# 1. My Folders
 
 In this step you tell the app where your files are. It will read them, and never modify them.
 
@@ -29,7 +29,7 @@ If two folders are both called “nes”, each one is named by the part of its p
 
 macOS asks for your permission the first time you point to a folder. This permission is remembered between launches.
 
-Each folder carries a mention: **Accessible** or **Access lost**. Access is lost when the folder was moved or renamed, or when its disk is not connected. Reconnect the disk, or remove the folder from the project and add it again.
+Each folder carries a mention: **Accessible** or **Access lost**. Access is lost when the folder was moved or renamed, or when its disk is not connected. Reconnect the disk, click **Choose…** to point to its new location, or remove the folder from the project and add it again.
 
 ## Removing a folder {#retirer}
 
@@ -45,4 +45,4 @@ The “images” and “videos” folders kept inside a ROM folder, as RetroBat 
 
 ## Next step {#suite}
 
-As soon as a ROM folder is added, the **Continue: Reference** button becomes active. See [2. Reference](help:reference).
+As soon as a ROM folder is added, the **Continue: Catalog (DAT)** button becomes active. See [2. Catalog (DAT)](help:reference).

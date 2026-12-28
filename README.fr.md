@@ -1,8 +1,10 @@
-# Gestionnaire ROMS
+# AS-ROMS
+
+*Anciennement « Gestionnaire ROMS » (version 1.0).*
 
 *[English version](README.md)*
 
-Gestionnaire ROMS est une application macOS native qui analyse, trie et vérifie des collections de roms d'émulateurs. Elle compare les fichiers que vous possédez à des listes de référence (fichiers DAT), vous aide à choisir quoi garder, puis construit un dossier propre, prêt pour un frontend.
+AS-ROMS est une application macOS native qui analyse, trie et vérifie des collections de roms d'émulateurs. Elle compare les fichiers que vous possédez à des listes de référence (fichiers DAT), vous aide à choisir quoi garder, puis construit un dossier propre, prêt pour un frontend.
 
 Elle ne fournit aucun jeu, aucun BIOS et aucun fichier DAT : vous n'y gérez que les fichiers que vous possédez déjà.
 
@@ -11,10 +13,11 @@ Elle ne fournit aucun jeu, aucun BIOS et aucun fichier DAT : vous n'y gérez que
 - **Lit plusieurs dossiers sources ensemble**, y compris pour un même système, et signale les doublons entre eux.
 - **Compare vos fichiers aux DAT** : No-Intro (consoles à cartouches), Redump (consoles à disques), MAME, MAME 2003-Plus et FBNeo (arcade), TOSEC (ordinateurs rétro).
 - **Comprend les formats courants** : roms nues, archives `.zip`, `.7z` et `.rar`, `.bin/.cue`, `.gdi`, `.ccd`, `.iso` et `.chd`, lus sans les extraire.
-- **Aide à sélectionner** : un jeu par région (1G1R), catégories, filtres enregistrés, choix manuels.
+- **Aide à sélectionner** : une version par jeu (principe 1G1R), catégories, filtres enregistrés, choix manuels.
 - **Gère les sets arcade** : état de chaque set (complet, partiel, manquant), roms du parent et du BIOS, reconstruction en sets non-merged.
-- **Construit le dossier de sortie** pour RetroBat, Batocera, ES-DE / RetroDECK ou un dossier simple, avec conversion facultative en `.zip` (TorrentZip), `.7z` ou `.chd`.
-- **Trouve les images** dans vos propres dossiers, sur libretro-thumbnails et, si vous le souhaitez, sur ScreenScraper.
+- **Construit le dossier de sortie** pour RetroBat, Batocera, ES-DE, RetroDECK, MiSTer, Analogue Pocket ou un dossier simple, avec conversion facultative en `.zip` (TorrentZip), `.7z` ou `.chd`.
+- **Trouve les images** dans vos propres dossiers et sur libretro-thumbnails.
+- **Exporte et importe un projet** dans un petit fichier, pour le retrouver sur un autre Mac.
 - **Produit des rapports** en CSV et en PDF.
 - **Embarque son aide**, en français et en anglais, consultable sans connexion.
 
@@ -34,7 +37,7 @@ Elle ne fournit aucun jeu, aucun BIOS et aucun fichier DAT : vous n'y gérez que
 ## Installation
 
 1. Téléchargez le fichier `.dmg` depuis la [page des versions](https://github.com/AdaptedSoft/AS-roms/releases).
-2. Ouvrez-le et glissez « Gestionnaire ROMS » dans le dossier Applications.
+2. Ouvrez-le et glissez « AS-ROMS » dans le dossier Applications.
 3. Éjectez le disque du `.dmg`.
 
 ### Premier lancement
@@ -43,14 +46,14 @@ L'application n'est pas signée par un développeur identifié auprès d'Apple. 
 
 1. Lancez l'application une première fois, puis fermez le message de macOS.
 2. Ouvrez **Réglages Système › Confidentialité et sécurité**.
-3. Descendez jusqu'à la section Sécurité : une ligne mentionne « Gestionnaire ROMS ». Cliquez **Ouvrir quand même**.
+3. Descendez jusqu'à la section Sécurité : une ligne mentionne « AS-ROMS ». Cliquez **Ouvrir quand même**.
 4. Confirmez avec votre mot de passe ou Touch ID.
 
 La même notice se trouve dans l'application, menu **Aide › Notice d'installation et de premier lancement**.
 
 ### Mise à jour
 
-L'application ne se met jamais à jour toute seule. Choisissez **Gestionnaire ROMS › Rechercher les mises à jour…** pour savoir si une version plus récente est publiée ; elle propose alors d'ouvrir la page de téléchargement dans votre navigateur.
+L'application ne se met jamais à jour toute seule. Choisissez **AS-ROMS › Rechercher les mises à jour…** pour savoir si une version plus récente est publiée ; elle propose alors d'ouvrir la page de téléchargement dans votre navigateur.
 
 ## Accès à Internet
 
@@ -88,7 +91,7 @@ Pour utiliser ScreenScraper dans votre propre construction, copiez `Config/Secre
 
 ## Licence
 
-Gestionnaire ROMS est un logiciel libre, distribué sous la [licence publique générale GNU version 3](LICENSE), sans aucune garantie.
+AS-ROMS est un logiciel libre, distribué sous la [licence publique générale GNU version 3](LICENSE), sans aucune garantie.
 
 ### Composants tiers
 

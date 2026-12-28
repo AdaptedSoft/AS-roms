@@ -18,7 +18,7 @@ A short signature computed from the content of a file (CRC, MD5, SHA-1). Two ide
 
 ### Dump {#dump}
 
-The result of copying a game from its original medium. A “verified” dump was confirmed by several independent copies. A “bad dump” is a faulty copy.
+The result of copying a game from its original medium. A “verified reference copy” was confirmed by several independent copies. A “faulty copy” (bad dump) has errors.
 
 ### BIOS {#bios}
 
@@ -90,15 +90,15 @@ Sound recordings that replace, for a few old games, sounds the emulator cannot r
 
 Three ways to arrange arcade games. **Non-merged**: each archive holds everything its game needs. **Split**: a clone's archive only holds its own files, and needs the parent's. **Merged**: clones are stored inside the parent's archive.
 
-## Output {#sortie}
+## Destination {#sortie}
 
 ### Frontend {#frontend}
 
 The program that shows your collection on screen and starts the games: RetroBat, Batocera, ES-DE…
 
-### Profile {#profile}
+### Device or game software {#profile}
 
-The setting that arranges games, BIOS files and images the way a given frontend expects them.
+Also called profile: the setting that arranges games, BIOS files and images the way a given frontend expects them.
 
 ### Target folder {#target}
 
@@ -108,7 +108,7 @@ The folder you choose to receive the sorted collection. It is the only place, wi
 
 The list, file by file, of what would be written to the target folder. It writes nothing.
 
-### Consolidation {#consolidation}
+### Copy {#consolidation}
 
 The real copy of the selected games to the target folder, with every file verified.
 

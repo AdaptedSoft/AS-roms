@@ -51,6 +51,30 @@ public struct HashCache: Codable, Sendable, Equatable {
         }
     }
 
+    /// Retire les fichiers disparus des dossiers donnés. Un dossier absent (disque débranché) garde les siens.
+    public mutating func removeMissingFiles(under folders: [String]) {
+        let files = FileManager.default
+        let prefixes = folders.filter { files.fileExists(atPath: $0) }.map { $0.hasSuffix("/") ? $0 : $0 + "/" }
+        guard !prefixes.isEmpty else { return }
+        records = records.filter { path, _ in
+            !prefixes.contains(where: path.hasPrefix) || files.fileExists(atPath: path)
+        }
+    }
+
+    private static let updateLock = NSLock()
+
+    /// Ajoute des enregistrements au cache sur disque, relu d'abord : deux analyses qui finissent ensemble
+    /// ne se défont pas l'une l'autre.
+    public static func update(at url: URL, adding newRecords: [Record], cleaning folders: [String]) throws {
+        updateLock.lock()
+        defer { updateLock.unlock() }
+        let stored = load(from: url)
+        var cache = stored
+        cache.removeMissingFiles(under: folders)
+        cache.merge(newRecords)
+        if !newRecords.isEmpty || cache.count != stored.count { try cache.save(to: url) }
+    }
+
     /// Charge le cache ; un fichier absent ou illisible donne un cache vide.
     public static func load(from url: URL) -> HashCache {
         guard let data = try? Data(contentsOf: url),

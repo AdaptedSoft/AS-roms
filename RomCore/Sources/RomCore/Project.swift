@@ -17,6 +17,8 @@ public struct Project: Codable, Identifiable, Sendable, Equatable {
     public var sources: [SourceFolder]
     /// DAT de référence choisi dans la bibliothèque (étape Référence).
     public var datID: UUID?
+    /// DAT attendu après un import (F-37), tant qu'aucun DAT n'est choisi.
+    public var expectedDat: DatReference?
     /// Dossiers contenant les BIOS (facultatif, F-08) ; lus seulement, comme les sources.
     public var biosFolders: [SourceFolder]
     /// Dossiers d'images désignés (F-02, lot 6) ; les dossiers « images » et « videos » des sources
@@ -55,7 +57,7 @@ public struct Project: Codable, Identifiable, Sendable, Equatable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case schemaVersion, id, name, createdAt, updatedAt, currentStep, stepStates, sources, datID, biosFolders, mediaFolders, group, sortIndex, selection, output
+        case schemaVersion, id, name, createdAt, updatedAt, currentStep, stepStates, sources, datID, biosFolders, mediaFolders, group, sortIndex, selection, output, expectedDat
     }
 
     public init(from decoder: Decoder) throws {
@@ -74,6 +76,7 @@ public struct Project: Codable, Identifiable, Sendable, Equatable {
         group = try container.decodeIfPresent(String.self, forKey: .group)
         sortIndex = try container.decodeIfPresent(Int.self, forKey: .sortIndex) ?? 0
         selection = try container.decodeIfPresent(SelectionSettings.self, forKey: .selection) ?? SelectionSettings()
+        expectedDat = try container.decodeIfPresent(DatReference.self, forKey: .expectedDat)
         output = try container.decodeIfPresent(OutputSettings.self, forKey: .output) ?? OutputSettings()
     }
 

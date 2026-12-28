@@ -84,11 +84,14 @@ public struct DatPackEntry: Identifiable, Sendable, Equatable {
 public enum DatLibraryError: Error, Equatable, LocalizedError {
     case recordNotFound
     case entryNotFound(String)
+    /// L'exemplaire de la bibliothèque est plus récent : remplacement à confirmer (I14).
+    case olderVersion(name: String, existing: String, candidate: String)
 
     public var errorDescription: String? {
         switch self {
         case .recordNotFound: CoreText.text("error.datLibrary.recordNotFound")
         case .entryNotFound(let name): CoreText.text("error.datLibrary.entryNotFound %@", name)
+        case .olderVersion(let name, let existing, let candidate): CoreText.text("error.datLibrary.older %@ %@ %@", name, existing, candidate)
         }
     }
 }
@@ -114,15 +117,34 @@ public struct DatLibrary: Sendable {
 
     // MARK: - Index
 
+    /// Copie de l'index précédent, relue si l'index est illisible.
+    private var previousIndexURL: URL { directory.appendingPathComponent("index.precedent.json") }
+
+    private func readIndex(at url: URL) -> Index? {
+        (try? Data(contentsOf: url)).flatMap { try? JSONCoding.decoder.decode(Index.self, from: $0) }
+    }
+
+    /// L'index existe mais ne se lit pas : la liste vient alors de sa copie.
+    public var isIndexDamaged: Bool {
+        FileManager.default.fileExists(atPath: indexURL.path) && readIndex(at: indexURL) == nil
+    }
+
     public func records() -> [DatRecord] {
-        guard let data = try? Data(contentsOf: indexURL),
-              let index = try? JSONCoding.decoder.decode(Index.self, from: data) else { return [] }
+        guard let index = readIndex(at: indexURL) ?? readIndex(at: previousIndexURL) else { return [] }
         return index.records.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
     }
 
     private func save(_ records: [DatRecord]) throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let data = try JSONCoding.encoder.encode(Index(records: records))
+        if let current = try? Data(contentsOf: indexURL) {
+            if readIndex(at: indexURL) != nil {
+                try current.write(to: previousIndexURL, options: [.atomic])
+            } else {
+                // Index abîmé : mis de côté, jamais écrasé.
+                try current.write(to: directory.appendingPathComponent("index.illisible.json"), options: [.atomic])
+            }
+        }
         try data.write(to: indexURL, options: [.atomic])
     }
 
@@ -148,9 +170,10 @@ public struct DatLibrary: Sendable {
         return base
     }
 
-    /// Importe un DAT depuis ses données. Un DAT de même nom déjà présent est remplacé.
+    /// Importe un DAT depuis ses données. Un DAT de même nom déjà présent est remplacé ; s'il est plus récent
+    /// et que `allowOlder` est faux, l'import est refusé (`olderVersion`).
     @discardableResult
-    public func importDat(data: Data, originalFileName: String, now: Date = Date(), overrides: DatHeaderOverrides? = nil) throws -> DatImportOutcome {
+    public func importDat(data: Data, originalFileName: String, now: Date = Date(), overrides: DatHeaderOverrides? = nil, allowOlder: Bool = true) throws -> DatImportOutcome {
         var dat = try DatParser.parse(data)
         overrides?.apply(to: &dat.header)
         if dat.header.name.isEmpty {
@@ -159,6 +182,9 @@ public struct DatLibrary: Sendable {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         var records = self.records()
         let existing = records.first { $0.name == dat.header.name }
+        if let existing, !allowOlder, DatVersion.compare(dat.header.version, existing.version) == .orderedAscending {
+            throw DatLibraryError.olderVersion(name: existing.name, existing: existing.version, candidate: dat.header.version)
+        }
         let id = existing?.id ?? UUID()
         let fileName = "\(id.uuidString).dat"
         try data.write(to: directory.appendingPathComponent(fileName), options: [.atomic])
@@ -172,9 +198,9 @@ public struct DatLibrary: Sendable {
         return .added(record)
     }
 
-    public func importDat(from url: URL, now: Date = Date()) throws -> DatImportOutcome {
+    public func importDat(from url: URL, now: Date = Date(), allowOlder: Bool = true) throws -> DatImportOutcome {
         let data = try Data(contentsOf: url)
-        return try importDat(data: data, originalFileName: url.lastPathComponent, now: now)
+        return try importDat(data: data, originalFileName: url.lastPathComponent, now: now, allowOlder: allowOlder)
     }
 
     /// Retire un DAT de la bibliothèque (copie interne à l'application, pas un fichier utilisateur).

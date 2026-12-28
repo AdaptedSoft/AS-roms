@@ -133,14 +133,18 @@ struct OneGameRulesSheet: View {
             Button { move(index, index - 1) } label: { Image(systemName: "chevron.up") }
                 .disabled(index == 0)
                 .help("oneGame.moveUp")
+                .accessibilityLabel(Text("oneGame.moveUp"))
             Button { move(index, index + 1) } label: { Image(systemName: "chevron.down") }
                 .disabled(index == count - 1)
                 .help("oneGame.moveDown")
+                .accessibilityLabel(Text("oneGame.moveDown"))
             if let remove {
                 Button(role: .destructive, action: remove) { Image(systemName: "minus.circle") }
                     .help("oneGame.remove")
+                    .accessibilityLabel(Text("oneGame.remove"))
             }
         }
+        .accessibilityElement(children: .contain)
         .buttonStyle(.borderless)
     }
 
@@ -159,7 +163,7 @@ struct OneGameRulesSheet: View {
 
     private func exceptionRow(_ name: String, symbol: String, tint: Color, key: LocalizedStringKey, remove: @escaping () -> Void) -> some View {
         HStack {
-            Image(systemName: symbol).foregroundStyle(tint)
+            Image(systemName: symbol).foregroundStyle(tint).accessibilityHidden(true)
             VStack(alignment: .leading) {
                 Text(name)
                 Text(key).font(.caption).foregroundStyle(.secondary)
@@ -168,6 +172,7 @@ struct OneGameRulesSheet: View {
             Button(role: .destructive, action: remove) { Image(systemName: "minus.circle") }
                 .buttonStyle(.borderless)
                 .help("oneGame.remove")
+                .accessibilityLabel(Text("a11y.removeException \(name)"))
         }
     }
 

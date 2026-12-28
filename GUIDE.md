@@ -1,10 +1,10 @@
-# Guide de fonctionnement — Gestionnaire ROMS
+# Guide de fonctionnement — AS-ROMS
 
 Ce document explique, pour quiconque découvre le projet, comment l'application fonctionne et pourquoi. Il est tenu à jour à chaque version. Le cahier des charges et le suivi d'avancement sont des documents de travail, qui ne sont pas publiés avec le code.
 
 ## À quoi sert l'application
 
-Gestionnaire ROMS est une application macOS native (Apple Silicon, macOS 15 ou plus récent) qui analyse une collection de roms d'émulateurs, la compare à des fichiers de référence (DAT), aide à choisir quoi garder, puis produit un dossier propre, prêt pour un frontend comme RetroBat. Les lots 0 à 6 sont livrés : socle, analyse, disques et BIOS, sélection, sortie et consolidation, arcade, images.
+AS-ROMS est une application macOS native (Apple Silicon, macOS 15 ou plus récent) qui analyse une collection de roms d'émulateurs, la compare à des fichiers de référence (DAT), aide à choisir quoi garder, puis produit un dossier propre, prêt pour un frontend comme RetroBat. Les lots 0 à 6 sont livrés : socle, analyse, disques et BIOS, sélection, sortie et consolidation, arcade, images.
 
 ## Principes qui ne changent jamais
 
@@ -38,7 +38,11 @@ Supprimer un projet n'efface que sa fiche et son rapport d'analyse.
 
 Un projet correspond à une collection, par exemple « NES » ou « Saturn ». La fenêtre principale est unique : la barre latérale à gauche liste les projets, un par ligne, avec la pastille d'état de son étape en cours. **Seul le projet ouvert déplie ses six étapes** : cliquer un autre projet l'ouvre et replie le précédent ; replier le projet ouvert ramène à l'accueil. Les projets se trient (manuellement, par date ou par nom), se rangent dans des groupes, se renomment et se suppriment via le bouton « … » de chaque ligne.
 
-Pour avancer, un seul bouton, toujours au même endroit en haut à droite : **« Continuer : » suivi du nom de l'étape suivante** (raccourci ⌘]). Il est grisé tant que l'étape n'est pas prête, et son infobulle dit ce qui manque. ⌘[ revient à l'étape précédente, comme un clic sur une étape dans la barre latérale.
+**Exporter et importer un projet.** « Exporter le projet… » (bouton « … » ou menu Fichier) écrit un petit fichier `.projetroms` : nom, groupe, réglages de sélection et de sortie, référence du DAT et, sauf case cochée, emplacement des dossiers. Il ne contient ni rom, ni DAT, ni mot de passe, ni dossier cible. L'application refuse de l'écrire dans un dossier source. « Importer un projet… » (menu Fichier et accueil) crée toujours un nouveau projet. Ses dossiers sont marqués « Accès perdu » : le bouton « Désigner… » les rattache. Son DAT est rattaché s'il est déjà dans la bibliothèque (fichier identique) ; sinon l'étape Catalogue (DAT) nomme celui qu'il faut importer. Un fichier abîmé, plus récent que l'application ou d'une autre sorte est refusé, sans rien créer.
+
+**Supprimer un groupe.** Deux commandes : garder ses projets, ou les supprimer avec lui. La seconde les liste d'abord, « Annuler » étant le choix par défaut. Elle est refusée pendant une copie, arrête une analyse en cours, et n'efface que les données de l'application.
+
+Pour avancer, un seul bouton, toujours au même endroit en bas à droite : **« Continuer : » suivi du nom de l'étape suivante** (raccourci ⌘]). Il est grisé tant que l'étape n'est pas prête, et son infobulle dit ce qui manque. Le bouton **« Retour »**, juste à sa gauche (raccourci ⌘[), revient à l'étape précédente, comme un clic sur une étape dans la barre latérale.
 
 L'inspecteur à droite est fermé au départ. Il s'ouvre de lui-même quand vous sélectionnez un jeu à l'étape Sélection, et se montre ou se cache par le bouton en haut à droite. Hors sélection d'un jeu, il présente le projet : nom, groupe, DAT, dates, sources.
 
@@ -46,13 +50,13 @@ Revenir à une étape précédente ne perd rien : les étapes suivantes passent 
 
 ## Les six étapes
 
-### 1. Sources
+### 1. Mes dossiers
 
 Deux cadres : les dossiers de roms et, séparément, les dossiers de BIOS. On ajoute un dossier par bouton ou en le glissant dans le cadre. Quand plusieurs dossiers portent le même nom (par exemple trois dossiers « nes » rangés dans des dossiers parents différents), chacun est nommé par le bout de chemin qui le distingue, comme « ROMS_old/nes », partout dans l'application ; le chemin complet s'affiche sous le nom et en info-bulle. L'accès aux dossiers est mémorisé entre deux lancements (bac à sable macOS). Les dossiers d'images locales se désignent à part (voir ci-dessous).
 
 **Dossiers d'images (lot 6).** Les dossiers « images » et « videos » présents dans chaque source (disposition RetroBat / Batocera) sont pris en compte sans rien faire. Tout autre dossier d'images se désigne dans le cadre « Dossiers d'images » : dossier ES-DE (`ES-DE/downloaded_media/<système>`), sortie de Skraper, packs Progetto-Snaps (.zip lus sans extraction). Ces dossiers sont lus seulement, jamais modifiés.
 
-### 2. Référence
+### 2. Catalogue (DAT)
 
 Choix du DAT qui décrit la collection. La bibliothèque DAT (fenêtre ⌘⇧D) accueille les fichiers No-Intro (fichier ou pack zip, glissé ou importé ; No-Intro impose un téléchargement manuel), Redump (téléchargement direct depuis l'application, système par système), et les DAT arcade. Un projet est lié à un DAT ; si le DAT change de version, l'étape Analyse le signale.
 
@@ -62,7 +66,7 @@ Choix du DAT qui décrit la collection. La bibliothèque DAT (fenêtre ⌘⇧D) 
 - **MAME 2003-Plus** : XML téléchargé directement depuis le dépôt GitHub du cœur ; sa « version » est la date de sa dernière modification dans le dépôt.
 - **FBNeo** : liste des DAT publiés dans le dépôt GitHub (arcade, plus quelques consoles) ; chacun se télécharge d'un clic, la version d'en-tête est complétée par la date du dépôt.
 
-Seuls `raw.githubusercontent.com` et `api.github.com` sont contactés pour ces téléchargements. À l'étape Référence, un DAT arcade affiche son cœur ; il faut prendre celui que RetroBat lance réellement.
+Seuls `raw.githubusercontent.com` et `api.github.com` sont contactés pour ces téléchargements. À l'étape Catalogue (DAT), un DAT arcade affiche son cœur ; il faut prendre celui que RetroBat lance réellement.
 
 ### 3. Analyse
 
@@ -92,7 +96,7 @@ Les BIOS et les périphériques sont listés à part des jeux (filtre « Type »
 
 **Fichiers ignorés** : images, vidéos, mp3, manuels et textes, fichiers de configuration des frontends et téléchargements inachevés (.tmp) ne sont jamais des roms. Ils sont sautés sans être lus, sur disque comme dans les archives, pour ne pas polluer la liste des inconnus. Les pistes audio de jeux sur disque (.wav, .ogg, .flac), les .xml et les .dat ne sont pas ignorés.
 
-Si une source ne contient aucun fichier analysable (dossier vide, mal choisi, ou ne contenant que des fichiers ignorés), un bandeau le signale en tête de l'étape Analyse, avec un bouton vers l'étape Sources.
+Si une source ne contient aucun fichier analysable (dossier vide, mal choisi, ou ne contenant que des fichiers ignorés), un bandeau le signale en tête de l'étape Analyse, avec un bouton vers l'étape Mes dossiers.
 
 Le rapport s'exporte en CSV ou en PDF (état complet, roms manquantes, fichiers inconnus). Une analyse annulée conserve ce qui a été fait.
 
@@ -104,7 +108,7 @@ Les règles se combinent dans cet ordre :
 
 1. **Exclusions** (bouton « Exclure ») : catégories, genres, régions (celles présentes dans la collection ; un jeu « Japan, USA » reste tant qu'une de ses régions n'est pas exclue), et autres règles (jeux complets seulement, dumps vérifiés seulement, fichiers inconnus exclus). Par défaut : mauvais dumps exclus, inconnus exclus, complets seulement.
 2. **Une version par jeu** (règle dite 1G1R) : quand un jeu existe en plusieurs versions (régions, langues, révisions), une seule est gardée. Les versions d'un même jeu sont reconnues par les liens parent/clone du DAT No-Intro ; sans ces liens (Redump), par le titre. Les disques d'un jeu multi-disques vont ensemble. La version gardée est celle qui satisfait le mieux les critères, dans l'ordre choisi : région préférée, langue préférée, standard vidéo (PAL / NTSC), dump vérifié, jeu complet, révision la plus récente. Les préréglages France (par défaut), Europe, USA et Japon fixent les régions, langues et standard ; le bouton « Règles… » permet de tout modifier.
-3. **Exceptions par nom**, prioritaires sur tout : « Toujours garder » et « Toujours exclure ». Elles se posent d'un clic sur la pastille d'une ligne (retenu → toujours exclure, exclu → toujours garder, exception → retour aux règles), par le menu contextuel sur une ou plusieurs lignes, ou dans l'inspecteur du jeu. Une exception vaut pour tous les disques du jeu. « Toujours exclure » l'emporte sur « toujours garder ».
+3. **Exceptions par nom**, prioritaires sur tout : « Toujours garder » et « Toujours exclure ». Elles se posent avec la case à cocher d'une ligne (cochée : gardé ; décochée : exclu ; si plusieurs lignes sont sélectionnées, la case agit sur toutes ; aucune exception n'est créée quand les règles donnent déjà l'état voulu), par le menu contextuel sur une ou plusieurs lignes, ou dans l'inspecteur du jeu. Une exception vaut pour tous les disques du jeu. « Toujours exclure » l'emporte sur « toujours garder ».
 
 Au-dessus de la liste : filtre texte (nom, région, parent), menu « Région affichée » (n'agit que sur l'affichage), affichage Tous / Retenus / Exclus, résumé (jeux retenus, fichiers, taille). La colonne « Motif » et l'inspecteur disent pourquoi un jeu est écarté, par exemple « Autre version retenue : … ».
 
@@ -135,12 +139,13 @@ L'inspecteur d'un jeu affiche une section « Images » : une vignette par type a
 
 Les images reçues vont dans le dossier de l'application (`Images/<système>/<type>/`), jamais ailleurs, et sont rattachées aux jeux comme les images locales. Une image déjà reçue n'est jamais retéléchargée ; un jeu introuvable n'est pas redemandé avant trente jours. Progression, annulation et bilan (téléchargées, déjà présentes, introuvables, échecs, fiches) dans la feuille.
 
-### 5. Sortie
+### 5. Destination
 
 À gauche, les réglages, enregistrés dans le projet :
 
-- **Dossier cible** : choisi par le panneau système, accès mémorisé. Tout ce que l'application écrit va sous ce dossier.
-- **Profil de frontend** : RetroBat (par défaut), Batocera, ES-DE / RetroDECK, ou aucun. Le profil fixe l'arborescence : « roms/nes/… » pour RetroBat, « ROMs/nes/… » pour ES-DE, les BIOS dans « bios/ ». Le nom du dossier système est déduit du DAT du projet ; si le DAT n'est pas dans la table, un nom est dérivé du nom du DAT et un avertissement le signale.
+- **Dossier cible** : choisi par le panneau système, accès mémorisé. Tout ce que l'application écrit va sous ce dossier. Il doit être séparé des dossiers du projet (roms, BIOS, images) : l'application refuse une cible qui est l'un d'eux, qui est placée dedans ou qui en contient un. Le contrôle est refait à l'ajout d'un dossier et juste avant la copie. La place libre affichée vaut aussi pour les disques externes.
+- **Appareil ou logiciel de jeu** (profil) : RetroBat (par défaut), Batocera, ES-DE, RetroDECK, MiSTer, Analogue Pocket, ou aucun. Le profil fixe l'arborescence : « roms/nes/… » pour RetroBat, « ROMs/nes/… » pour ES-DE, les BIOS dans « bios/ ». Le nom du dossier système est déduit du DAT du projet ; si le DAT n'est pas dans la table, un nom est dérivé du nom du DAT et un avertissement le signale.
+- **RetroDECK, MiSTer, Analogue Pocket** (25 décembre 2026, d'après la documentation de chacun, jamais essayés sur l'appareil). RetroDECK : « roms/ », « bios/ » et images dans « ES-DE/downloaded_media/ », la cible étant le dossier « retrodeck ». MiSTer : « games/NES/… » ; les .7z et .rar sont extraits, un jeu sur disque a son dossier avec tous ses disques, les archives MAME vont dans « games/mame/ ». Analogue Pocket : « Assets/nes/common/… » ; toutes les archives sont extraites, les .chd et l'arcade ne sont pas pris en charge. Sur ces deux appareils, les BIOS sont renommés et rangés avec les jeux, aucune image n'est copiée, et un système sans emplacement connu n'est pas exporté : la simulation le dit.
 - **Format** : copie à l'identique ; compression .zip au format TorrentZip (même contenu → archive identique au bit près, quel que soit l'outil, et un zip source déjà conforme est copié tel quel) ; compression .7z (LZMA2) ; conversion .chd sans perte des jeux .cue/.bin et .iso, comme chdman (les .chd existants sont copiés tels quels, les .gdi et .ccd aussi). Une rom mal nommée à l'intérieur d'une archive source reprend son nom du DAT dans l'archive produite.
 - **Sous-dossiers de classement** : par lettre (A, B, …, # pour les titres commençant par un chiffre), par région, ou les deux dans l'ordre choisi, à l'intérieur du dossier système.
 - **BIOS** : copie des BIOS trouvés à l'analyse dans le dossier bios, sous leur nom attendu.
@@ -155,26 +160,34 @@ Seules les options qui s'appliquent au projet sont proposées : la conversion en
 - Les fichiers inconnus ne sont copiés que si la sélection les inclut, sous leur nom d'origine.
 - La même simulation sur les mêmes fichiers et réglages donne toujours la même liste.
 
-**Collections arcade (lot 5c).** Avec un DAT MAME ou FBNeo, l'étape Sortie remplace le choix du format et des sous-dossiers par une section « Sets arcade » :
+**Collections arcade (lot 5c).** Avec un DAT MAME ou FBNeo, l'étape Destination remplace le choix du format et des sous-dossiers par une section « Sets arcade » :
 
 - **Organisation** : *non-merged* (recommandé : chaque jeu est autonome, son archive contient toutes ses roms, celles partagées avec le parent comprises), *split* (le clone ne contient que ses roms propres et l'archive du parent est exportée avec lui, même s'il n'est pas retenu), ou *merged* (les clones retenus sont rangés dans l'archive du parent).
-- **Sets complets uniquement** : un jeu dont il manque une rom, un disque ou un périphérique n'est pas exporté ; la simulation liste ces sets dans un bandeau. Décoché, le jeu est reconstruit avec ce qui existe, avec la remarque « set incomplet ».
+- **Seulement les jeux complets** : un jeu dont il manque une rom, un disque ou un périphérique n'est pas exporté ; la simulation liste ces sets dans un bandeau. Décoché, le jeu est reconstruit avec ce qui existe, avec la remarque « set incomplet ».
 
 Chaque archive est **reconstruite** en TorrentZip d'après le DAT : les roms sont prises dans n'importe quelle archive des sources, sous leur nom officiel, puis relues et comparées aux empreintes du DAT. Les **fichiers annexes** requis par les jeux retenus sont ajoutés automatiquement (F-19) : archives de BIOS (neogeo.zip… ; un BIOS utilisable mais incomplet est exporté avec les roms trouvées, remarque « variantes facultatives manquantes ») et de périphériques dans le dossier des jeux, disques .chd dans un sous-dossier au nom du set (`roms/mame/area51/area51.chd`), samples dans `bios/<cœur>/samples/` (`bios/mame/samples`, `bios/mame2003-plus/samples`, `bios/fbneo/samples`). Le dossier système dépend du cœur du DAT : `roms/mame` pour MAME et MAME 2003-Plus, `roms/fbneo` pour FBNeo. Ces emplacements sont ceux attendus par RetroBat avec les cœurs libretro. Recette du 15 novembre 2026 : un clone non-merged sans son parent et un jeu Neo Geo avec son BIOS exporté à côté démarrent avec le moteur FBNeo de RetroArch ; l'emplacement des samples et un cœur MAME n'ont pas pu être essayés sur ce Mac.
 
-**Images (lot 6c, F-11, F-13).** La section « Images » de l'étape Sortie copie, pour chaque jeu retenu, une image par type coché (capture, jaquette, écran-titre, marquee, vidéo), prise d'abord dans vos dossiers puis dans les images téléchargées. L'emplacement suit le profil : RetroBat et Batocera `roms/<système>/images/<jeu>-image.png` (capture), `-thumb` (jaquette), `-title`, `-marquee` et `videos/<jeu>-video.mp4` ; ES-DE `ES-DE/downloaded_media/<système>/screenshots`, `covers`, `titlescreens`, `marquees`, `videos` ; sans profil `images/<jeu>-<type>.png`. Pour l'arcade, l'image porte le nom du set et n'est copiée que si le set l'est. Une image rangée dans un pack .zip (Progetto-Snaps) est extraite à la volée, le pack n'est pas modifié. Comme tout fichier écrit, chaque image est relue et vérifiée, et l'annulation la déplace dans « _annulé ».
+**Images (lot 6c, F-11, F-13).** La section « Images » de l'étape Destination copie, pour chaque jeu retenu, une image par type coché (capture, jaquette, écran-titre, marquee, vidéo), prise d'abord dans vos dossiers puis dans les images téléchargées. L'emplacement suit le profil : RetroBat et Batocera `roms/<système>/images/<jeu>-image.png` (capture), `-thumb` (jaquette), `-title`, `-marquee` et `videos/<jeu>-video.mp4` ; ES-DE `ES-DE/downloaded_media/<système>/screenshots`, `covers`, `titlescreens`, `marquees`, `videos` ; sans profil `images/<jeu>-<type>.png`. Pour l'arcade, l'image porte le nom du set et n'est copiée que si le set l'est. Une image rangée dans un pack .zip (Progetto-Snaps) est extraite à la volée, le pack n'est pas modifié. Comme tout fichier écrit, chaque image est relue et vérifiée, et l'annulation la déplace dans « _annulé ».
 
 Les modèles de dossiers (F-33) acceptent désormais aussi l'**éditeur** et l'**année** (métadonnées ScreenScraper ou DAT arcade ; « Other » quand l'information manque), dans l'ordre où les cases sont cochées.
 
-### 6. Exécution et rapport
+### 6. Copie et rapport
 
 L'exécution suit exactement le plan simulé ; sans simulation, rien ne démarre. Le récapitulatif rappelle la cible, le nombre de jeux et de fichiers, le volume et l'espace libre. Si des fichiers déjà présents doivent être remplacés, une confirmation est demandée avant de lancer. En arrivant sur l'étape, le plan est recalculé s'il n'est plus en mémoire (application relancée, consolidation terminée ou annulée) : le récapitulatif et le bouton de lancement sont toujours là, la dernière opération en dessous.
 
 Pendant la copie : progression, fichier en cours, bouton « Arrêter ». Chaque fichier est d'abord écrit sous un nom temporaire, par clone APFS quand la source et la cible sont sur le même volume (instantané, sans espace supplémentaire), sinon par copie classique. Il est ensuite relu et comparé à son empreinte ; en cas de différence, le fichier n'est pas livré et l'erreur est signalée. Un fichier qui occupait déjà la destination est déplacé dans « _annulé/<date de l'opération>/remplacés/ » avant d'être remplacé. Rien n'est jamais effacé, en dehors des fichiers temporaires de l'opération elle-même.
 
-Le journal de l'opération est enregistré après chaque fichier dans le dossier de l'application. Une copie arrêtée ou interrompue par une fermeture reprend là où elle s'était arrêtée, sans recopier ce qui l'a déjà été.
+Le journal de l'opération est enregistré après chaque fichier dans le dossier de l'application. Une copie arrêtée ou interrompue par une fermeture reprend là où elle s'était arrêtée, sans recopier ce qui l'a déjà été. La reprise suit les réglages et le dossier cible du départ, même s'ils ont changé depuis.
 
-« Annuler cette consolidation » déplace les fichiers copiés par l'opération dans « _annulé/<date de l'opération>/ » et remet à leur place les fichiers qu'elle avait remplacés. Le dossier « _annulé » reste à votre disposition ; l'application n'y touche plus. Des boutons « Ouvrir dans le Finder » donnent accès au dossier cible et au dossier « _annulé » depuis l'étape Exécution, au dossier cible depuis l'étape Sortie, et à chaque dossier source depuis l'étape Sources ou l'inspecteur (clic droit).
+Une archive qui contient plusieurs jeux, ou un jeu réparti sur plusieurs archives, est livrée par extraction des seuls fichiers du jeu voulu. Un BIOS rangé dans une archive est livré extrait, sous son nom attendu.
+
+Sur une clé FAT32 ou exFAT, macOS ajoute à côté de chaque fichier un fichier caché « ._nom ». L'application ne peut pas les retirer (protection de macOS). RetroBat et Batocera les ignorent, sauf si l'affichage des fichiers cachés y est activé. Pour les retirer, dans le Terminal : `dot_clean -m` suivi du chemin du dossier copié.
+
+Règles de sûreté ajoutées en décembre 2026 : l'avancement est enregistré avant et après la mise en place de chaque fichier, et la copie s'arrête si cet enregistrement échoue ; « Arrêter » agit au milieu d'un gros fichier ; le Mac ne se met pas en veille ; quitter pendant une copie demande confirmation ; un projet en cours de copie ne peut pas être supprimé ; un fichier apparu dans la cible après la simulation n'est jamais remplacé ; si une conversion .chd échoue, les fichiers d'origine sont copiés à la place. La place exigée comprend une marge de 1 % (100 Mo au moins). Avec le profil RetroBat, les caractères que Windows refuse dans un nom deviennent un tiret.
+
+L'annulation exige que le disque cible soit branché. Un fichier modifié depuis la copie est laissé en place et signalé. Si des déplacements échouent, l'annulation peut être relancée.
+
+« Annuler cette copie » déplace les fichiers copiés par l'opération dans « _annulé/<date de l'opération>/ » et remet à leur place les fichiers qu'elle avait remplacés. Le dossier « _annulé » reste à votre disposition ; l'application n'y touche plus. Des boutons « Ouvrir dans le Finder » donnent accès au dossier cible et au dossier « _annulé » depuis l'étape Copie et rapport, au dossier cible depuis l'étape Destination, et à chaque dossier source depuis l'étape Mes dossiers ou l'inspecteur (clic droit).
 
 Pour une archive ou un .chd produit, la vérification relit chaque entrée ou chaque piste et la compare à son empreinte ; un .chd est de plus contrôlé par son SHA-1 interne.
 
@@ -207,7 +220,7 @@ Les liens vers Dat-o-Matic, TOSEC et Progetto-Snaps, comme la page de téléchar
 
 L'application ne se met pas à jour toute seule et ne cherche jamais seule une nouvelle version : ni au lancement, ni à intervalles.
 
-**Menu Gestionnaire ROMS › Rechercher les mises à jour…** (sous « À propos »). L'application demande à GitHub le numéro de la dernière version publiée du projet, le compare au sien, et affiche l'un de ces résultats dans une petite fenêtre :
+**Menu AS-ROMS › Rechercher les mises à jour…** (sous « À propos »). L'application demande à GitHub le numéro de la dernière version publiée du projet, le compare au sien, et affiche l'un de ces résultats dans une petite fenêtre :
 
 | Résultat | Ce que vous voyez |
 | --- | --- |
@@ -226,15 +239,15 @@ Chaque recherche est inscrite au journal (« Recherche de mise à jour »).
 
 L'application embarque son aide, lisible sans connexion, en français ou en anglais selon la langue de l'interface.
 
-- **Menu Aide** : « Aide de Gestionnaire ROMS » (⌘?) ouvre l'aide à la page de l'étape affichée, ou aux premiers pas si aucun projet n'est ouvert ; « Premiers pas », « Glossaire » et « Notice d'installation et de premier lancement » ouvrent directement ces pages.
+- **Menu Aide** : « Aide d'AS-ROMS » (⌘?) ouvre l'aide à la page de l'étape affichée, ou aux premiers pas si aucun projet n'est ouvert ; « Premiers pas », « Glossaire » et « Notice d'installation et de premier lancement » ouvrent directement ces pages.
 - **Bouton « ? »** de la barre d'outils : même effet que ⌘?, la page de l'étape affichée.
 - **Fenêtre d'aide** : la liste des pages à gauche, dans l'ordre du parcours (pour commencer, les six étapes, pour aller plus loin, à consulter) ; la page à droite. Les liens d'une page mènent à une autre page de l'aide ; aucun lien ne sort de l'application.
 
 Les pages sont des fichiers texte rangés dans l'application, un par page et par langue (`Gestionnaire ROMS/Resources/fr.lproj/help-*.md` et `en.lproj/help-*.md`). Ce guide reste la source du contenu français : toute modification du guide qui change le comportement décrit doit être reportée dans la page d'aide correspondante, dans les deux langues. Des tests vérifient que les deux langues ont les mêmes pages, le même plan et aucun lien cassé.
 
-Les quatorze pages : Premiers pas, Principes, une page par étape (1. Sources à 6. Exécution et rapport), Arcade, Images, Fenêtres annexes, Limites connues, Glossaire, Notice d'installation et de premier lancement.
+Les quatorze pages : Premiers pas, Principes, une page par étape (1. Mes dossiers à 6. Copie et rapport), Arcade, Images, Fenêtres annexes, Limites connues, Glossaire, Notice d'installation et de premier lancement.
 
-**Le glossaire dans les écrans.** Un petit bouton « i » suit les termes techniques là où ils apparaissent : DAT (étape Référence), empreinte et organisation des sets (Analyse), une version par jeu (Sélection), profil de frontend, sets arcade et format de sortie (Sortie). Il affiche la définition du glossaire dans une bulle, avec un lien « Voir le glossaire » qui ouvre l'aide sur ce terme. La définition affichée est celle du fichier du glossaire : il n'y a qu'un seul texte à tenir à jour.
+**Le glossaire dans les écrans.** Un petit bouton « i » suit les termes techniques là où ils apparaissent : DAT (étape Catalogue (DAT)), empreinte et organisation des sets (Analyse), une version par jeu (Sélection), appareil ou logiciel de jeu, sets arcade et format de sortie (Sortie). Il affiche la définition du glossaire dans une bulle, avec un lien « Voir le glossaire » qui ouvre l'aide sur ce terme. La définition affichée est celle du fichier du glossaire : il n'y a qu'un seul texte à tenir à jour.
 
 **L'accueil de premier lancement.** Tant qu'aucun projet n'existe, la zone centrale présente l'application : les six étapes avec une ligne chacune, les trois principes (dossiers d'origine seulement lus, rien d'écrit sans simulation, aucun fichier supprimé), et deux boutons, « Lire les premiers pas » et « Créer mon premier projet… ». Dès qu'un projet existe, la liste des projets reprend sa place.
 
@@ -243,7 +256,7 @@ Les quatorze pages : Premiers pas, Principes, une page par étape (1. Sources à
 
 - **Bibliothèque DAT** (⌘⇧D) : DAT importés, versions, téléchargements Redump et arcade (MAME 2003-Plus, FBNeo), guide d'import No-Intro.
 - **Journal** (⌘⇧J) : historique des opérations, filtrable.
-- **Réglages** : langue (français, anglais ; sinon celle du Mac), types d'images affichés et vignette de la liste, compte ScreenScraper (identifiants dans le trousseau, bouton « Vérifier »).
+- **Réglages** : langue (français, anglais ; sinon celle du Mac), types d'images affichés et vignette de la liste, compte ScreenScraper (identifiants dans le trousseau, bouton « Vérifier » ; visible mais grisé tant que l'application est construite sans identifiants développeur).
 
 ## Langues
 
@@ -265,8 +278,13 @@ Le fichier est écrit dans `build/diffusion/`, qui n'est pas suivi par Git.
 
 **Ce que contient une version publiée.** Aucun identifiant développeur ScreenScraper : le script refuse de fabriquer le `.dmg` si l'application construite en contient (fichier `Config/Secrets.xcconfig` présent au moment de la construction) ; les images viennent des dossiers de l'utilisateur et de libretro-thumbnails. Aucun jeu, aucun BIOS, aucun DAT.
 
+## Le nom de l'application
+
+L'application s'appelait « Gestionnaire ROMS » jusqu'à la version 1.0. L'identifiant technique, le dossier de données, le trousseau et le projet Xcode gardent l'ancien nom : l'application renommée retrouve ainsi les projets, les DAT et les réglages existants. Installée à côté de la version 1.0, elle partage ses données ; l'ancienne se met à la corbeille.
+
 ## Limites connues
 
+- Redump est contacté sans chiffrement : le site ne répond pas en https. Un DAT pourrait en théorie être modifié pendant le téléchargement.
 - Le glisser-déposer d'un projet d'un groupe à un autre dans la barre latérale ne fonctionne pas ; utiliser le menu « … ».
 - Sans lien parent/clone dans le DAT, deux jeux différents portant le même titre seraient confondus par la règle « une version par jeu ».
 - La complétude multi-disques ne vaut que pour les DAT qui listent chaque disque.

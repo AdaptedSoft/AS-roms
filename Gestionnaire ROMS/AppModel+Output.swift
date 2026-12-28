@@ -13,6 +13,8 @@ final class OutputSession {
     /// Espace libre sur le volume de la cible, lu lors de la simulation.
     var freeSpace: Int64?
     var targetAccessLost = false
+    /// La cible touche un dossier du projet (projet réglé avant l'avenant 1.7) : la copie sera refusée.
+    var targetConflict: TargetGuard.Conflict?
     /// Date du rapport et réglages utilisés par le plan, pour savoir s'il est à jour.
     var planReportDate: Date?
     var planSelection: SelectionSettings?
@@ -43,6 +45,11 @@ extension AppModel {
         guard let project = project(projectID) else { return }
         let granted = url.startAccessingSecurityScopedResource()
         defer { if granted { url.stopAccessingSecurityScopedResource() } }
+        // Avenant 1.7 : jamais un dossier du projet comme cible, ni dedans, ni au-dessus.
+        if let conflict = TargetGuard.conflict(target: url, protected: protectedFolders(of: project)) {
+            refuse(conflict, files: [url.path], projectID: projectID)
+            return
+        }
         var settings = project.output
         settings.targetPath = url.path
         settings.targetBookmark = try? FolderBookmark.make(for: url)
@@ -95,7 +102,8 @@ extension AppModel {
                 if resolved.url.startAccessingSecurityScopedResource() { accessed.append(resolved.url) }
             }
             session.targetAccessLost = !FileManager.default.isReadableFile(atPath: targetURL.path)
-            session.freeSpace = (try? targetURL.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey]))?.volumeAvailableCapacityForImportantUsage
+            session.targetConflict = TargetGuard.conflict(target: targetURL, protected: protectedFolders(of: project))
+            session.freeSpace = FreeSpace.available(at: targetURL)
 
             let library = datLibrary
             let record = report.isArcade ? project.datID.flatMap { datRecord($0) } : nil
@@ -132,6 +140,39 @@ extension AppModel {
             }
             return
         }
+    }
+}
+
+// MARK: - Séparation source et cible (avenant 1.7)
+
+extension AppModel {
+    /// Dossiers que le projet lit et où rien ne doit être écrit : roms, BIOS et images.
+    func protectedFolders(of project: Project) -> [URL] {
+        (project.sources + project.biosFolders + project.mediaFolders).map(currentURL)
+    }
+
+    /// Emplacement actuel d'un dossier : celui du signet s'il répond (dossier déplacé), sinon le chemin enregistré.
+    private func currentURL(of folder: SourceFolder) -> URL {
+        folder.bookmark.flatMap { try? FolderBookmark.resolve($0).url } ?? folder.url
+    }
+
+    func currentTargetURL(of project: Project) -> URL? {
+        project.output.targetBookmark.flatMap { try? FolderBookmark.resolve($0).url } ?? project.output.targetURL
+    }
+
+    func describe(_ conflict: TargetGuard.Conflict) -> String {
+        let folder = (conflict.folder as NSString).abbreviatingWithTildeInPath
+        return switch conflict.relation {
+        case .same: String(localized: "target.conflict.same \(folder)")
+        case .inside: String(localized: "target.conflict.inside \(folder)")
+        case .above: String(localized: "target.conflict.above \(folder)")
+        }
+    }
+
+    func refuse(_ conflict: TargetGuard.Conflict, files: [String], projectID: UUID) {
+        let message = describe(conflict)
+        errorMessage = message
+        log(.error, details: message, files: files, projectID: projectID)
     }
 }
 

@@ -34,12 +34,19 @@ struct ReferenceStepView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // Projet importé (F-37) : son DAT n'est pas dans la bibliothèque.
+            if project.datID == nil, let expected = project.expectedDat {
+                Label("reference.expected \(expected.label)", systemImage: "info.circle")
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                Divider()
+            }
             if model.datRecords.isEmpty {
                 ContentUnavailableView {
                     Label("reference.empty.title", systemImage: "books.vertical")
                 } description: {
                     Text("reference.empty.description")
-                    Text("datLibrary.dropHint")
                 } actions: {
                     Button("reference.import") { showImporter = true }
                         .buttonStyle(.borderedProminent)
@@ -51,7 +58,8 @@ struct ReferenceStepView: View {
                     .textFieldStyle(.roundedBorder)
                     .padding(12)
                 Table(filteredRecords, selection: selection) {
-                    TableColumn("datLibrary.column.name", value: \.name)
+                    TableColumn("datLibrary.column.name") { record in Text(record.name).help(record.name) }
+                        .width(min: 220, ideal: 360)
                     TableColumn("datLibrary.column.source") { record in
                         Text(record.source.titleKey)
                     }
@@ -91,7 +99,15 @@ struct ReferenceStepView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .padding(12)
+            .padding([.horizontal, .top], 12)
+            // Formats acceptés, toujours visibles : rien d'autre ne disait qu'un .zip ou un .7z convient.
+            Text("datLibrary.dropHint")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 12)
+                .padding(.top, 6)
+                .padding(.bottom, 12)
         }
         .onAppear(perform: autoSelect)
         .onChange(of: model.datRecords) { autoSelect() }
@@ -106,6 +122,8 @@ struct ReferenceStepView: View {
         .dropDestination(for: URL.self) { urls, _ in
             let accepted = urls.filter(DatFileTypes.isAccepted)
             if let url = accepted.first { handle(url) }
+            // Le Finder reste sinon au premier plan, et les boutons de l'application paraissent grisés.
+            NSApp.activate()
             return !accepted.isEmpty
         } isTargeted: { isDropTargeted = $0 }
         .overlay {
@@ -147,7 +165,7 @@ struct ReferenceStepView: View {
 
     /// Sans DAT choisi, le seul DAT de la bibliothèque est pris d'office.
     private func autoSelect() {
-        guard project.datID == nil, model.datRecords.count == 1, let only = model.datRecords.first else { return }
+        guard project.datID == nil, project.expectedDat == nil, model.datRecords.count == 1, let only = model.datRecords.first else { return }
         model.selectDat(only.id, for: project.id)
     }
 

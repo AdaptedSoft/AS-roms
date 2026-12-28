@@ -222,6 +222,8 @@ struct AnalysisStepView: View {
     @State private var filter = ""
     @State private var tab: Tab = .roms
     @State private var statusFilter: StatusFilter = .all
+    @State private var romGeneration = TableGeneration()
+    @State private var setGeneration = TableGeneration()
     @State private var exportDocument: CSVDocument?
     @State private var pdfDocument: DataDocument?
     @State private var pdfName = ""
@@ -360,6 +362,16 @@ struct AnalysisStepView: View {
     }
 
     private var controls: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            controlRow
+            Text(level == .quick ? "analysis.level.quick.hint" : "analysis.level.full.hint")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+        .padding(12)
+    }
+
+    private var controlRow: some View {
         HStack(spacing: 12) {
             Picker("analysis.level", selection: $level) {
                 Text("analysis.level.quick").tag(ScanLevel.quick)
@@ -368,9 +380,6 @@ struct AnalysisStepView: View {
             .pickerStyle(.segmented)
             .frame(maxWidth: 320)
             .disabled(session?.isRunning ?? false)
-            Text(level == .quick ? "analysis.level.quick.hint" : "analysis.level.full.hint")
-                .font(.callout)
-                .foregroundStyle(.secondary)
             GlossaryButton(term: "hash")
             Spacer()
             if let report = session?.report, !(session?.isRunning ?? false) {
@@ -390,7 +399,6 @@ struct AnalysisStepView: View {
                 .disabled(project.sources.isEmpty)
             }
         }
-        .padding(12)
     }
 
     private func exportMenu(_ report: AnalysisReport) -> some View {
@@ -564,7 +572,7 @@ struct AnalysisStepView: View {
     private func summary(_ report: AnalysisReport) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             if report.hasDat {
-                HStack(spacing: 20) {
+                FlowLayout {
                     stat("analysis.summary.matched \(report.summary.matched)", systemImage: RomStatus.matched.symbolName, color: .green)
                     stat("analysis.summary.misnamed \(report.summary.misnamed)", systemImage: RomStatus.misnamed.symbolName, color: .orange)
                     stat("analysis.summary.unknown \(report.summary.unknown)", systemImage: RomStatus.unknown.symbolName, color: .secondary)
@@ -575,12 +583,11 @@ struct AnalysisStepView: View {
                         let problems = bios.filter { $0.entry.required && ($0.state == .missing || $0.state == .invalid) }.count
                         stat("analysis.summary.bios \(problems)", systemImage: "cpu", color: problems == 0 ? .secondary : .red)
                     }
-                    Spacer()
                 }
                 .font(.body)
             }
             if let arcade = report.arcade {
-                HStack(spacing: 20) {
+                FlowLayout {
                     HStack(spacing: 5) {
                         stat("analysis.summary.layout \(Text(arcade.summary.layout.titleKey))", systemImage: "square.stack.3d.up", color: .primary)
                         GlossaryButton(term: "layout")
@@ -588,11 +595,10 @@ struct AnalysisStepView: View {
                     stat("analysis.summary.arcadeBios \(arcade.summary.biosComplete) \(arcade.summary.biosTotal)", systemImage: "memorychip", color: arcade.summary.biosComplete == arcade.summary.biosTotal ? .secondary : .orange)
                     stat("analysis.summary.devices \(arcade.summary.devicesComplete) \(arcade.summary.devicesTotal)", systemImage: "cpu", color: arcade.summary.devicesComplete == arcade.summary.devicesTotal ? .secondary : .orange)
                     stat("analysis.summary.partialGames \(arcade.summary.gamesPartial)", systemImage: "circle.lefthalf.filled", color: arcade.summary.gamesPartial == 0 ? .secondary : .orange)
-                    Spacer()
                 }
                 .font(.body)
             }
-            HStack(spacing: 20) {
+            FlowLayout {
                 stat("analysis.summary.files \(report.filesScanned)", systemImage: "doc", color: .secondary)
                 stat("analysis.summary.roms \(report.roms.count)", systemImage: "gamecontroller", color: .secondary)
                 stat("analysis.summary.cacheHits \(report.cacheHits)", systemImage: "bolt", color: .secondary)
@@ -613,7 +619,9 @@ struct AnalysisStepView: View {
                     Label("analysis.cancelled", systemImage: "stop.circle")
                         .foregroundStyle(.orange)
                 }
-                Spacer()
+            }
+            .font(.callout)
+            HStack {
                 Picker("analysis.tab", selection: $tab) {
                     Text("analysis.tab.roms").tag(Tab.roms)
                     if report.isArcade {
@@ -628,10 +636,10 @@ struct AnalysisStepView: View {
                     Text("analysis.tab.issues").tag(Tab.issues)
                 }
                 .pickerStyle(.segmented)
-                .frame(maxWidth: 400)
+                .fixedSize()
                 .labelsHidden()
+                Spacer(minLength: 0)
             }
-            .font(.callout)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -726,22 +734,26 @@ struct AnalysisStepView: View {
                             Image(systemName: "opticaldisc")
                                 .foregroundStyle(.secondary)
                                 .help(Text(dynamicKey("discKind.\(kind.rawValue)")))
+                                .accessibilityLabel(Text(dynamicKey("discKind.\(kind.rawValue)")))
                         }
                         Text(row.title)
                             .fontWeight(row.children == nil ? .regular : .semibold)
+                            .help(row.title)
                     }
                 }
                 TableColumn("analysis.column.datName") { row in
                     if row.status == .misnamed, let name = row.datName {
-                        Text(name)
+                        Text(name).help(name)
                     } else if let game = row.gameName, row.status == .matched || row.children != nil {
                         Text(game)
                             .foregroundStyle(.secondary)
+                            .help(game)
                     }
                 }
                 TableColumn("analysis.column.container") { row in
                     Text(row.path)
                         .truncationMode(.middle)
+                        .help(row.path)
                 }
                 TableColumn("analysis.column.source") { row in
                     if let sourceID = row.sourceID {
@@ -785,6 +797,7 @@ struct AnalysisStepView: View {
                     }
                 }
             }
+            .id(romGeneration.id(for: rows.map(\.id)))
         }
     }
 
@@ -851,7 +864,7 @@ struct AnalysisStepView: View {
                 .width(min: 100, ideal: 110)
                 TableColumn("analysis.column.set", value: \.name)
                     .width(min: 80, ideal: 100)
-                TableColumn("analysis.column.description", value: \.description)
+                TableColumn("analysis.column.description") { set in Text(set.description).help(set.description) }
                 // Le type n'est une colonne que si tous les types sont affichés (D-05).
                 if setKindFilter == .all {
                     TableColumn("analysis.column.kind") { set in
@@ -893,6 +906,7 @@ struct AnalysisStepView: View {
                 }
                 .width(min: 100, ideal: 160)
             }
+            .id(setGeneration.id(for: rows.map(\.id)))
         }
     }
 
@@ -944,7 +958,7 @@ struct AnalysisStepView: View {
                 TableColumn("analysis.bios.column.file", value: \.entry.fileName)
                     .width(min: 120, ideal: 160)
                 TableColumn("analysis.bios.column.description") { status in
-                    Text(status.entry.description)
+                    Text(status.entry.localizedDescription)
                 }
                 TableColumn("analysis.bios.column.required") { status in
                     Text(status.entry.required ? "analysis.bios.required" : "analysis.bios.optional")

@@ -69,7 +69,7 @@ struct OutputStepView: View {
     private var isArcade: Bool { report?.isArcade ?? false }
     /// Le projet contient des jeux sur disque (.cue, .gdi, .ccd, .iso regroupés, ou .chd).
     private var hasDiscGames: Bool { report?.roms.contains { $0.rom.groupID != nil || $0.rom.container == .chd } ?? false }
-    private var availableFormats: [OutputFormat] { OutputFormat.allCases.filter { $0 != .chd || hasDiscGames } }
+    private var availableFormats: [OutputFormat] { settings.profile.supportedFormats.filter { $0 != .chd || hasDiscGames } }
     private var hasFoundBios: Bool { report?.bios?.contains { $0.state == .present || $0.state == .presentUnverified } ?? false }
     private var datSource: DatSource { project.datID.flatMap { model.datRecord($0) }?.source ?? .mame }
 
@@ -104,7 +104,7 @@ struct OutputStepView: View {
                     } else {
                         Text("output.target.none").foregroundStyle(.secondary)
                     }
-                    HStack {
+                    FlowLayout(spacing: 8) {
                         Button("output.target.choose") { showTargetPicker = true }
                         if let path = settings.targetPath {
                             Button {
@@ -114,7 +114,6 @@ struct OutputStepView: View {
                             }
                             .help("finder.open")
                         }
-                        Spacer()
                         if let free = session?.freeSpace {
                             Text("output.freeSpace \(Text(free, format: .byteCount(style: .file)))")
                                 .font(.caption)
@@ -130,13 +129,13 @@ struct OutputStepView: View {
                         ForEach(FrontendProfile.allCases, id: \.self) { Text($0.titleKey).tag($0) }
                     }
                     .labelsHidden()
-                    if isArcade, settings.profile != .none, let folder = settings.profile.arcadeSystemFolder(for: datSource) {
-                        Text("output.systemFolder \(settings.profile.romsRoot + "/" + folder)")
+                    if let folder = gamesFolder {
+                        Text("output.systemFolder \(folder)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                    } else if settings.profile != .none, let datName = report?.datName ?? project.datID.flatMap({ model.datRecord($0) })?.name {
-                        let folder = settings.profile.systemFolder(forDatName: datName) ?? FrontendProfile.fallbackSystemFolder(forDatName: datName)
-                        Text("output.systemFolder \(settings.profile.romsRoot + "/" + folder)")
+                    }
+                    if let hint = targetHint {
+                        Text(hint)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -152,9 +151,15 @@ struct OutputStepView: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         Toggle("output.arcade.completeOnly", isOn: arcadeBinding(\.completeSetsOnly))
+                        if !settings.profile.isDevice {
                         Text("output.arcade.auxiliary \(settings.profile.biosRoot + "/" + FrontendProfile.arcadeCoreFolder(for: datSource) + "/samples")")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        } else if settings.profile.arcadeSystemFolder(for: datSource) != nil {
+                            Text("output.arcade.auxiliary.mister")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     } header: {
                         GlossaryHeader(titleKey: "output.arcade", term: "layout")
                     }
@@ -168,7 +173,7 @@ struct OutputStepView: View {
                         ForEach(availableFormats, id: \.self) { Text($0.titleKey).tag($0) }
                     }
                     .labelsHidden()
-                    if settings.format == .chd, hasDiscGames {
+                    if settings.format == .chd, availableFormats.contains(.chd) {
                         Text("output.format.chdHint")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -200,6 +205,8 @@ struct OutputStepView: View {
                     }
                 }
                 }
+                // MiSTer et Analogue Pocket n'affichent pas d'images de jeux.
+                if settings.profile.mediaLayout != .unsupported {
                 Section("output.media") {
                     Toggle("output.media.copy", isOn: binding(\.copyMedia))
                     if settings.copyMedia {
@@ -215,10 +222,11 @@ struct OutputStepView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                }
                 Section {
                     // Case BIOS seulement si des BIOS ont été trouvés (P-19).
                     if !isArcade, hasFoundBios {
-                        Toggle("output.bios", isOn: binding(\.copyBios))
+                        Toggle(biosToggleKey, isOn: binding(\.copyBios))
                     }
                     Toggle("output.replace", isOn: binding(\.replaceExisting))
                     Text("output.replace.hint").font(.caption).foregroundStyle(.secondary)
@@ -266,11 +274,33 @@ struct OutputStepView: View {
         )
     }
 
+    /// Dossier des jeux sous la cible, d'après le profil et le DAT ; `nil` si le système n'a pas de place.
+    private var gamesFolder: String? {
+        let profile = settings.profile
+        guard profile != .none else { return nil }
+        if isArcade { return profile.arcadeSystemFolder(for: datSource).map { profile.gamesBase(systemFolder: $0) } }
+        guard let datName = report?.datName ?? project.datID.flatMap({ model.datRecord($0) })?.name else { return nil }
+        let folder = profile.systemFolder(forDatName: datName) ?? (profile.isDevice ? nil : FrontendProfile.fallbackSystemFolder(forDatName: datName))
+        return folder.map { profile.gamesBase(systemFolder: $0) }
+    }
+
+    private var biosToggleKey: LocalizedStringKey { settings.profile.isDevice ? "output.bios.device" : "output.bios" }
+
+    /// Dossier à choisir comme cible, pour les profils où ce n'est pas évident.
+    private var targetHint: LocalizedStringKey? {
+        switch settings.profile {
+        case .retrodeck: "output.profile.hint.retrodeck"
+        case .mister: "output.profile.hint.mister"
+        case .pocket: "output.profile.hint.pocket"
+        case .retrobat, .batocera, .esde, .none: nil
+        }
+    }
+
     private var mediaLayoutHint: LocalizedStringKey {
         switch settings.profile.mediaLayout {
         case .emulationStation: "output.media.hint.es"
         case .esde: "output.media.hint.esde"
-        case .flat: "output.media.hint.flat"
+        case .flat, .unsupported: "output.media.hint.flat"
         }
     }
 
@@ -336,6 +366,9 @@ struct OutputStepView: View {
     private func planView(_ plan: CopyPlan, session: OutputSession) -> some View {
         let rows = filteredItems(plan)
         return VStack(spacing: 0) {
+            if let conflict = session.targetConflict {
+                banner(Text(verbatim: model.describe(conflict)))
+            }
             if session.targetAccessLost {
                 banner("output.warning.targetLost")
             }
@@ -348,11 +381,26 @@ struct OutputStepView: View {
             if plan.warnings.contains(.datUnavailable) {
                 banner("output.warning.datUnavailable")
             }
+            if plan.warnings.contains(.systemNotSupported) {
+                banner("output.warning.systemNotSupported \(String(localized: String.LocalizationValue("profile." + plan.settings.profile.rawValue)))")
+            }
+            if !plan.unsupportedGames.isEmpty {
+                banner("output.warning.unsupportedGames \(plan.unsupportedGames.count) \(plan.unsupportedGames.prefix(5).joined(separator: ", ") + (plan.unsupportedGames.count > 5 ? "…" : ""))")
+            }
+            if !plan.unplacedBios.isEmpty {
+                banner("output.warning.unplacedBios \(plan.unplacedBios.joined(separator: ", "))")
+            }
+            if !plan.biosToReanalyze.isEmpty {
+                banner("output.warning.biosToReanalyze \(plan.biosToReanalyze.joined(separator: ", "))")
+            }
+            if !plan.notCopied.isEmpty {
+                banner("output.warning.notCopied \(plan.notCopied.count) \(plan.notCopied.prefix(5).joined(separator: ", ") + (plan.notCopied.count > 5 ? "…" : ""))")
+            }
             if !plan.skippedSets.isEmpty {
                 let names = plan.skippedSets.prefix(12).map { arcadeTitle($0) }.joined(separator: ", ") + (plan.skippedSets.count > 12 ? "…" : "")
                 banner("output.warning.skippedSets \(plan.skippedSets.count) \(names)")
             }
-            if let free = session.freeSpace, free < plan.bytesToWrite {
+            if let free = session.freeSpace, free < plan.bytesRequired {
                 banner("output.warning.space")
             }
             HStack(spacing: 14) {
@@ -457,10 +505,12 @@ struct OutputStepView: View {
         }
     }
 
-    private func banner(_ text: LocalizedStringKey) -> some View {
+    private func banner(_ key: LocalizedStringKey) -> some View { banner(Text(key)) }
+
+    private func banner(_ text: Text) -> some View {
         VStack(spacing: 0) {
             HStack {
-                Label(text, systemImage: "exclamationmark.triangle")
+                Label { text } icon: { Image(systemName: "exclamationmark.triangle") }
                     .foregroundStyle(.orange)
                 Spacer()
             }

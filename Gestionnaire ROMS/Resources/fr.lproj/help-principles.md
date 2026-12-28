@@ -6,7 +6,7 @@ Ces règles ne dépendent d'aucun réglage. Elles s'appliquent toujours.
 
 L'application ne crée, ne renomme, ne déplace et ne supprime jamais un fichier dans un dossier que vous lui donnez à analyser. Elle se contente de le lire.
 
-Tout ce qu'elle écrit va à deux endroits seulement : le dossier cible que vous choisissez à l'étape Sortie, et son propre dossier de travail.
+Tout ce qu'elle écrit va à deux endroits seulement : le dossier cible que vous choisissez à l'étape Destination, et son propre dossier de travail.
 
 ## Rien n'est jamais supprimé {#aucune-suppression}
 
@@ -26,7 +26,7 @@ Tout fonctionne sans connexion, sauf les téléchargements et la recherche de mi
 
 | Vous demandez | Site contacté |
 | --- | --- |
-| Un DAT Redump | redump.org |
+| Un DAT Redump | redump.org (sans chiffrement : le site ne le propose pas) |
 | Un DAT arcade (MAME 2003-Plus, FBNeo) | GitHub |
 | Des images en ligne | libretro-thumbnails, puis ScreenScraper si vous avez saisi un compte |
 | Savoir si une nouvelle version de l'application existe | GitHub |

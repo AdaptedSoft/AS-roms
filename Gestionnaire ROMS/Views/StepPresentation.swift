@@ -57,6 +57,7 @@ struct StepStateBadge: View {
         Image(systemName: state.symbolName)
             .foregroundStyle(state.color)
             .accessibilityLabel(Text(state.titleKey))
+            .help(Text(state.titleKey))
     }
 }
 

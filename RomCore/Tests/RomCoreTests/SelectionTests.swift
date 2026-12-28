@@ -52,6 +52,15 @@ struct RomNameTests {
         #expect(ParsedName.parse("Hanafuda Yuukyou Den (Japan)").genres == [.cards])
         #expect(ParsedName.parse("Shogi Meikan (Japan)").genres == [.board])
         #expect(ParsedName.parse("Super Mario Bros. (World)").genres.isEmpty)
+        // Mots entiers seulement (audit, C1).
+        #expect(ParsedName.parse("Samba de Amigo (USA)").genres.isEmpty)
+        #expect(ParsedName.parse("Indigo Prophecy (USA)").genres.isEmpty)
+        #expect(ParsedName.parse("Donald Trump's Trump Castle (USA)").genres == [.casino])
+        #expect(ParsedName.parse("Trump Boy (Japan)").genres == [.cards])
+        #expect(ParsedName.parse("Igo Meikan (Japan)").genres == [.board])
+        #expect(ParsedName.parse("Vegas Slots (USA)").genres == [.casino])
+        #expect(!ParsedName.parse("[BIOS] Nintendo Game Boy (World)").flags.contains(.badDump))
+        #expect(ParsedName.parse("Jeu (USA) [b1]").flags.contains(.badDump))
         #expect(ParsedName.parse("Golf (USA)").genres.isEmpty, "« go » ne doit pas être pris dans « golf »")
     }
 

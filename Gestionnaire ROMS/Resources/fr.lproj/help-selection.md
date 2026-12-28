@@ -6,7 +6,7 @@
 
 La liste montre les jeux présents dans vos dossiers. Le nom de chaque jeu est découpé en colonnes : titre, région, langues, version, catégories. Un clic droit sur l'en-tête du tableau choisit les colonnes affichées ; ce choix est mémorisé.
 
-Chaque ligne porte une pastille : **Retenu** ou **Exclu**. La colonne **Motif** dit pourquoi un jeu est écarté.
+Chaque ligne commence par une case à cocher : **cochée**, le jeu est gardé ; **décochée**, il est exclu. La colonne **Motif** dit pourquoi un jeu est écarté.
 
 ## Trois règles, dans cet ordre {#ordre}
 
@@ -18,18 +18,18 @@ Chaque ligne porte une pastille : **Retenu** ou **Exclu**. La colonne **Motif** 
 
 Le bouton **Exclure** ouvre un panneau à cocher :
 
-- **Catégories** : bêtas, prototypes, démos, hacks, jeux non licenciés, mauvais dumps…
+- **Catégories** : bêtas, prototypes, démos, hacks, jeux non licenciés, copies défectueuses…
 - **Genres** : devinés d'après le titre (cartes, mahjong, casino…).
 - **Régions** : celles qui existent dans votre collection. Un jeu « Japan, USA » reste tant qu'une de ses régions est gardée.
-- **Autres règles** : jeux complets seulement, dumps vérifiés seulement, fichiers inconnus exclus ou inclus.
+- **Autres règles** : jeux complets seulement, copies de référence vérifiées seulement, fichiers inconnus exclus ou inclus.
 
-Au départ, les mauvais dumps et les fichiers inconnus sont exclus, et seuls les jeux complets sont gardés.
+Au départ, les copies défectueuses et les fichiers inconnus sont exclus, et seuls les jeux complets sont gardés.
 
 ## Une version par jeu {#une-version}
 
 Un même jeu existe souvent en plusieurs versions : Europe, USA, Japon, révisions. Cette règle, souvent appelée [1G1R](help:glossary#1g1r), n'en garde qu'une.
 
-La version gardée est celle qui répond le mieux à vos préférences, dans cet ordre : région, langue, standard vidéo, dump vérifié, jeu complet, révision la plus récente.
+La version gardée est celle qui répond le mieux à vos préférences, dans cet ordre : région, langue, standard vidéo, copie de référence vérifiée, jeu complet, révision la plus récente.
 
 Un **préréglage** fixe ces préférences d'un clic : France, Europe, USA ou Japon. Le bouton **Règles…** permet de tout ajuster, y compris l'ordre des critères.
 
@@ -39,11 +39,15 @@ Les disques d'un jeu en plusieurs disques restent toujours ensemble.
 
 Pour forcer un jeu précis, deux exceptions : **Toujours garder** et **Toujours exclure**. Trois façons de les poser :
 
-- un clic sur la pastille de la ligne ;
+- la case à cocher de la ligne ;
 - un clic droit sur une ou plusieurs lignes ;
 - l'inspecteur du jeu, à droite.
 
 Une exception vaut pour tous les disques du jeu. Elle reste attachée au projet.
+
+Quand plusieurs lignes sont sélectionnées, cocher ou décocher l'une d'elles agit sur toutes. Pour ne garder que quelques jeux : affichez **Tous**, cliquez dans la liste, faites ⌘A, décochez une case, puis cochez les jeux voulus.
+
+Recocher un jeu que les règles gardent déjà ne crée pas d'exception. Avec **Une version par jeu**, décocher la version gardée peut en faire cocher une autre du même jeu.
 
 ## Trier ce que vous voyez {#affichage}
 
@@ -66,4 +70,4 @@ Le menu **Filtres** enregistre vos réglages sous un nom, pour les réappliquer 
 
 ## Étape suivante {#suite}
 
-**Continuer : Sortie** mène au choix du dossier cible. Voir [5. Sortie](help:output).
+**Continuer : Destination** mène au choix du dossier cible. Voir [5. Destination](help:output).

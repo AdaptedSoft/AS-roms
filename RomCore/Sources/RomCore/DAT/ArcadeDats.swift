@@ -176,7 +176,7 @@ public struct ArcadeDownloader: Sendable {
         guard ArcadeCatalog.allowedHosts.contains(url.host ?? "") else { throw NetworkError.hostNotAllowed(url.host ?? url.absoluteString) }
         var request = URLRequest(url: url)
         request.timeoutInterval = 180
-        request.setValue("Gestionnaire ROMS", forHTTPHeaderField: "User-Agent")
+        request.setValue("AS-ROMS", forHTTPHeaderField: "User-Agent")
         return request
     }
 

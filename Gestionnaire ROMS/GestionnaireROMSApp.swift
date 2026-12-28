@@ -3,12 +3,14 @@ import SwiftUI
 
 @main
 struct GestionnaireROMSApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel()
 
     var body: some Scene {
         Window("home.windowTitle", id: WindowID.home) {
             MainWindowView()
                 .environment(model)
+                .onAppear { appDelegate.model = model }
         }
         .defaultSize(width: 1_000, height: 640)
         // Les fenêtres uniques sont listées par macOS dans le menu Fenêtre : le raccourci est porté
@@ -20,6 +22,9 @@ struct GestionnaireROMSApp: App {
             }
             CommandGroup(replacing: .newItem) {
                 NewProjectCommand(model: model)
+            }
+            CommandGroup(replacing: .importExport) {
+                ProjectExchangeCommands(model: model)
             }
             CommandGroup(replacing: .help) {
                 HelpCommands(model: model)
@@ -62,12 +67,25 @@ struct GestionnaireROMSApp: App {
     }
 }
 
-enum WindowID {
-    static let home = "home"
-    static let journal = "journal"
-    static let datLibrary = "datLibrary"
-    static let help = "help"
-    static let update = "update"
+/// Export et import d'un projet (F-37) ; l'export vise le projet ouvert, sinon celui sélectionné à l'accueil.
+private struct ProjectExchangeCommands: View {
+    let model: AppModel
+    @Environment(\.openWindow) private var openWindow
+
+    private var projectID: UUID? {
+        (model.openProjectID ?? model.homeSelection).flatMap { model.project($0)?.id }
+    }
+
+    var body: some View {
+        Button("project.import") {
+            openWindow(id: WindowID.home)
+            ProjectPanels.import(model: model)
+        }
+        Button("project.export") {
+            if let projectID { ProjectPanels.export(projectID, model: model) }
+        }
+        .disabled(projectID == nil)
+    }
 }
 
 private struct NewProjectCommand: View {

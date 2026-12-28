@@ -12,7 +12,7 @@ Elle lit directement dans les archives .zip, .7z et .rar, sans rien extraire sur
 
 En arrivant sur l'étape, l'analyse se lance sans clic quand il n'y a pas encore de rapport, ou quand le rapport ne correspond plus au projet : DAT changé, dossier ajouté ou retiré.
 
-Le bouton **Annuler** l'arrête ; ce qui a déjà été calculé est conservé. Une analyse annulée n'est pas relancée dans votre dos : utilisez **Analyser à nouveau** quand vous le voulez.
+Le bouton **Arrêter** l'arrête ; ce qui a déjà été calculé est conservé. Une analyse arrêtée n'est pas relancée dans votre dos : utilisez **Analyser à nouveau** quand vous le voulez.
 
 Les empreintes sont gardées en mémoire d'une fois sur l'autre. Une deuxième analyse ne recalcule que les fichiers nouveaux ou modifiés : elle est beaucoup plus rapide que la première.
 
@@ -34,7 +34,7 @@ Les empreintes sont gardées en mémoire d'une fois sur l'autre. Une deuxième a
 | **Manquante** | Le DAT connaît ce fichier, vos dossiers ne l'ont pas. |
 | **Doublon** | Le même fichier est présent plusieurs fois ; chaque exemplaire est listé avec son dossier. |
 
-> Un fichier mal nommé n'est jamais renommé dans vos dossiers. Il sera copié sous son nom officiel dans le dossier cible, à l'étape Exécution.
+> Un fichier mal nommé n'est jamais renommé dans vos dossiers. Il sera copié sous son nom officiel dans le dossier cible, à l'étape Copie et rapport.
 
 ## Les onglets {#onglets}
 

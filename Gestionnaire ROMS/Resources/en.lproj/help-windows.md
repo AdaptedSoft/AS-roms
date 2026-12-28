@@ -6,7 +6,7 @@ Besides the main window, the app has four windows, opened from the menu or with 
 
 Shortcut ⌘⇧D, or the books button in the toolbar.
 
-It gathers the imported [DATs](help:glossary#dat), shared by all your projects, with their source, their version, the number of games and the import date. You import a DAT or a pack there, and start downloads. See [2. Reference](help:reference#bibliotheque).
+It gathers the imported [DATs](help:glossary#dat), shared by all your projects, with their source, their version, the number of games and the import date. You import a DAT or a pack there, and start downloads. See [2. Catalog (DAT)](help:reference#bibliotheque).
 
 ## Journal {#journal}
 
@@ -23,7 +23,7 @@ Shortcut ⌘, (comma), or the app's menu.
 | **General** | The version, the location of the app's data (**Show in Finder** button). |
 | **Language** | French, English, or the macOS language. The change requires relaunching the app. |
 | **Images** | The image types shown in the inspector, the image used as thumbnail and its size. |
-| **ScreenScraper** | Your ScreenScraper account, stored in the macOS keychain. The **Check** button verifies it. |
+| **ScreenScraper** | Your ScreenScraper account, stored in the macOS keychain. The **Check** button verifies it. Greyed out while ScreenScraper is not available in your version. |
 
 ## Inspector {#inspecteur}
 

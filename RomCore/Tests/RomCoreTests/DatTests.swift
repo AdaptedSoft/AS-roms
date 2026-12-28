@@ -246,3 +246,42 @@ struct RedumpTests {
         #expect((try? FileManager.default.contentsOfDirectory(atPath: tmp.path))?.isEmpty ?? true)
     }
 }
+
+@Suite("Bibliothèque de DAT robuste (audit, I8 et I14)")
+struct DatRobustnessTests {
+    private func dat(_ version: String, name: String = "Essai") -> Data {
+        Data("<?xml version=\"1.0\"?><datafile><header><name>\(name)</name><version>\(version)</version></header><game name=\"A\"><description>A</description><rom name=\"a\" size=\"1\" crc=\"1\"/></game></datafile>".utf8)
+    }
+
+    @Test("Un DAT coupé est annoncé incomplet, pas mal formé ; un DAT mal formé garde son message")
+    func truncated() throws {
+        let cut = dat("1").prefix(150)
+        #expect(throws: DatParserError.truncated) { try DatParser.parse(Data(cut)) }
+        let url = try TestFixtures.makeTempDirectory().appendingPathComponent("coupe.dat")
+        try cut.write(to: url)
+        #expect(throws: DatParserError.truncated) { try DatParser.parse(contentsOf: url) }
+        #expect { try DatParser.parse(Data("<datafile><game></rom></game></datafile>".utf8)) } throws: { error in
+            if case DatParserError.malformed = error { true } else { false }
+        }
+    }
+
+    @Test("Index abîmé : la copie précédente sert, l'index abîmé est mis de côté ; DAT plus ancien refusé sans accord")
+    func index() throws {
+        let library = DatLibrary(directory: try TestFixtures.makeTempDirectory())
+        try library.importDat(data: dat("2026-01-02"), originalFileName: "a.dat")
+        try library.importDat(data: dat("1", name: "Autre"), originalFileName: "b.dat")
+        let index = library.directory.appendingPathComponent("index.json")
+        try Data("{ coupé".utf8).write(to: index)
+        #expect(library.isIndexDamaged)
+        #expect(library.records().map(\.name) == ["Essai"])
+        try library.importDat(data: dat("1", name: "Autre"), originalFileName: "b.dat")
+        #expect(!library.isIndexDamaged)
+        #expect(library.records().map(\.name) == ["Autre", "Essai"])
+        #expect(try String(contentsOf: library.directory.appendingPathComponent("index.illisible.json"), encoding: .utf8) == "{ coupé")
+
+        #expect(throws: DatLibraryError.self) { try library.importDat(data: dat("2025-01-01"), originalFileName: "a.dat", allowOlder: false) }
+        #expect(library.records().last?.version == "2026-01-02")
+        try library.importDat(data: dat("2025-01-01"), originalFileName: "a.dat", allowOlder: true)
+        #expect(library.records().last?.version == "2025-01-01")
+    }
+}

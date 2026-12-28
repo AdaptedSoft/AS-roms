@@ -1,4 +1,4 @@
-# 1. Sources
+# 1. Mes dossiers
 
 À cette étape, vous indiquez où se trouvent vos fichiers. L'application les lira, sans jamais les modifier.
 
@@ -29,7 +29,7 @@ Si deux dossiers s'appellent tous les deux « nes », chacun est désigné par l
 
 macOS demande votre accord la première fois que vous désignez un dossier. Cet accord est mémorisé d'un lancement à l'autre.
 
-Chaque dossier porte une mention : **Accessible** ou **Accès perdu**. L'accès est perdu quand le dossier a été déplacé, renommé ou que son disque n'est pas branché. Rebranchez le disque, ou retirez le dossier du projet puis ajoutez-le de nouveau.
+Chaque dossier porte une mention : **Accessible** ou **Accès perdu**. L'accès est perdu quand le dossier a été déplacé, renommé ou que son disque n'est pas branché. Rebranchez le disque, cliquez **Désigner…** pour indiquer son nouvel emplacement, ou retirez le dossier du projet puis ajoutez-le de nouveau.
 
 ## Retirer un dossier {#retirer}
 
@@ -45,4 +45,4 @@ Les dossiers « images » et « videos » rangés dans un dossier de roms, comme
 
 ## Étape suivante {#suite}
 
-Dès qu'un dossier de roms est ajouté, le bouton **Continuer : Référence** s'active. Voir [2. Référence](help:reference).
+Dès qu'un dossier de roms est ajouté, le bouton **Continuer : Catalogue (DAT)** s'active. Voir [2. Catalogue (DAT)](help:reference).

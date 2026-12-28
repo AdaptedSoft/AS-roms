@@ -185,7 +185,7 @@ struct ConsolidationTests {
     func preconditions() throws {
         let fixture = try makeFixture()
         let tight = ConsolidationEnvironment(freeSpace: { _ in 1000 })
-        #expect(throws: ConsolidationError.insufficientSpace(needed: 150_000, available: 1000)) {
+        #expect(throws: ConsolidationError.insufficientSpace(needed: 100_150_000, available: 1000)) {
             try ConsolidationRunner.prepare(plan: fixture.plan, projectID: projectID, environment: tight)
         }
         #expect(try FileManager.default.contentsOfDirectory(atPath: fixture.target.path).isEmpty)
@@ -327,7 +327,7 @@ struct ConsolidationTests {
         #expect(scan.tracks[1].swappedHashes == StreamingHasher.hashes(of: track2))
 
         let corrupting = ConsolidationEnvironment(freeSpace: { _ in nil }, afterCopy: { temporary in
-            var data = try! Data(contentsOf: temporary); data[200] ^= 0xFF; try! data.write(to: temporary)
+            var data = try! Data(contentsOf: temporary); data[min(200, data.count - 1)] ^= 0xFF; try! data.write(to: temporary)
         })
         var replace = plan; replace.settings.replaceExisting = true
         let retry = try ConsolidationRunner.prepare(plan: replace, projectID: projectID, environment: corrupting)

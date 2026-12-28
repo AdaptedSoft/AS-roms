@@ -11,7 +11,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0A1B2C3D4E5F000000000001 /* Gestionnaire ROMS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Gestionnaire ROMS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A1B2C3D4E5F000000000001 /* AS-ROMS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "AS-ROMS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A1B2C3D4E5F000000000015 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
 		0A1B2C3D4E5F000000000016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		0A1B2C3D4E5F000000000017 /* Gestionnaire ROMS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Gestionnaire ROMS.entitlements"; sourceTree = "<group>"; };
@@ -47,7 +47,7 @@
 		0A1B2C3D4E5F000000000005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				0A1B2C3D4E5F000000000001 /* Gestionnaire ROMS.app */,
+				0A1B2C3D4E5F000000000001 /* AS-ROMS.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -93,7 +93,7 @@
 				0A1B2C3D4E5F000000000012 /* RomCore */,
 			);
 			productName = "Gestionnaire ROMS";
-			productReference = 0A1B2C3D4E5F000000000001 /* Gestionnaire ROMS.app */;
+			productReference = 0A1B2C3D4E5F000000000001 /* AS-ROMS.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -229,7 +229,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -238,9 +238,10 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.adaptedsoft.GestionnaireROMS;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Gestionnaire_ROMS;
+				PRODUCT_NAME = "AS-ROMS";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_STRICT_CONCURRENCY = complete;
 			};
@@ -256,7 +257,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -265,9 +266,10 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.adaptedsoft.GestionnaireROMS;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Gestionnaire_ROMS;
+				PRODUCT_NAME = "AS-ROMS";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_STRICT_CONCURRENCY = complete;
 			};

@@ -24,6 +24,8 @@ final class AppModel {
     /// Filtres enregistrés (F-23), partagés par tous les projets.
     var savedFilters: [SavedFilter] = []
     var datRecords: [DatRecord] = []
+    /// Question posée avant de remplacer un DAT par un plus ancien (nom, version présente, version du fichier).
+    var confirmOlderDat: @MainActor (String, String, String) -> Bool = AppModel.askOlderDat
     private(set) var journalEntries: [LogEntry] = []
     /// Message d'erreur à présenter à l'utilisateur, s'il y en a un.
     var errorMessage: String?
@@ -36,6 +38,10 @@ final class AppModel {
     var groupToRename: String?
     /// Projet dont la suppression est demandée (confirmation dans la fenêtre principale).
     var projectToDelete: UUID?
+    /// Groupe à supprimer avec ses projets (avenant 1.6).
+    var groupToDelete: String?
+    /// Ce qu'il reste à faire après l'import d'un projet (F-37).
+    var importNotice: ImportNotice?
     /// Tri des projets (avenant 1.2), mémorisé.
     var sortOrder: ProjectSortOrder {
         didSet { UserDefaults.standard.set(sortOrder.rawValue, forKey: "projectSortOrder") }
@@ -79,10 +85,15 @@ final class AppModel {
         self.consolidationStore = ConsolidationStore(directory: directories.consolidationsDirectory)
         self.savedFilters = filterLibrary.load()
         self.sortOrder = ProjectSortOrder(rawValue: UserDefaults.standard.string(forKey: "projectSortOrder") ?? "") ?? .manual
+        do { try journal.archiveOldEntries() } catch { report(error) }
         reloadJournal()
         reloadDats()
         log(.appLaunched, details: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
         reloadProjects()
+        if datLibrary.isIndexDamaged {
+            errorMessage = String(localized: "datLibrary.damaged")
+            log(.error, details: String(localized: "datLibrary.damaged"), files: [directories.datDirectory.path])
+        }
     }
 
     // MARK: - Projets
@@ -220,6 +231,11 @@ final class AppModel {
     /// Supprime la fiche d'un projet et son rapport (données de l'application) ; sources et DAT intacts.
     func deleteProject(_ id: UUID) {
         guard let project = project(id) else { return }
+        // Une copie en cours écrit dans la cible : sa trace ne doit pas disparaître avec la fiche.
+        guard executionSessions[id]?.isBusy != true else {
+            errorMessage = String(localized: "home.delete.busy \(project.name)")
+            return
+        }
         do {
             try repository.delete(id: id)
         } catch {
@@ -231,6 +247,8 @@ final class AppModel {
         scanSessions[id]?.task?.cancel()
         scanSessions[id] = nil
         selectionSessions[id] = nil
+        executionSessions[id] = nil
+        outputSessions[id] = nil
         mediaSessions[id]?.releaseAccess()
         mediaSessions[id] = nil
         onlineMediaSessions[id]?.worker?.cancel()
@@ -290,12 +308,23 @@ final class AppModel {
         guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue else {
             return
         }
+        // Avenant 1.7 : un dossier qui touche la cible déjà choisie est refusé.
+        if let target = currentTargetURL(of: project), let conflict = TargetGuard.conflict(target: target, protected: [url]) {
+            refuse(conflict, files: [url.path], projectID: id)
+            return
+        }
         let bookmark: Data?
         do {
             bookmark = try FolderBookmark.make(for: url)
         } catch {
             bookmark = nil
             log(.error, details: String(localized: "log.detail.bookmarkFailed \(error.localizedDescription)"), files: [url.path], projectID: id)
+        }
+        // Dossier déjà listé mais dont l'accès est perdu : le désigner de nouveau suffit à le retrouver.
+        let listed = role == .source ? project.sources : role == .bios ? project.biosFolders : project.mediaFolders
+        if let known = listed.first(where: { $0.url.standardizedFileURL.path == url.standardizedFileURL.path }) {
+            if known.bookmark.flatMap({ try? FolderBookmark.resolve($0) }) == nil { relinkFolder(known.id, to: url, in: id) }
+            return
         }
         let folder = SourceFolder(path: url.path, bookmark: bookmark)
         let added: Bool
@@ -339,6 +368,8 @@ final class AppModel {
         guard var project = project(id) else { return [:] }
         var result: [SourceFolder.ID: SourceAccess] = [:]
         var changed = false
+        // Lu avant : `check` modifie les listes du projet, qui ne peut pas être relu pendant ce temps.
+        let name = project.name
         func check(_ folders: inout [SourceFolder]) {
             for (index, folder) in folders.enumerated() {
                 var access = SourceAccess.lost
@@ -349,12 +380,12 @@ final class AppModel {
                             folders[index].bookmark = fresh
                             folders[index].path = resolved.url.path
                             changed = true
-                            log(.sourceAccessRestored, details: project.name, files: [resolved.url.path], projectID: id)
+                            log(.sourceAccessRestored, details: name, files: [resolved.url.path], projectID: id)
                         }
                     }
                 }
                 if access == .lost {
-                    log(.sourceAccessLost, details: project.name, files: [folder.path], projectID: id)
+                    log(.sourceAccessLost, details: name, files: [folder.path], projectID: id)
                 }
                 result[folder.id] = access
             }

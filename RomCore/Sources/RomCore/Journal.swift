@@ -8,6 +8,8 @@ public enum LogAction: String, Codable, Sendable, CaseIterable {
     case projectSaved
     case projectRenamed
     case projectDeleted
+    case projectExported
+    case projectImported
     case stepChanged
     case sourceAdded
     case sourceRemoved
@@ -91,6 +93,30 @@ public struct LogStore: Sendable {
         } else {
             try line.write(to: fileURL, options: [.atomic])
         }
+    }
+
+    /// Archive des entrées anciennes, à côté du journal.
+    public var archiveURL: URL {
+        fileURL.deletingPathExtension().appendingPathExtension("ancien." + fileURL.pathExtension)
+    }
+
+    /// Journal devenu gros : les entrées les plus anciennes passent dans l'archive, rien n'est perdu.
+    /// L'archive est écrite d'abord : une coupure entre les deux laisse au pire des lignes en double.
+    @discardableResult
+    public func archiveOldEntries(above limit: Int = 5_000_000, keeping: Int = 5_000) throws -> Bool {
+        let size = (try? FileManager.default.attributesOfItem(atPath: fileURL.path)[.size] as? NSNumber)?.intValue ?? 0
+        guard size > limit else { return false }
+        let lines = try Data(contentsOf: fileURL).split(separator: 0x0A)
+        guard lines.count > keeping else { return false }
+        func joined(_ part: ArraySlice<Data>) -> Data { part.reduce(into: Data()) { $0.append($1); $0.append(0x0A) } }
+        if !FileManager.default.fileExists(atPath: archiveURL.path) { try Data().write(to: archiveURL) }
+        let handle = try FileHandle(forWritingTo: archiveURL)
+        defer { try? handle.close() }
+        try handle.seekToEnd()
+        try handle.write(contentsOf: joined(lines.dropLast(keeping)))
+        try handle.synchronize()
+        try joined(lines.suffix(keeping)).write(to: fileURL, options: [.atomic])
+        return true
     }
 
     /// Toutes les entrées, de la plus ancienne à la plus récente. Les lignes illisibles sont ignorées.

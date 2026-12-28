@@ -56,6 +56,7 @@ struct HomeView: View {
                         if let selection { open(selection) }
                     }
                     .disabled(selection == nil)
+                    Button("project.import") { ProjectPanels.import(model: model) }
                     Button("home.newProject") { model.isCreatingProject = true }
                         .buttonStyle(.borderedProminent)
                 }
@@ -82,6 +83,7 @@ struct WelcomeView: View {
                     Image(systemName: "square.stack.3d.up")
                         .font(.system(size: 44))
                         .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
                     Text("welcome.title")
                         .font(.largeTitle)
                         .bold()
@@ -97,6 +99,7 @@ struct WelcomeView: View {
                                 Image(systemName: step.symbolName)
                                     .foregroundStyle(.tint)
                                     .frame(width: 22)
+                                    .accessibilityHidden(true)
                                 Text(step.titleKey)
                                     .bold()
                                     .frame(width: 170, alignment: .leading)
@@ -122,6 +125,7 @@ struct WelcomeView: View {
                         model.helpTarget = HelpLibrary.resolve(HelpTarget(page: .gettingStarted))
                         openWindow(id: WindowID.help)
                     }
+                    Button("project.import") { ProjectPanels.import(model: model) }
                     Button("welcome.create") { model.isCreatingProject = true }
                         .buttonStyle(.borderedProminent)
                         .keyboardShortcut(.defaultAction)

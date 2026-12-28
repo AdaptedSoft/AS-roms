@@ -25,6 +25,7 @@ Cette page liste ce que l'application ne fait pas, ou pas encore, pour que vous 
 ## Ce qui n'a pas pu être essayé {#essais}
 
 - L'application n'a pas été essayée avec RetroBat. Le rangement produit suit ses conventions, et a été reconnu par ES-DE.
+- Les profils RetroDECK, MiSTer et Analogue Pocket suivent la documentation de chaque appareil. Aucun n'a été essayé sur l'appareil lui-même.
 - Les jeux d'arcade exportés ont été lancés avec FBNeo. Ils n'ont pas été lancés avec un émulateur MAME.
 - L'emplacement des samples n'a pas été vérifié dans un émulateur.
 

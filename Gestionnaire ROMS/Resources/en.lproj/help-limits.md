@@ -25,6 +25,7 @@ This page lists what the app does not do, or not yet, so that you are not surpri
 ## What could not be tried {#essais}
 
 - The app was not tried with RetroBat. The layout it produces follows its conventions, and was recognized by ES-DE.
+- The RetroDECK, MiSTer and Analogue Pocket profiles follow each device's documentation. None was tried on the device itself.
 - The exported arcade games were started with FBNeo. They were not started with a MAME emulator.
 - The location of the samples was not checked in an emulator.
 

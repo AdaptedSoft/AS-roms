@@ -47,7 +47,7 @@ struct ExecutionStepView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .task(id: plan == nil) {
-            guard plan == nil, project.output.targetPath != nil, !session.isRunning else { return }
+            guard plan == nil, project.output.targetPath != nil, !session.isBusy else { return }
             await model.simulate(for: project.id)
             simulationTried = true
         }
@@ -88,7 +88,7 @@ struct ExecutionStepView: View {
         let status: String = manifest.isUndone ? String(localized: "pdf.status.undone")
             : manifest.isFinished ? String(localized: "pdf.status.finished")
             : String(localized: "pdf.status.interrupted")
-        let blocks: [PdfReport.Block] = [
+        var blocks: [PdfReport.Block] = [
             .heading(String(localized: "pdf.summary")),
             .keyValues([
                 (String(localized: "pdf.consolidation.status"), status),
@@ -106,6 +106,18 @@ struct ExecutionStepView: View {
                 weights: [1.2, 3, 3, 0.8, 0.9, 2]
             ),
         ]
+        if let names = manifest.notCopied, !names.isEmpty {
+            blocks.append(.heading(String(localized: "pdf.section.notCopied")))
+            blocks.append(.table(headers: [String(localized: "pdf.section.notCopied")], rows: names.map { [$0] }, weights: [1]))
+        }
+        if !manifest.conversionFallbacks.isEmpty {
+            blocks.append(.heading(String(localized: "pdf.section.fallback")))
+            blocks.append(.table(headers: [String(localized: "csv.destination"), String(localized: "csv.error")], rows: manifest.conversionFallbacks.map { [$0.destination, $0.reason] }, weights: [1, 1]))
+        }
+        if !manifest.undoLeftovers.isEmpty {
+            blocks.append(.heading(String(localized: "execution.undo.leftovers")))
+            blocks.append(.table(headers: [String(localized: "csv.destination"), String(localized: "csv.error")], rows: manifest.undoLeftovers.map { [$0.destination, undoDetail($0)] }, weights: [1, 1]))
+        }
         let pdf = PdfReport(
             title: project.name,
             subtitle: String(localized: "pdf.subtitle.consolidation \((manifest.targetPath as NSString).abbreviatingWithTildeInPath) \(date)"),
@@ -126,10 +138,15 @@ struct ExecutionStepView: View {
                 }
                 if session.isRunning {
                     runningCard
+                } else if let undo = session.undoProgress {
+                    GroupBox("execution.undo.running") {
+                        ProgressView(value: Double(undo.done), total: Double(max(1, undo.total)))
+                            .padding(8)
+                    }
                 } else {
                     recapCard(plan)
                 }
-                if let manifest = session.manifest, !session.isRunning {
+                if let manifest = session.manifest, !session.isBusy {
                     resultCard(manifest)
                 }
             }
@@ -193,9 +210,10 @@ struct ExecutionStepView: View {
                     Label {
                         Text("output.freeSpace \(Text(free, format: .byteCount(style: .file)))")
                     } icon: {
-                        Image(systemName: free < plan.bytesToWrite ? "exclamationmark.triangle.fill" : "checkmark.circle")
+                        Image(systemName: free < plan.bytesRequired ? "exclamationmark.triangle.fill" : "checkmark.circle")
+                            .accessibilityLabel(Text(free < plan.bytesRequired ? "a11y.space.short" : "a11y.space.enough"))
                     }
-                    .foregroundStyle(free < plan.bytesToWrite ? .orange : .primary)
+                    .foregroundStyle(free < plan.bytesRequired ? .orange : .primary)
                 }
                 if replacedCount(plan) > 0 {
                     Label("execution.replacing \(replacedCount(plan))", systemImage: "arrow.triangle.2.circlepath")
@@ -226,6 +244,11 @@ struct ExecutionStepView: View {
                     }
                 }
                 .padding(.top, 4)
+                if session.isInterrupted {
+                    Text(session.canResume ? "execution.resume.hint" : "execution.resume.unavailable")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
             }
             .padding(8)
         }
@@ -252,6 +275,11 @@ struct ExecutionStepView: View {
                         .lineLimit(1)
                 }
                 HStack {
+                    if let remaining = session.remaining {
+                        Text("execution.remaining \(Duration.seconds(max(60, remaining)).formatted(.units(allowed: [.hours, .minutes], width: .wide)))")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    }
                     Spacer()
                     Button("execution.stop", role: .cancel) { model.cancelConsolidation(for: project.id) }
                 }
@@ -261,6 +289,19 @@ struct ExecutionStepView: View {
     }
 
     // MARK: - Résultat
+
+    private func recordLine(_ destination: String, detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(destination).lineLimit(1).truncationMode(.middle).help(destination)
+            Text(detail).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private func undoDetail(_ record: ConsolidationRecord) -> String {
+        guard let outcome = record.undo else { return "" }
+        let label = String(localized: String.LocalizationValue("undoOutcome." + outcome.rawValue))
+        return record.undoError.map { label + " : " + $0 } ?? label
+    }
 
     private func resultCard(_ manifest: ConsolidationManifest) -> some View {
         GroupBox("execution.result") {
@@ -284,11 +325,34 @@ struct ExecutionStepView: View {
                 } icon: {
                     Image(systemName: "internaldrive")
                 }
+                if let names = manifest.notCopied, !names.isEmpty {
+                    Label("execution.result.notCopied \(names.count) \(names.prefix(12).joined(separator: ", ") + (names.count > 12 ? "…" : ""))", systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                }
                 if manifest.failedCount > 0 {
                     Label("execution.result.failed \(manifest.failedCount)", systemImage: "xmark.octagon.fill").foregroundStyle(.red)
                 }
-                if manifest.wasCancelled {
+                if let message = manifest.interruption {
+                    Label("execution.result.journal \(message)", systemImage: "exclamationmark.octagon.fill").foregroundStyle(.red)
+                } else if manifest.wasCancelled, !manifest.isUndoStarted {
                     Label("execution.result.cancelled", systemImage: "pause.circle").foregroundStyle(.orange)
+                }
+                if !manifest.conversionFallbacks.isEmpty {
+                    Label("execution.result.fallback \(manifest.conversionFallbacks.count)", systemImage: "info.circle").foregroundStyle(.orange)
+                    ForEach(manifest.conversionFallbacks.prefix(50), id: \.destination) { fallback in
+                        recordLine(fallback.destination, detail: fallback.reason)
+                    }
+                }
+                if manifest.isUndoStarted, !manifest.isUndone {
+                    Label("execution.undo.incomplete", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                }
+                if !manifest.undoLeftovers.isEmpty {
+                    Text("execution.undo.leftovers").font(.headline).padding(.top, 4)
+                    ForEach(manifest.undoLeftovers.prefix(50)) { record in
+                        recordLine(record.destination, detail: undoDetail(record))
+                    }
+                    if manifest.undoLeftovers.count > 50 {
+                        Text("execution.listCut").font(.caption).foregroundStyle(.secondary)
+                    }
                 }
                 if manifest.isUndone || manifest.records.contains(where: { $0.replacedBackup != nil }) {
                     HStack {
@@ -299,11 +363,11 @@ struct ExecutionStepView: View {
                 let failures = manifest.records.filter { $0.state == .failed }
                 if !failures.isEmpty {
                     Text("execution.errors").font(.headline).padding(.top, 4)
-                    ForEach(failures) { record in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(record.destination).lineLimit(1).truncationMode(.middle)
-                            Text(record.error ?? "").font(.caption).foregroundStyle(.red)
-                        }
+                    ForEach(failures.prefix(50)) { record in
+                        recordLine(record.destination, detail: record.error ?? "")
+                    }
+                    if failures.count > 50 {
+                        Text("execution.listCut").font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 HStack {
@@ -315,8 +379,8 @@ struct ExecutionStepView: View {
                     }
                     .fixedSize()
                     Spacer()
-                    if !manifest.isUndone, manifest.doneCount > 0, !session.isRunning {
-                        Button("execution.undo") { confirmUndo = true }
+                    if !manifest.isUndone, manifest.doneCount > 0, !session.isBusy {
+                        Button(manifest.isUndoStarted ? "execution.undo.retry" : "execution.undo") { confirmUndo = true }
                     }
                 }
                 .padding(.top, 4)

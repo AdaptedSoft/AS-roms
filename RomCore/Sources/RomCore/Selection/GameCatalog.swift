@@ -74,6 +74,12 @@ public enum GameCatalog {
         for entry in report.roms where !entry.rom.isBios {
             if let game = entry.gameName, entry.status != .unknown {
                 byGame[game, default: []].append(entry)
+                for other in Set((entry.alsoIn ?? []).map(\.gameName)) where other != game {
+                    byGame[other, default: []].append(contentsOf: entry.credits(forGame: other))
+                }
+                if entry.alsoIn?.contains(where: { $0.gameName == game }) == true {
+                    byGame[game, default: []].append(contentsOf: entry.credits(forGame: game).dropFirst())
+                }
             } else {
                 unknown.append(entry)
             }
@@ -124,7 +130,7 @@ public enum GameCatalog {
             var size: Int64 = 0
             var ids: [UUID] = []
             for rom in roms.sorted(by: { ($0.rom.relativePath, $0.rom.entryName ?? "") < ($1.rom.relativePath, $1.rom.entryName ?? "") }) {
-                ids.append(rom.id)
+                if !ids.contains(rom.id) { ids.append(rom.id) }
                 if let datName = rom.datRomName, seen.insert(datName).inserted {
                     size += rom.rom.size
                 }

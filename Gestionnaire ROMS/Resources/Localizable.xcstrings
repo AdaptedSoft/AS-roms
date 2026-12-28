@@ -1,6 +1,176 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "a11y.group.actions %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions for group %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions du groupe %@"
+          }
+        }
+      }
+    },
+    "a11y.media %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@. Shows the file in Finder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : %2$@. Montre le fichier dans le Finder."
+          }
+        }
+      }
+    },
+    "a11y.project.actions %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions for project %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions du projet %@"
+          }
+        }
+      }
+    },
+    "a11y.project.collapse %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close project %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refermer le projet %@"
+          }
+        }
+      }
+    },
+    "a11y.project.expand %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open project %@ and show its steps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir le projet %@ et montrer ses étapes"
+          }
+        }
+      }
+    },
+    "a11y.removeException %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the exception for %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer l'exception de %@"
+          }
+        }
+      }
+    },
+    "a11y.selection.keep %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder %@"
+          }
+        }
+      }
+    },
+    "a11y.selection.verified": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verified reference copy, according to the DAT"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie de référence vérifiée, d'après le DAT"
+          }
+        }
+      }
+    },
+    "a11y.space.enough": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enough space"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace suffisant"
+          }
+        }
+      }
+    },
+    "a11y.space.short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough space"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace insuffisant"
+          }
+        }
+      }
+    },
     "analysis.activity.help": {
       "extractionState": "manual",
       "localizations": {
@@ -211,13 +381,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancel"
+            "value": "Stop"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annuler"
+            "value": "Arrêter"
           }
         }
       }
@@ -228,13 +398,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancelled"
+            "value": "Stopped"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annulée"
+            "value": "Arrêtée"
           }
         }
       }
@@ -243,15 +413,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analysis cancelled: partial result (%lld files read). Run it again to finish; files already read are cached."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Analysis stopped: partial result (%lld file read). Run it again to finish; files already read will not be read again."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Analysis stopped: partial result (%lld files read). Run it again to finish; files already read will not be read again."
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analyse annulée : résultat partiel (%lld fichiers lus). Relancez-la pour terminer ; les fichiers déjà lus sont en cache."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Analyse arrêtée : résultat partiel (%lld fichier lu). Relancez-la pour terminer ; les fichiers déjà lus ne seront pas relus."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Analyse arrêtée : résultat partiel (%lld fichiers lus). Relancez-la pour terminer ; les fichiers déjà lus ne seront pas relus."
+                }
+              }
+            }
           }
         }
       }
@@ -285,7 +479,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exempl."
+            "value": "Copies"
           }
         }
       }
@@ -993,13 +1187,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CRC, MD5 and SHA-1 computed for every file."
+            "value": "Checks each file with three checksums. Slower, safer."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "CRC, MD5 et SHA-1 calculés pour chaque fichier."
+            "value": "Contrôle chaque fichier avec trois empreintes. Plus lent, plus sûr."
           }
         }
       }
@@ -1027,13 +1221,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "CRC read from .zip archives; other files hashed with CRC only."
+            "value": "Checks each file with a single checksum. Enough in most cases."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "CRC lus dans les archives .zip ; autres fichiers hachés en CRC seulement."
+            "value": "Contrôle chaque fichier avec une seule empreinte. Suffisant dans la plupart des cas."
           }
         }
       }
@@ -1112,13 +1306,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Go back to the Sources step to add folders."
+            "value": "Go back to the My Folders step to add folders."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revenez à l'étape Sources pour ajouter des dossiers."
+            "value": "Revenez à l'étape Mes dossiers pour ajouter des dossiers."
           }
         }
       }
@@ -1195,15 +1389,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld rows"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld row"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rows"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld lignes"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ligne"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld lignes"
+                }
+              }
+            }
           }
         }
       }
@@ -1399,15 +1617,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld BIOS problems"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld BIOS missing or incorrect"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld BIOS missing or incorrect"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld BIOS en défaut"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld BIOS manquant ou incorrect"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld BIOS manquants ou incorrects"
+                }
+              }
+            }
           }
         }
       }
@@ -1450,15 +1692,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld duplicates"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld duplicate"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld duplicates"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld doublons"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld doublon"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld doublons"
+                }
+              }
+            }
           }
         }
       }
@@ -1467,15 +1733,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld files"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers"
+                }
+              }
+            }
           }
         }
       }
@@ -1486,13 +1776,57 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld of %lld games complete"
+            "value": "%1$lld of %#@n@ complete"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg game"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg games"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld jeux complets sur %lld"
+            "value": "%#@n@ sur %2$lld"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg jeu complet"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg jeux complets"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -1501,15 +1835,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld issues"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld issue"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld issues"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld problèmes"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld problème"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld problèmes"
+                }
+              }
+            }
           }
         }
       }
@@ -1535,15 +1893,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld matching"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld matching"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld matching"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld conformes"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld conforme"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld conformes"
+                }
+              }
+            }
           }
         }
       }
@@ -1552,15 +1934,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld misnamed"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld misnamed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld misnamed"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld mal nommées"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mal nommée"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mal nommées"
+                }
+              }
+            }
           }
         }
       }
@@ -1569,15 +1975,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld missing"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld missing"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld missing"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld manquantes"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld manquante"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld manquantes"
+                }
+              }
+            }
           }
         }
       }
@@ -1586,15 +2016,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld partial games"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld partial game"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld partial games"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld jeux partiels"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jeu partiel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jeux partiels"
+                }
+              }
+            }
           }
         }
       }
@@ -1603,15 +2057,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ROMs"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ROM"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ROMs"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld roms"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rom"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld roms"
+                }
+              }
+            }
           }
         }
       }
@@ -1620,15 +2098,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld unknown"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld unknown"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld unknown"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld inconnues"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld inconnue"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld inconnues"
+                }
+              }
+            }
           }
         }
       }
@@ -1758,13 +2260,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each arcade core expects its own DAT: a set valid for MAME 2003-Plus may be rejected by current MAME. Pick the DAT of the core you actually use in RetroBat, then select it in the Reference step."
+            "value": "Each arcade core expects its own DAT: a set valid for MAME 2003-Plus may be rejected by current MAME. Pick the DAT of the core you actually use in RetroBat, then select it in the Catalog (DAT) step."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chaque cœur arcade attend son propre DAT : un set valable pour MAME 2003-Plus peut être refusé par MAME courant. Prenez le DAT du cœur réellement utilisé dans RetroBat, puis choisissez-le à l'étape Référence."
+            "value": "Chaque cœur arcade attend son propre DAT : un set valable pour MAME 2003-Plus peut être refusé par MAME courant. Prenez le DAT du cœur réellement utilisé dans RetroBat, puis choisissez-le à l'étape Catalogue (DAT)."
           }
         }
       }
@@ -2064,13 +2566,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merged"
+            "value": "Grouped (merged)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merged"
+            "value": "Regroupé (merged)"
           }
         }
       }
@@ -2098,13 +2600,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non-merged (recommended)"
+            "value": "Self-contained (non-merged), recommended"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non-merged (recommandé)"
+            "value": "Autonome (non-merged), recommandé"
           }
         }
       }
@@ -2132,13 +2634,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Split"
+            "value": "Separate (split)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Split"
+            "value": "Séparé (split)"
           }
         }
       }
@@ -2506,13 +3008,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File unreadable"
+            "value": "File unreadable. Save the list in CSV format, then retry."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichier illisible"
+            "value": "Fichier illisible. Enregistrez la liste au format CSV, puis réessayez."
           }
         }
       }
@@ -2931,13 +3433,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid (wrong checksum)"
+            "value": "Incorrect (content differs from the original)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalide (empreinte fausse)"
+            "value": "Incorrect (contenu différent de l'original)"
           }
         }
       }
@@ -3118,13 +3620,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verified dump"
+            "value": "Verified reference copy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dump vérifié"
+            "value": "Copie de référence vérifiée"
           }
         }
       }
@@ -3713,13 +4215,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "consolidation"
+            "value": "copy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "consolidation"
+            "value": "copie"
           }
         }
       }
@@ -3934,13 +4436,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For No-Intro, choose the “P/Clone XML” format: it carries the parent/clone links required by 1G1R."
+            "value": "For No-Intro, choose the “P/Clone XML” format: it links the versions of a same game, so that only one can be kept (1G1R principle)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour No-Intro, choisissez le format « P/Clone XML » : il contient les liens parent/clone nécessaires au 1G1R."
+            "value": "Pour No-Intro, choisissez le format « P/Clone XML » : il relie les versions d'un même jeu, ce qui permet de n'en garder qu'une (principe 1G1R)."
           }
         }
       }
@@ -4087,13 +4589,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "P/Clone"
+            "value": "Linked versions"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "P/Clone"
+            "value": "Versions liées"
           }
         }
       }
@@ -4128,6 +4630,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version"
+          }
+        }
+      }
+    },
+    "datLibrary.damaged": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The list of your DATs was damaged: the app is using its previous copy. Check in the library that no DAT is missing."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La liste de vos DAT était abîmée : l'application utilise sa copie précédente. Vérifiez dans la bibliothèque qu'aucun DAT ne manque."
           }
         }
       }
@@ -4172,13 +4691,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can also drag a DAT or a pack here from the Finder."
+            "value": "Accepted formats: .dat, .xml, or a .zip or .7z pack. You can also drag the file here."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous pouvez aussi glisser ici un DAT ou un pack depuis le Finder."
+            "value": "Formats acceptés : .dat, .xml, ou un pack .zip ou .7z. Vous pouvez aussi glisser le fichier ici."
           }
         }
       }
@@ -4223,13 +4742,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To use a DAT, pick it in the Reference step of your project."
+            "value": "To use a DAT, pick it in the Catalog (DAT) step of your project."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pour utiliser un DAT, choisissez-le à l'étape Référence de votre projet."
+            "value": "Pour utiliser un DAT, choisissez-le à l'étape Catalogue (DAT) de votre projet."
           }
         }
       }
@@ -4238,15 +4757,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld games"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld game"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld games"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld jeux"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jeu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jeux"
+                }
+              }
+            }
           }
         }
       }
@@ -4302,19 +4845,87 @@
         }
       }
     },
+    "datLibrary.older.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep my version"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder ma version"
+          }
+        }
+      }
+    },
+    "datLibrary.older.message %@ %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” is already in your library, version %2$@. The file you chose is version %3$@, which is older."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %1$@ » est déjà dans votre bibliothèque en version %2$@. Le fichier choisi est en version %3$@, plus ancienne."
+          }
+        }
+      }
+    },
+    "datLibrary.older.replace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer"
+          }
+        }
+      }
+    },
+    "datLibrary.older.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace with an older DAT?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplacer par un DAT plus ancien ?"
+          }
+        }
+      }
+    },
     "datLibrary.parentClone.yes": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parent/clone information available"
+            "value": "This DAT links the versions of a same game"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Informations parent/clone disponibles"
+            "value": "Ce DAT relie les versions d'un même jeu"
           }
         }
       }
@@ -4391,15 +5002,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ROMs"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ROM"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ROMs"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld roms"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld rom"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld roms"
+                }
+              }
+            }
           }
         }
       }
@@ -4478,13 +5113,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cannot read this pack"
+            "value": "Cannot read this pack. Download it again, then retry."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible de lire ce pack"
+            "value": "Impossible de lire ce pack. Téléchargez-le à nouveau, puis réessayez."
           }
         }
       }
@@ -4597,13 +5232,57 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld of %lld selected"
+            "value": "%#@n@ of %2$lld selected"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld sélectionnés sur %lld"
+            "value": "%#@n@ sur %2$lld"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg sélectionné"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg sélectionnés"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -4629,15 +5308,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld DAT added"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld DAT added"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld DAT added"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld DAT ajoutés"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld DAT ajouté"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld DAT ajoutés"
+                }
+              }
+            }
           }
         }
       }
@@ -4672,6 +5375,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importer depuis un pack"
+          }
+        }
+      }
+    },
+    "datReference.version %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "version %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "version %@"
           }
         }
       }
@@ -5141,13 +5861,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preliminary (may not work)"
+            "value": "Incomplete (the game may not work)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Préliminaire (peut ne pas fonctionner)"
+            "value": "Incomplète (le jeu peut ne pas fonctionner)"
           }
         }
       }
@@ -5224,15 +5944,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld button(s)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld button"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld buttons"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld bouton(s)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bouton"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld boutons"
+                }
+              }
+            }
           }
         }
       }
@@ -5345,13 +6089,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unverified dump"
+            "value": "Unverified copy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dump non vérifié"
+            "value": "Copie non vérifiée"
           }
         }
       }
@@ -5377,15 +6121,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld player(s)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld player"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld players"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld joueur(s)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld joueur"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld joueurs"
+                }
+              }
+            }
           }
         }
       }
@@ -5462,15 +6230,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld files in the target will be moved to “_annulé” and replaced. No file will be deleted."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file in the target will be moved to “_annulé” and replaced. No file will be deleted."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files in the target will be moved to “_annulé” and replaced. No file will be deleted."
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers présents dans la cible seront déplacés dans « _annulé » puis remplacés. Aucun fichier ne sera effacé."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier présent dans la cible sera déplacé dans « _annulé » puis remplacé. Aucun fichier ne sera effacé."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers présents dans la cible seront déplacés dans « _annulé » puis remplacés. Aucun fichier ne sera effacé."
+                }
+              }
+            }
           }
         }
       }
@@ -5566,13 +6358,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not enough space on the target: %@ needed, %@ available."
+            "value": "Not enough space in the target folder: %@ needed, %@ available. Free some space or choose another disk."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Espace insuffisant sur la cible : %@ nécessaires, %@ disponibles."
+            "value": "Pas assez de place dans le dossier cible : %@ nécessaires, %@ disponibles. Libérez de la place ou choisissez un autre disque."
           }
         }
       }
@@ -5583,13 +6375,30 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The target folder is unreachable."
+            "value": "The target folder is unreachable. Check that the disk is connected, or choose another folder in the Destination step."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le dossier cible est inaccessible."
+            "value": "Le dossier cible est inaccessible. Vérifiez que le disque est branché, ou choisissez un autre dossier à l'étape Destination."
+          }
+        }
+      }
+    },
+    "execution.error.temporarySpace %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough space on the Mac's disk to open the archives: %@ needed, %@ available."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace insuffisant sur le disque du Mac pour ouvrir les archives : %@ nécessaires, %@ disponibles."
           }
         }
       }
@@ -5666,15 +6475,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld files to write"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file to write"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files to write"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers à écrire"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier à écrire"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers à écrire"
+                }
+              }
+            }
           }
         }
       }
@@ -5683,15 +6516,56 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Interrupted copy: %lld file left."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Interrupted copy: %lld files left."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Copie interrompue : %lld fichier restant."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Copie interrompue : %lld fichiers restants."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "execution.listCut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Interrupted operation: %lld files left."
+            "value": "List limited to 50 files; the report has them all."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opération interrompue : %lld fichiers restants."
+            "value": "Liste limitée à 50 fichiers ; le rapport les donne tous."
           }
         }
       }
@@ -5702,13 +6576,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Go to output"
+            "value": "Go to the Destination step"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aller à la sortie"
+            "value": "Aller à l'étape Destination"
           }
         }
       }
@@ -5719,13 +6593,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a target folder in the Output step: the simulation runs by itself and the execution follows that plan exactly."
+            "value": "Choose a target folder in the Destination step. The simulation runs by itself, and the copy does exactly what it announces."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez un dossier cible à l'étape Sortie : la simulation se fait seule et l'exécution suit exactement ce plan."
+            "value": "Choisissez un dossier cible à l'étape Destination. La simulation se fait seule, et la copie suit exactement ce qu'elle annonce."
           }
         }
       }
@@ -5781,19 +6655,60 @@
         }
       }
     },
-    "execution.replacing %lld": {
+    "execution.remaining %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld existing files will be replaced; the old ones go to “_annulé”, nothing is deleted."
+            "value": "Time left: about %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld fichiers déjà présents seront remplacés ; les anciens iront dans « _annulé », rien ne sera effacé."
+            "value": "Temps restant : environ %@"
+          }
+        }
+      }
+    },
+    "execution.replacing %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld existing file will be replaced; the old one goes to “_annulé”, nothing is deleted."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld existing files will be replaced; the old ones go to “_annulé”, nothing is deleted."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier déjà présent sera remplacé ; l'ancien ira dans « _annulé », rien ne sera effacé."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers déjà présents seront remplacés ; les anciens iront dans « _annulé », rien ne sera effacé."
+                }
+              }
+            }
           }
         }
       }
@@ -5804,13 +6719,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last operation"
+            "value": "Last copy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dernière opération"
+            "value": "Dernière copie"
           }
         }
       }
@@ -5836,15 +6751,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "including %lld APFS clones (no extra space)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "including %lld copied without using extra space"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "including %lld copied without using extra space"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dont %lld par clone APFS (sans espace supplémentaire)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dont %lld copié sans occuper de place supplémentaire"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dont %lld copiés sans occuper de place supplémentaire"
+                }
+              }
+            }
           }
         }
       }
@@ -5853,15 +6792,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld files copied and verified"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file copied and verified"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files copied and verified"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers copiés et vérifiés"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier copié et vérifié"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers copiés et vérifiés"
+                }
+              }
+            }
           }
         }
       }
@@ -5870,15 +6833,114 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file failed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files failed"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier en échec"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers en échec"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "execution.result.fallback %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld game copied in its original format because the conversion failed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld games copied in their original format because the conversion failed"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jeu copié dans son format d'origine, car sa conversion a échoué"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jeux copiés dans leur format d'origine, car leur conversion a échoué"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "execution.result.journal %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld files failed"
+            "value": "Copy stopped: the app could not save its progress (%@)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld fichiers en échec"
+            "value": "Copie arrêtée : l'application n'a pas pu enregistrer son avancement (%@)."
+          }
+        }
+      }
+    },
+    "execution.result.notCopied %lld %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not copied (%1$lld): %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non copiés (%1$lld) : %2$@"
           }
         }
       }
@@ -5889,13 +6951,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Undone: the copied files are in “%@”."
+            "value": "The files set aside by this copy are in “%@”."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annulée : les fichiers copiés sont dans « %@ »."
+            "value": "Les fichiers écartés par cette copie sont dans « %@ »."
           }
         }
       }
@@ -5913,6 +6975,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reprendre"
+          }
+        }
+      }
+    },
+    "execution.resume.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resuming keeps the settings and target folder of the original copy, even if you have changed them since."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La reprise garde les réglages et le dossier cible du départ, même si vous les avez changés depuis."
+          }
+        }
+      }
+    },
+    "execution.resume.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This copy cannot be resumed: its original settings are not known. Start a new copy; files already present will be recognized."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette copie ne peut pas reprendre : ses réglages d'origine ne sont pas connus. Lancez une nouvelle copie ; les fichiers déjà présents seront reconnus."
           }
         }
       }
@@ -5938,15 +7034,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld existing files will be left as they are."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld existing file will be left as it is."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld existing files will be left as they are."
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers déjà présents seront laissés tels quels."
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier déjà présent sera laissé tel quel."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers déjà présents seront laissés tels quels."
+                }
+              }
+            }
           }
         }
       }
@@ -6008,13 +7128,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Undo this consolidation…"
+            "value": "Undo this copy…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annuler cette consolidation…"
+            "value": "Annuler cette copie…"
           }
         }
       }
@@ -6025,13 +7145,47 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Undo the consolidation"
+            "value": "Undo the copy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annuler la consolidation"
+            "value": "Annuler la copie"
+          }
+        }
+      }
+    },
+    "execution.undo.incomplete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incomplete undo: some files could not be moved. You can run it again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulation incomplète : certains fichiers n'ont pas pu être déplacés. Vous pouvez la relancer."
+          }
+        }
+      }
+    },
+    "execution.undo.leftovers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files the undo did not move"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers que l'annulation n'a pas déplacés"
           }
         }
       }
@@ -6053,19 +7207,53 @@
         }
       }
     },
+    "execution.undo.retry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo again…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relancer l'annulation…"
+          }
+        }
+      }
+    },
+    "execution.undo.running": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undoing"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulation en cours"
+          }
+        }
+      }
+    },
     "execution.undo.title": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Undo the consolidation?"
+            "value": "Undo this copy?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Annuler la consolidation ?"
+            "value": "Annuler cette copie ?"
           }
         }
       }
@@ -6076,13 +7264,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete a filter"
+            "value": "Delete a filter…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer un filtre"
+            "value": "Supprimer un filtre…"
           }
         }
       }
@@ -6620,13 +7808,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestionnaire ROMS Help"
+            "value": "AS-ROMS Help"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aide de Gestionnaire ROMS"
+            "value": "Aide d'AS-ROMS"
           }
         }
       }
@@ -6797,6 +7985,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dernière modification"
+          }
+        }
+      }
+    },
+    "home.delete.busy %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” cannot be deleted while a copy or an undo is running. Wait until it ends, or stop the copy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » ne peut pas être supprimé pendant une copie ou une annulation. Attendez la fin, ou arrêtez la copie."
           }
         }
       }
@@ -7128,15 +8333,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %lld of types hidden in Settings"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+ %lld of a type hidden in Settings"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+ %lld of types hidden in Settings"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+ %lld de types masqués dans les Réglages"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+ %lld d'un type masqué dans les Réglages"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+ %lld de types masqués dans les Réglages"
+                }
+              }
+            }
           }
         }
       }
@@ -7179,15 +8408,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld image(s) of types hidden in Settings"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image of a type hidden in Settings"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images of types hidden in Settings"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld image(s) de types masqués dans les Réglages"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image d'un type masqué dans les Réglages"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images de types masqués dans les Réglages"
+                }
+              }
+            }
           }
         }
       }
@@ -7640,13 +8893,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation stopped"
+            "value": "Copy stopped"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation arrêtée"
+            "value": "Copie arrêtée"
           }
         }
       }
@@ -7657,13 +8910,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation finished"
+            "value": "Copy finished"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation terminée"
+            "value": "Copie terminée"
           }
         }
       }
@@ -7674,13 +8927,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation resumed"
+            "value": "Copy resumed"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation reprise"
+            "value": "Copie reprise"
           }
         }
       }
@@ -7691,13 +8944,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation started"
+            "value": "Copy started"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation lancée"
+            "value": "Copie lancée"
           }
         }
       }
@@ -7708,13 +8961,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation undone"
+            "value": "Copy undone"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolidation annulée"
+            "value": "Copie annulée"
           }
         }
       }
@@ -7878,13 +9131,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Output simulation"
+            "value": "Copy simulation"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Simulation de sortie"
+            "value": "Simulation de la copie"
           }
         }
       }
@@ -7936,6 +9189,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Projet supprimé"
+          }
+        }
+      }
+    },
+    "log.action.projectExported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project exported"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projet exporté"
+          }
+        }
+      }
+    },
+    "log.action.projectImported": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project imported"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projet importé"
           }
         }
       }
@@ -8014,13 +9301,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analysis cancelled"
+            "value": "Analysis stopped"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analyse annulée"
+            "value": "Analyse arrêtée"
           }
         }
       }
@@ -8728,13 +10015,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aftermarket"
+            "value": "Released after the console's lifetime"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aftermarket"
+            "value": "Jeu sorti après la fin de la console"
           }
         }
       }
@@ -8762,13 +10049,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bad dump"
+            "value": "Faulty copy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mauvais dump"
+            "value": "Copie défectueuse"
           }
         }
       }
@@ -8830,13 +10117,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hack"
+            "value": "Modified game (hack)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hack"
+            "value": "Jeu modifié (hack)"
           }
         }
       }
@@ -8847,13 +10134,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Homebrew"
+            "value": "Amateur game (homebrew)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Homebrew"
+            "value": "Jeu amateur (homebrew)"
           }
         }
       }
@@ -9034,13 +10321,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The system and the DAT file are chosen later, in the Reference step."
+            "value": "The system and the DAT file are chosen later, in the Catalog (DAT) step."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le système et le fichier DAT se choisissent ensuite, à l'étape Référence."
+            "value": "Le système et le fichier DAT se choisissent ensuite, à l'étape Catalogue (DAT)."
           }
         }
       }
@@ -9425,13 +10712,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One-version-per-game rules"
+            "value": "One-version-per-game rules (1G1R principle)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Règles « une version par jeu »"
+            "value": "Règles « une version par jeu » (principe 1G1R)"
           }
         }
       }
@@ -9457,15 +10744,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld already present"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld already present"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld already present"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld déjà présentes"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld déjà présente"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld déjà présentes"
+                }
+              }
+            }
           }
         }
       }
@@ -9474,15 +10785,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld downloaded"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld downloaded"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld downloaded"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld téléchargées"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld téléchargée"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld téléchargées"
+                }
+              }
+            }
           }
         }
       }
@@ -9491,15 +10826,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld failed"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld failed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld failed"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld échecs"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld échec"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld échecs"
+                }
+              }
+            }
           }
         }
       }
@@ -9508,15 +10867,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld game sheets"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld game sheet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld game sheets"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fiches"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fiche"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fiches"
+                }
+              }
+            }
           }
         }
       }
@@ -9525,15 +10908,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld not found"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld not found"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld not found"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld introuvables"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld introuvable"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld introuvables"
+                }
+              }
+            }
           }
         }
       }
@@ -9748,13 +11155,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "ScreenScraper: not used (credentials missing, see Settings)"
+            "value": "ScreenScraper: not used (not available yet, or no account entered; see Settings)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ScreenScraper : non utilisé (identifiants absents, voir Réglages)"
+            "value": "ScreenScraper : non utilisé (pas encore disponible, ou compte non saisi ; voir Réglages)"
           }
         }
       }
@@ -9895,19 +11302,36 @@
         }
       }
     },
+    "output.arcade.auxiliary.mister": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives are rebuilt from the DAT, with the BIOS and device files they need. .chd disks and samples are not copied. The .mra files that start the games come from the MiSTer updater."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les archives sont reconstruites d'après le DAT, avec les BIOS et périphériques requis. Les disques .chd et les samples ne sont pas copiés. Les fichiers .mra qui lancent les jeux viennent de la mise à jour du MiSTer."
+          }
+        }
+      }
+    },
     "output.arcade.completeOnly": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Complete sets only"
+            "value": "Complete games only"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sets complets uniquement"
+            "value": "Seulement les jeux complets"
           }
         }
       }
@@ -9942,6 +11366,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copier les BIOS trouvés dans bios/"
+          }
+        }
+      }
+    },
+    "output.bios.device": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy found BIOS files next to the games"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier les BIOS trouvés à côté des jeux"
           }
         }
       }
@@ -10207,13 +11648,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cue/bin and iso games converted losslessly and verified after writing; existing .chd files copied as is; .gdi and .ccd stay copied as is."
+            "value": "Cue/bin and iso games are converted to .chd losslessly, then verified. Existing .chd, .gdi and .ccd files are copied unchanged."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeux .cue/.bin et .iso convertis sans perte, vérifiés après écriture ; les .chd existants sont copiés tels quels ; .gdi et .ccd restent copiés tels quels."
+            "value": "Les jeux .cue/.bin et .iso sont convertis en .chd sans perte, puis vérifiés. Les fichiers .chd, .gdi et .ccd sont copiés sans changement."
           }
         }
       }
@@ -10326,13 +11767,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a target folder, then click “Simulate”: the list will show, file by file, what will be done, without writing anything."
+            "value": "Choose a target folder: the list will show, file by file, what will be copied. Nothing is written at this stage."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez un dossier cible puis cliquez « Simuler » : la liste montrera, fichier par fichier, ce qui sera fait, sans rien écrire."
+            "value": "Choisissez un dossier cible : la liste montrera, fichier par fichier, ce qui sera copié. Rien n'est écrit à ce stade."
           }
         }
       }
@@ -10360,13 +11801,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The output is computed from the analysis and the selection. Run the analysis first."
+            "value": "Run the analysis first: the application needs to know your games before preparing the copy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La sortie se calcule à partir de l'analyse et de la sélection. Lancez d'abord l'analyse."
+            "value": "Lancez d'abord l'analyse : l'application doit connaître vos jeux avant de préparer la copie."
           }
         }
       }
@@ -10428,13 +11869,64 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frontend profile"
+            "value": "Device or game software"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Profil de frontend"
+            "value": "Appareil ou logiciel de jeu"
+          }
+        }
+      }
+    },
+    "output.profile.hint.mister": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target folder to choose: the root of the MiSTer SD card, or an empty folder to copy there afterwards."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier cible à choisir : la racine de la carte SD du MiSTer, ou un dossier vide à y recopier ensuite."
+          }
+        }
+      }
+    },
+    "output.profile.hint.pocket": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target folder to choose: the root of the Pocket SD card, or an empty folder to copy there afterwards. Cores are installed separately."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier cible à choisir : la racine de la carte SD de la Pocket, ou un dossier vide à y recopier ensuite. Les cœurs s'installent séparément."
+          }
+        }
+      }
+    },
+    "output.profile.hint.retrodeck": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Target folder to choose: the “retrodeck” folder, which holds “roms” and “bios”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier cible à choisir : le dossier « retrodeck », celui qui contient « roms » et « bios »."
           }
         }
       }
@@ -10613,15 +12105,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld files to write"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file to write"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files to write"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers à écrire"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier à écrire"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers à écrire"
+                }
+              }
+            }
           }
         }
       }
@@ -10630,15 +12146,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld games"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld game"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld games"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld jeux"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jeu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jeux"
+                }
+              }
+            }
           }
         }
       }
@@ -10647,15 +12187,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld images"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld images"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images"
+                }
+              }
+            }
           }
         }
       }
@@ -10664,15 +12228,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld already present"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld already present"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld already present"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld déjà présents"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld déjà présent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld déjà présents"
+                }
+              }
+            }
           }
         }
       }
@@ -10762,19 +12350,36 @@
         }
       }
     },
+    "output.warning.biosToReanalyze %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIOS files stored in an archive, not copied until you run the analysis again: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIOS rangés dans une archive, non copiés tant que l'analyse n'est pas relancée : %@"
+          }
+        }
+      }
+    },
     "output.warning.datUnavailable": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The DAT could not be read: nothing can be planned for this arcade collection."
+            "value": "The DAT could not be read: the copy cannot be prepared. Choose it again in the Catalog (DAT) step."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le DAT n'a pas pu être relu : rien ne peut être planifié pour cette collection arcade."
+            "value": "Le DAT n'a pas pu être relu : la copie ne peut pas être préparée. Choisissez-le à nouveau à l'étape Catalogue (DAT)."
           }
         }
       }
@@ -10785,13 +12390,74 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The chosen format is not available: execution will copy as is."
+            "value": "The chosen format is not available: files will be copied without conversion."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le format choisi n'est pas disponible : à l'exécution, copie à l'identique."
+            "value": "Le format choisi n'est pas disponible : les fichiers seront copiés sans conversion."
+          }
+        }
+      }
+    },
+    "output.warning.notCopied %lld %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@ will not be copied, because another file already takes the same name: %2$@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg file"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg files"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@, car un autre fichier prend déjà le même nom : %2$@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg fichier ne sera pas copié"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg fichiers ne seront pas copiés"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -10802,13 +12468,57 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld incomplete sets not exported: %@"
+            "value": "%#@n@ not exported: %2$@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg incomplete set"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg incomplete sets"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld sets incomplets non exportés : %@"
+            "value": "%#@n@ : %2$@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg set incomplet non exporté"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg sets incomplets non exportés"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -10819,13 +12529,30 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not enough free space on the target: execution will be refused."
+            "value": "Not enough space on the target folder's disk: the copy will be refused. Free some space or choose another disk."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Espace libre insuffisant sur la cible : l'exécution sera refusée."
+            "value": "Pas assez de place sur le dossier cible : la copie sera refusée. Libérez de la place ou choisissez un autre disque."
+          }
+        }
+      }
+    },
+    "output.warning.systemNotSupported %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: no place is known for this system. Nothing will be copied."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ : aucun emplacement connu pour ce système. Rien ne sera copié."
           }
         }
       }
@@ -10853,13 +12580,47 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "System missing from the profile table: folder “%@” derived from the DAT name."
+            "value": "Console unknown to this device or software: games will go to the “%@” folder. Check that this name is right."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Système absent de la table du profil : dossier « %@ » déduit du nom du DAT."
+            "value": "Console inconnue de cet appareil ou logiciel : les jeux iront dans le dossier « %@ ». Vérifiez que ce nom convient."
+          }
+        }
+      }
+    },
+    "output.warning.unplacedBios %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIOS files not copied, because the device has no use for them or already gets another version: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BIOS non copiés, car l'appareil ne s'en sert pas ou en reçoit déjà une autre version : %@"
+          }
+        }
+      }
+    },
+    "output.warning.unsupportedGames %lld %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Games not copied, because the device cannot read .chd files (%1$lld): %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeux non copiés, car l'appareil ne lit pas les fichiers .chd (%1$lld) : %2$@"
           }
         }
       }
@@ -10972,13 +12733,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operation state"
+            "value": "Copy state"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "État de l'opération"
+            "value": "État de la copie"
           }
         }
       }
@@ -11000,19 +12761,36 @@
         }
       }
     },
+    "pdf.section.fallback": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed conversions: original files copied"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversions en échec : fichiers d'origine copiés"
+          }
+        }
+      }
+    },
     "pdf.section.files": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files of the operation"
+            "value": "Files of the copy"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichiers de l'opération"
+            "value": "Fichiers de la copie"
           }
         }
       }
@@ -11030,6 +12808,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Roms manquantes"
+          }
+        }
+      }
+    },
+    "pdf.section.notCopied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not copied"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non copiés"
           }
         }
       }
@@ -11159,13 +12954,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Target: %1$@ — operation of %2$@"
+            "value": "Target: %1$@ — copy of %2$@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cible : %1$@ — opération du %2$@"
+            "value": "Cible : %1$@ — copie du %2$@"
           }
         }
       }
@@ -11788,13 +13583,30 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "ES-DE / RetroDECK"
+            "value": "ES-DE"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ES-DE / RetroDECK"
+            "value": "ES-DE"
+          }
+        }
+      }
+    },
+    "profile.mister": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MiSTer FPGA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MiSTer FPGA"
           }
         }
       }
@@ -11816,6 +13628,23 @@
         }
       }
     },
+    "profile.pocket": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analogue Pocket"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analogue Pocket"
+          }
+        }
+      }
+    },
     "profile.retrobat": {
       "extractionState": "manual",
       "localizations": {
@@ -11833,6 +13662,23 @@
         }
       }
     },
+    "profile.retrodeck": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RetroDECK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RetroDECK"
+          }
+        }
+      }
+    },
     "project.actions.help": {
       "extractionState": "manual",
       "localizations": {
@@ -11846,6 +13692,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actions du projet : renommer, déplacer, grouper"
+          }
+        }
+      }
+    },
+    "project.back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
           }
         }
       }
@@ -12060,13 +13923,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” will be removed from the application, with its analysis report. Your ROM folders, BIOS folder, DAT files and cache are not touched."
+            "value": "“%@” will be removed from the application, with its analysis report and its copy history: you will no longer be able to undo the last copy. Your ROMs, BIOS and DAT files are not touched."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« %@ » sera retiré de l'application, avec son rapport d'analyse. Vos dossiers de roms, votre dossier BIOS, les DAT et le cache ne sont pas touchés."
+            "value": "« %@ » sera retiré de l'application, avec son rapport d'analyse et l'historique de ses copies : vous ne pourrez plus annuler la dernière. Vos roms, vos BIOS et vos DAT ne sont pas touchés."
           }
         }
       }
@@ -12105,6 +13968,108 @@
         }
       }
     },
+    "project.export": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Project…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter le projet…"
+          }
+        }
+      }
+    },
+    "project.export.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file contains the project's settings. It contains no ROM, no DAT and no password."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier contient les réglages du projet. Il ne contient ni rom, ni DAT, ni mot de passe."
+          }
+        }
+      }
+    },
+    "project.export.refused %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose another location: this folder is read by the project “%@”, and the app never writes to a source folder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un autre endroit : ce dossier est lu par le projet « %@ », et l'application n'écrit jamais dans un dossier source."
+          }
+        }
+      }
+    },
+    "project.export.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export Project"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter le projet"
+          }
+        }
+      }
+    },
+    "project.export.withoutFolders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without folder locations"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans l'emplacement des dossiers"
+          }
+        }
+      }
+    },
+    "project.export.withoutFolders.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder locations show the name of your account on this Mac. Tick this if the file is for someone else."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'emplacement des dossiers montre le nom de votre compte sur ce Mac. Cochez si le fichier est destiné à quelqu'un d'autre."
+          }
+        }
+      }
+    },
     "project.group": {
       "extractionState": "manual",
       "localizations": {
@@ -12118,6 +14083,132 @@
           "stringUnit": {
             "state": "translated",
             "value": "Groupe"
+          }
+        }
+      }
+    },
+    "project.group.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Group and Its Projects…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer le groupe et ses projets…"
+          }
+        }
+      }
+    },
+    "project.group.delete.action": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Group and Its Projects"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer le groupe et ses projets"
+          }
+        }
+      }
+    },
+    "project.group.delete.busy %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The group “%1$@” cannot be deleted: a copy or an undo is running on “%2$@”. Wait until it ends, or stop the copy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le groupe « %1$@ » ne peut pas être supprimé : une copie ou une annulation est en cours sur « %2$@ ». Attendez la fin, ou arrêtez la copie."
+          }
+        }
+      }
+    },
+    "project.group.delete.count %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld project will be deleted:"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld projects will be deleted:"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld projet sera supprimé :"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld projets seront supprimés :"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "project.group.delete.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Their settings, analysis reports and copy history will be erased. This deletion is permanent, and their last copy can no longer be undone.\n\nYour ROM, BIOS and image folders, the files already copied and your DATs are not touched."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leurs réglages, leurs rapports d'analyse et l'historique de leurs copies seront effacés. Cette suppression est définitive, et leur dernière copie ne pourra plus être annulée.\n\nVos dossiers de roms, de BIOS et d'images, les fichiers déjà copiés et vos DAT ne sont pas touchés."
+          }
+        }
+      }
+    },
+    "project.group.delete.title %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the group “%@” and its projects?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer le groupe « %@ » et ses projets ?"
           }
         }
       }
@@ -12292,6 +14383,176 @@
         }
       }
     },
+    "project.import": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Project…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer un projet…"
+          }
+        }
+      }
+    },
+    "project.import.dat.attached %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its DAT is already in your library: “%@”."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son DAT est déjà dans votre bibliothèque : « %@ »."
+          }
+        }
+      }
+    },
+    "project.import.dat.expected %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its DAT is not in your library. In the Catalog (DAT) step, import it: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son DAT n'est pas dans votre bibliothèque. À l'étape Catalogue (DAT), importez-le : %@."
+          }
+        }
+      }
+    },
+    "project.import.done %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” was added. Your other projects have not changed."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » a été ajouté. Vos autres projets n'ont pas changé."
+          }
+        }
+      }
+    },
+    "project.import.done.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project imported"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projet importé"
+          }
+        }
+      }
+    },
+    "project.import.folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the My Folders step, its folders are marked “Access lost”: choose them again on this Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À l'étape Mes dossiers, ses dossiers sont marqués « Accès perdu » : désignez-les de nouveau sur ce Mac."
+          }
+        }
+      }
+    },
+    "project.import.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a file exported by the app. A new project will be created; your current projects do not change."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un fichier exporté par l'application. Un nouveau projet sera créé ; vos projets actuels ne changent pas."
+          }
+        }
+      }
+    },
+    "project.import.noFolders": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the My Folders step, add its ROM folders: their location is not in the file."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À l'étape Mes dossiers, ajoutez ses dossiers de roms : leur emplacement n'est pas dans le fichier."
+          }
+        }
+      }
+    },
+    "project.import.target": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the Destination step, choose the target folder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À l'étape Destination, choisissez le dossier cible."
+          }
+        }
+      }
+    },
+    "project.import.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Project"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer un projet"
+          }
+        }
+      }
+    },
     "project.inspector": {
       "extractionState": "manual",
       "localizations": {
@@ -12411,36 +14672,19 @@
         }
       }
     },
-    "project.previousStep": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Previous Step"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Étape précédente"
-          }
-        }
-      }
-    },
     "project.previousStep.help": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Go back to the previous step; later steps are marked “to review” (⌘[)"
+            "value": "Go back to the previous step. Your settings are kept (⌘[)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revenir à l'étape précédente ; les étapes suivantes passent « à revoir » (⌘[)"
+            "value": "Revenir à l'étape précédente. Vos réglages sont conservés (⌘[)"
           }
         }
       }
@@ -12577,6 +14821,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "Projet"
+          }
+        }
+      }
+    },
+    "quit.copy.continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep copying"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer la copie"
+          }
+        }
+      }
+    },
+    "quit.copy.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you quit, the copy stops. You can resume it in the Copy and Report step."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous quittez, la copie s'arrête. Vous pourrez la reprendre à l'étape Copie et rapport."
+          }
+        }
+      }
+    },
+    "quit.copy.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop and quit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter et quitter"
+          }
+        }
+      }
+    },
+    "quit.copy.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A copy is running"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une copie est en cours"
           }
         }
       }
@@ -12721,15 +15033,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Imported (%lld games)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Imported (%lld game)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Imported (%lld games)"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importé (%lld jeux)"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Importé (%lld jeu)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Importé (%lld jeux)"
+                }
+              }
+            }
           }
         }
       }
@@ -12859,13 +15195,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import the DAT of your system first, then pick it here."
+            "value": "A DAT is the official list of a console's games. Import the one for yours, then pick it here."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importez d'abord le DAT de votre système, puis choisissez-le ici."
+            "value": "Un DAT est la liste officielle des jeux d'une console. Importez celui de la vôtre, puis choisissez-le ici."
           }
         }
       }
@@ -12883,6 +15219,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun DAT dans la bibliothèque"
+          }
+        }
+      }
+    },
+    "reference.expected %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This imported project expects this DAT: %@. Import it, or choose another one."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce projet importé attend ce DAT : %@. Importez-le, ou choisissez-en un autre."
           }
         }
       }
@@ -12910,13 +15263,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Headerless DAT (header rule: %@)"
+            "value": "This DAT ignores file headers (rule: %@). The application takes this into account."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "DAT sans en-tête (règle d'en-tête : %@)"
+            "value": "Ce DAT ignore l'en-tête des fichiers (règle : %@). L'application en tient compte."
           }
         }
       }
@@ -12944,13 +15297,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The DAT chosen for this project is no longer in the library."
+            "value": "The DAT chosen for this project is no longer in the library. Choose another one or import it again."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le DAT choisi pour ce projet n'est plus dans la bibliothèque."
+            "value": "Le DAT choisi pour ce projet n'est plus dans la bibliothèque. Choisissez-en un autre ou importez-le à nouveau."
           }
         }
       }
@@ -12995,13 +15348,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This No-Intro DAT has no parent/clone data: 1G1R will not work with it. Prefer the “P/Clone XML” version."
+            "value": "This DAT does not link the versions of a same game: the “One version per game” option (1G1R principle) will not be able to use it. Prefer the “P/Clone XML” version."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce DAT No-Intro n'a pas de données parent/clone : le 1G1R ne pourra pas s'en servir. Préférez la version « P/Clone XML »."
+            "value": "Ce DAT ne relie pas les versions d'un même jeu : l'option « Une version par jeu » (principe 1G1R) ne pourra pas s'en servir. Préférez la version « P/Clone XML »."
           }
         }
       }
@@ -13012,13 +15365,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select the DAT that describes this collection."
+            "value": "Select the DAT of your console: it is the list of games your files will be compared with."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sélectionnez le DAT qui décrit cette collection."
+            "value": "Sélectionnez le DAT de votre console : c'est la liste des jeux à laquelle vos fichiers seront comparés."
           }
         }
       }
@@ -14151,13 +16504,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verified dumps only"
+            "value": "Verified reference copies only"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dumps vérifiés seulement"
+            "value": "Copies de référence vérifiées seulement"
           }
         }
       }
@@ -14268,15 +16621,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld files"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers"
+                }
+              }
+            }
           }
         }
       }
@@ -14287,13 +16664,57 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld of %lld games selected"
+            "value": "%1$lld of %#@n@ selected"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg game"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg games"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld jeux retenus sur %lld"
+            "value": "%#@n@ sur %2$lld"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg jeu retenu"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg jeux retenus"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -14302,15 +16723,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld files unknown to the DAT are hidden"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file unknown to the DAT is hidden"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files unknown to the DAT are hidden"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers inconnus du DAT sont masqués"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier inconnu du DAT est masqué"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers inconnus du DAT sont masqués"
+                }
+              }
+            }
           }
         }
       }
@@ -14353,15 +16798,39 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld files unknown to the DAT, listed after the games"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file unknown to the DAT is shown after the games"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files unknown to the DAT are shown after the games"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers inconnus du DAT, listés après les jeux"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier inconnu du DAT est affiché après les jeux"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers inconnus du DAT sont affichés après les jeux"
+                }
+              }
+            }
           }
         }
       }
@@ -14712,13 +17181,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Images are matched to games by name, in the source folders and the image folders of each project. The types copied to the output are chosen in the Output step."
+            "value": "Images are matched to games by name, in the ROM folders and the image folders of each project. The types to copy are chosen in the Destination step."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les images sont rattachées aux jeux par leur nom, dans les dossiers sources et les dossiers d'images de chaque projet. Les types copiés vers la sortie se choisissent à l'étape Sortie."
+            "value": "Les images sont rattachées aux jeux par leur nom, dans les dossiers de roms et les dossiers d'images de chaque projet. Les types à copier se choisissent à l'étape Destination."
           }
         }
       }
@@ -14763,13 +17232,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Thumbnail column is hidden by default: right-click the table header to show it. Drag the separator between two headers to change a column's width."
+            "value": "To show thumbnails in the list, right-click the table header and tick “Thumbnail”."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La colonne Vignette est masquée par défaut : clic droit sur l'en-tête du tableau pour l'afficher. Faites glisser le séparateur entre deux en-têtes pour changer la largeur d'une colonne."
+            "value": "Pour afficher les vignettes dans la liste, faites un clic droit sur l'en-tête du tableau et cochez « Vignette »."
           }
         }
       }
@@ -14882,13 +17351,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "ScreenScraper also requires developer credentials specific to the application. This version does not contain any: your account cannot be used, and images come from your folders and from libretro-thumbnails. The project README explains how to add them to a build of your own."
+            "value": "This version cannot connect to ScreenScraper yet. Images come from your folders and from libretro-thumbnails."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ScreenScraper exige aussi des identifiants développeur propres à l'application. Cette version n'en contient pas : votre compte ne peut pas servir, et les images viennent de vos dossiers et de libretro-thumbnails. Le README du projet explique comment en ajouter à une version construite soi-même."
+            "value": "Cette version ne peut pas encore se connecter à ScreenScraper. Les images viennent de vos dossiers et de libretro-thumbnails."
           }
         }
       }
@@ -14978,6 +17447,40 @@
         }
       }
     },
+    "settings.screenscraper.unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not available yet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore disponible"
+          }
+        }
+      }
+    },
+    "settings.screenscraper.unavailable.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ScreenScraper may be enabled in a later version. Until then, images come from your folders and from libretro-thumbnails."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ScreenScraper pourra être activé dans une prochaine version. D'ici là, les images viennent de vos dossiers et de libretro-thumbnails."
+          }
+        }
+      }
+    },
     "settings.screenscraper.user": {
       "extractionState": "manual",
       "localizations": {
@@ -15018,13 +17521,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Access lost"
+            "value": "Access lost: choose this folder again"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accès perdu"
+            "value": "Accès perdu : désignez ce dossier à nouveau"
           }
         }
       }
@@ -15103,13 +17606,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder holding your BIOS files, for example the “bios” folder of RetroBat. Read only."
+            "value": "BIOS files are system files that some consoles need. Example: the “bios” folder of RetroBat. The application changes nothing in it."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dossier contenant vos fichiers BIOS, par exemple le dossier « bios » de RetroBat. Lu seulement."
+            "value": "Les BIOS sont des fichiers système dont certaines consoles ont besoin. Exemple : le dossier « bios » de RetroBat. L'application n'y modifie rien."
           }
         }
       }
@@ -15137,13 +17640,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each box accepts its own folders, by button or by drag and drop."
+            "value": "Add at least one ROM folder. BIOS files and images are optional."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chaque cadre reçoit ses propres dossiers, par bouton ou par glisser-déposer."
+            "value": "Ajoutez au moins un dossier de roms. Les BIOS et les images sont facultatifs."
           }
         }
       }
@@ -15239,13 +17742,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optional. The “images” and “videos” folders found inside each source (RetroBat, Batocera) are used automatically. Add here any other folder holding images named after your games: ES-DE downloaded_media/<system>, Skraper output, Progetto-Snaps packs (.zip). Read only."
+            "value": "Optional. Images stored with your ROMs are found automatically. Add another folder here only if your images are elsewhere. They must have the same name as the games."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Facultatif. Les dossiers « images » et « videos » présents dans chaque source (RetroBat, Batocera) sont pris en compte automatiquement. Ajoutez ici tout autre dossier contenant des images nommées comme vos jeux : ES-DE downloaded_media/<système>, sortie de Skraper, packs Progetto-Snaps (.zip). Lecture seule."
+            "value": "Facultatif. Les images rangées avec vos roms sont trouvées automatiquement. Ajoutez ici un autre dossier seulement si vos images sont ailleurs. Elles doivent porter le même nom que les jeux."
           }
         }
       }
@@ -15263,6 +17766,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étape suivante"
+          }
+        }
+      }
+    },
+    "sources.relink": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désigner…"
+          }
+        }
+      }
+    },
+    "sources.relink.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show where this folder is on this Mac, to regain access to it"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indiquer où se trouve ce dossier sur ce Mac, pour en retrouver l'accès"
           }
         }
       }
@@ -15307,13 +17844,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folders holding the ROMs to analyze. Read only: nothing is ever written, moved or deleted there."
+            "value": "The folders that hold your games, including .zip, .7z or .rar files. The application reads them without ever changing anything in them."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dossiers contenant les roms à analyser. Lus seulement : rien n'y est jamais écrit, déplacé ni supprimé."
+            "value": "Les dossiers qui contiennent vos jeux, y compris en .zip, .7z ou .rar. L'application les lit sans jamais rien y modifier."
           }
         }
       }
@@ -15341,13 +17878,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Image folders"
+            "value": "Image folders (optional)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dossiers d'images"
+            "value": "Dossiers d'images (facultatif)"
           }
         }
       }
@@ -15375,13 +17912,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hashes computed in the background, comparison with the DAT and between sources."
+            "value": "Reads your files, then compares them with the DAT to recognize each game."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Calcul des empreintes en arrière-plan, comparaison au DAT et entre sources."
+            "value": "Lecture de vos fichiers, puis comparaison au DAT pour reconnaître chaque jeu."
           }
         }
       }
@@ -15426,13 +17963,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Execution and Report"
+            "value": "Copy and Report"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exécution et rapport"
+            "value": "Copie et rapport"
           }
         }
       }
@@ -15443,13 +17980,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Target folder, frontend profile, format, subfolders, BIOS, then a file-by-file simulation."
+            "value": "Target folder, device or game software, format, subfolders and BIOS, then a file-by-file simulation."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dossier cible, profil de frontend, format, sous-dossiers, BIOS, puis simulation fichier par fichier."
+            "value": "Dossier cible, appareil ou logiciel de jeu, format, sous-dossiers et BIOS, puis simulation fichier par fichier."
           }
         }
       }
@@ -15460,13 +17997,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Output"
+            "value": "Destination"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sortie"
+            "value": "Destination"
           }
         }
       }
@@ -15511,13 +18048,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reference"
+            "value": "Catalog (DAT)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Référence"
+            "value": "Catalogue (DAT)"
           }
         }
       }
@@ -15528,13 +18065,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filters, category exclusions, 1G1R, predefined lists and manual selection."
+            "value": "Filters, exclusions, one version per game (1G1R principle), predefined lists and manual choice."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filtres, exclusions par catégorie, 1G1R, listes prédéfinies et sélection manuelle."
+            "value": "Filtres, exclusions, une version par jeu (principe 1G1R), listes prédéfinies et choix à la main."
           }
         }
       }
@@ -15579,13 +18116,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sources"
+            "value": "My Folders"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sources"
+            "value": "Mes dossiers"
           }
         }
       }
@@ -15658,6 +18195,57 @@
         }
       }
     },
+    "target.conflict.above %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The target folder contains a folder of this project: “%@”. Your original files must stay out of the target. Choose another folder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dossier cible contient un dossier de ce projet : « %@ ». Vos fichiers d'origine doivent rester hors de la cible. Choisissez un autre dossier."
+          }
+        }
+      }
+    },
+    "target.conflict.inside %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The target folder is inside a folder of this project: “%@”. Nothing may be written there. Choose another folder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dossier cible se trouve dans un dossier de ce projet : « %@ ». Rien ne doit y être écrit. Choisissez un autre dossier."
+          }
+        }
+      }
+    },
+    "target.conflict.same %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The same folder cannot be both the target and a folder of this project: “%@”. Nothing may be written there. Choose another folder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le même dossier ne peut pas être à la fois la cible et un dossier de ce projet : « %@ ». Rien ne doit y être écrit. Choisissez un autre dossier."
+          }
+        }
+      }
+    },
     "thumbnailSize.large": {
       "extractionState": "manual",
       "localizations": {
@@ -15705,6 +18293,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Petite"
+          }
+        }
+      }
+    },
+    "undoOutcome.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not be moved"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacement impossible"
+          }
+        }
+      }
+    },
+    "undoOutcome.missing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not found in the target"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introuvable dans la cible"
+          }
+        }
+      }
+    },
+    "undoOutcome.modified": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed since the copy: left in place"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifié depuis la copie : laissé en place"
           }
         }
       }
@@ -16174,13 +18813,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose the machine's catalog (DAT)."
+            "value": "Choose the catalog (DAT) of your console: the official list of its games."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez le catalogue (DAT) de la machine."
+            "value": "Choisissez le catalogue (DAT) de votre console : la liste officielle de ses jeux."
           }
         }
       }
@@ -16259,13 +18898,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to Gestionnaire ROMS"
+            "value": "Welcome to AS-ROMS"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bienvenue dans Gestionnaire ROMS"
+            "value": "Bienvenue dans AS-ROMS"
           }
         }
       }

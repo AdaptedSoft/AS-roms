@@ -92,7 +92,7 @@ public enum CsvExport {
                 record.cloned ? yes : no,
                 record.replacedBackup ?? "",
                 record.isBios ? yes : no,
-                record.error ?? "",
+                record.error ?? record.undoError ?? record.fallbackReason ?? "",
             ]
         }
         return document(headers: headers, rows: rows)

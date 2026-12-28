@@ -219,6 +219,7 @@ public enum ChdWriter {
             let sectorsPerRead = 64
             var remaining = track.frames
             while remaining > 0 {
+                try Task.checkCancellation()
                 let count = min(sectorsPerRead, remaining)
                 guard let data = try source.read(upToCount: count * track.sectorSize), data.count == count * track.sectorSize else {
                     throw ChdWriteError.badFileSize(track.fileURL.lastPathComponent)

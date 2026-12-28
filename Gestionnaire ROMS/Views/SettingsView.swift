@@ -143,6 +143,8 @@ private struct MediaSettingsView: View {
 
 
 /// Identifiants utilisateur ScreenScraper, enregistrés dans le trousseau (NF-11) ; vérification en ligne.
+/// Visible mais grisé tant que l'application est construite sans identifiants développeur (décision du
+/// 25 décembre 2026) : en ajouter dans `Config/Secrets.xcconfig` suffit à le rendre utilisable.
 private struct ScreenScraperSettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var userID = ScreenScraperAccount.userID
@@ -155,6 +157,14 @@ private struct ScreenScraperSettingsView: View {
 
     var body: some View {
         Form {
+            if !developerPresent {
+                Section {
+                    Label("settings.screenscraper.unavailable", systemImage: "clock")
+                    Text("settings.screenscraper.unavailable.hint")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
             Section("settings.screenscraper.account") {
                 TextField("settings.screenscraper.user", text: $userID)
                     .textContentType(.username)
@@ -193,6 +203,7 @@ private struct ScreenScraperSettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
+            .disabled(!developerPresent)
             Section("settings.screenscraper.developer") {
                 if developerPresent {
                     Label("settings.general.credentials.present", systemImage: "checkmark.circle.fill").foregroundStyle(.green)

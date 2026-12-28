@@ -5,19 +5,27 @@ public enum FrontendProfile: String, Codable, Sendable, CaseIterable, Hashable {
     case retrobat
     case batocera
     case esde
+    /// Dossier « retrodeck » : roms/, bios/ et ES-DE/downloaded_media/.
+    case retrodeck
+    /// Carte SD d'un MiSTer FPGA : « games/<cœur>/ ».
+    case mister
+    /// Carte SD d'une Analogue Pocket (openFPGA) : « Assets/<plateforme>/common/ ».
+    case pocket
     /// Aucun profil : les roms vont directement dans le dossier cible.
     case none
 
     /// Dossier des roms sous le dossier cible (« roms/<système>/… »).
     public var romsRoot: String {
         switch self {
-        case .retrobat, .batocera: "roms"
+        case .retrobat, .batocera, .retrodeck: "roms"
         case .esde: "ROMs"
+        case .mister: "games"
+        case .pocket: "Assets"
         case .none: ""
         }
     }
 
-    /// Dossier des BIOS sous le dossier cible (F-15).
+    /// Dossier des BIOS sous le dossier cible (F-15) ; les appareils les rangent avec les jeux (`biosSlots`).
     public var biosRoot: String { "bios" }
 
     /// Noms de dossiers système RetroBat / Batocera (EmulationStation), par préfixe de nom de DAT.
@@ -78,9 +86,10 @@ public enum FrontendProfile: String, Codable, Sendable, CaseIterable, Hashable {
         "GCE - Vectrex": "vectrex",
     ]
 
-    /// Différences ES-DE par rapport aux noms RetroBat.
+    /// Différences ES-DE et RetroDECK par rapport aux noms RetroBat (noms d'`es_systems.xml` d'ES-DE).
     static let esdeOverrides: [String: String] = [
         "gamecube": "gc", "wswan": "wonderswan", "wswanc": "wonderswancolor", "o2em": "odyssey2", "3ds": "n3ds",
+        "sg1000": "sg-1000", "lynx": "atarilynx", "jaguar": "atarijaguar", "cdi": "cdimono1",
     ]
 
     /// Nom du dossier système pour un nom de DAT (préfixe le plus long connu), `nil` si inconnu.
@@ -88,8 +97,12 @@ public enum FrontendProfile: String, Codable, Sendable, CaseIterable, Hashable {
         guard self != .none else { return nil }
         let key = Self.systemFolders.keys.filter { datName.hasPrefix($0) }.max { $0.count < $1.count }
         guard let key, let folder = Self.systemFolders[key] else { return nil }
-        if self == .esde, let override = Self.esdeOverrides[folder] { return override }
-        return folder
+        switch self {
+        case .esde, .retrodeck: return Self.esdeOverrides[folder] ?? folder
+        case .mister: return Self.misterFolders[folder]
+        case .pocket: return Self.pocketFolders[folder]
+        case .retrobat, .batocera, .none: return folder
+        }
     }
 
     /// Dossier système de repli quand le DAT n'est pas dans la table : nom du DAT nettoyé.
@@ -125,13 +138,16 @@ public enum MediaLayout: Sendable, Equatable {
     case esde
     /// Sans profil : `images/<jeu>-<type>.png` sous le dossier cible.
     case flat
+    /// La destination n'affiche pas d'images de jeux (MiSTer, Analogue Pocket).
+    case unsupported
 }
 
 extension FrontendProfile {
     public var mediaLayout: MediaLayout {
         switch self {
         case .retrobat, .batocera: .emulationStation
-        case .esde: .esde
+        case .esde, .retrodeck: .esde
+        case .mister, .pocket: .unsupported
         case .none: .flat
         }
     }
@@ -174,6 +190,8 @@ extension FrontendProfile {
     /// (« roms/nes »), `systemFolder` son nom (« nes »), `gameFile` le nom de fichier du jeu sans extension.
     public func mediaDestination(kind: MediaKind, base: String, systemFolder: String, gameFile: String, fileExtension: String) -> String? {
         switch mediaLayout {
+        case .unsupported:
+            return nil
         case .emulationStation:
             guard let suffix = Self.emulationStationSuffix(for: kind) else { return nil }
             let folder = kind == .video ? "videos" : "images"
@@ -220,8 +238,10 @@ public struct ArcadeOutputSettings: Codable, Sendable, Equatable {
 
 extension FrontendProfile {
     /// Dossier système d'une collection arcade, d'après le cœur du DAT (F-17) : « mame » ou « fbneo ».
+    /// MiSTer ne lit que les archives MAME (« games/mame ») ; la Pocket n'en lit aucune.
     public func arcadeSystemFolder(for source: DatSource) -> String? {
         guard self != .none else { return nil }
+        if self == .pocket || (self == .mister && source == .fbneo) { return nil }
         return source == .fbneo ? "fbneo" : "mame"
     }
 

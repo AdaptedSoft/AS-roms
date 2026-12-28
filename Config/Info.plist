@@ -37,6 +37,26 @@
 	</dict>
 	<key>NSHumanReadableCopyright</key>
 	<string>Licence GPLv3</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.adaptedsoft.gestionnaireroms.projet</string>
+			<key>UTTypeDescription</key>
+			<string>Projet AS-ROMS</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>projetroms</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 	<key>ScreenScraperDevID</key>
 	<string>$(SCREENSCRAPER_DEV_ID)</string>
 	<key>ScreenScraperDevPassword</key>

@@ -39,7 +39,11 @@ struct MainWindowView: View {
             sidebar
         } detail: {
             if let project = openProject {
-                stepContent(for: project)
+                VStack(spacing: 0) {
+                    stepContent(for: project)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    continueBar(for: project)
+                }
                     .navigationTitle(project.name)
                     .navigationSubtitle(Text(project.currentStep.titleKey))
             } else {
@@ -124,6 +128,16 @@ struct MainWindowView: View {
                 }
             }
         }
+        .sheet(item: Binding(
+            get: { model.groupToDelete.map { GroupName(name: $0) } },
+            set: { if $0 == nil { model.groupToDelete = nil } }
+        )) { DeleteGroupSheet(group: $0.name) }
+        .alert("project.import.done.title", isPresented: Binding(
+            get: { model.importNotice != nil },
+            set: { if !$0 { model.importNotice = nil } }
+        ), presenting: model.importNotice) { _ in
+            Button("error.ok") {}
+        } message: { Text($0.message) }
         .alert("error.title", isPresented: Binding(
             get: { model.errorMessage != nil },
             set: { if !$0 { model.errorMessage = nil } }
@@ -158,12 +172,14 @@ struct MainWindowView: View {
                                 Menu {
                                     Button("project.group.rename") { model.groupToRename = group }
                                     Button("project.group.dissolve", role: .destructive) { model.dissolveGroup(group) }
+                                    Button("project.group.delete", role: .destructive) { model.groupToDelete = group }
                                 } label: {
                                     Image(systemName: "ellipsis.circle")
                                 }
                                 .menuStyle(.borderlessButton)
                                 .menuIndicator(.hidden)
                                 .fixedSize()
+                                .accessibilityLabel(Text("a11y.group.actions \(group)"))
                             }
                         }
                     }
@@ -172,16 +188,6 @@ struct MainWindowView: View {
         }
         .toolbar(removing: .sidebarToggle)
         .navigationSplitViewColumnWidth(min: 200, ideal: 240, max: 320)
-        .background {
-            // Étape précédente : raccourci ⌘[ conservé, sans bouton (les flèches prêtaient à confusion).
-            Button("project.previousStep") {
-                if let project = openProject, let previous = project.currentStep.previous {
-                    model.go(to: previous, in: project.id)
-                }
-            }
-            .keyboardShortcut("[", modifiers: .command)
-            .hidden()
-        }
         .onChange(of: openProject.flatMap { model.selectionSession(for: $0.id)?.selectedGame }) { old, new in
             if old == nil, new != nil { showInspector = true }
         }
@@ -265,6 +271,7 @@ struct MainWindowView: View {
                             .frame(width: 14)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(Text(expansion(for: project.id).wrappedValue ? "a11y.project.collapse \(project.name)" : "a11y.project.expand \(project.name)"))
                     projectHeader(project)
                 }
                 if expansion(for: project.id).wrappedValue {
@@ -328,6 +335,7 @@ struct MainWindowView: View {
             .menuIndicator(.hidden)
             .fixedSize()
             .help("project.actions.help")
+            .accessibilityLabel(Text("a11y.project.actions \(project.name)"))
         }
         .contextMenu {
             ProjectActionsMenu(project: project)
@@ -394,6 +402,46 @@ struct MainWindowView: View {
         }
     }
 
+    /// Bouton principal unique (P-02), en bas à droite : même place à chaque étape, nommé d'après l'étape
+    /// suivante. La dernière étape n'en a pas.
+    @ViewBuilder
+    private func continueBar(for project: Project) -> some View {
+        let next = project.currentStep.next
+        let previous = project.currentStep.previous
+        if next != nil || previous != nil {
+            Divider()
+            HStack {
+                if project.currentStep == .sources {
+                    Text("sources.dropHint")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                // Demandé par l'utilisateur : « Retour » juste à gauche de « Continuer ».
+                if let previous {
+                    Button("project.back") { model.go(to: previous, in: project.id) }
+                        .controlSize(.large)
+                        .help("project.previousStep.help")
+                        .keyboardShortcut("[", modifiers: .command)
+                }
+                if let next {
+                    let ready = canCompleteCurrentStep(project)
+                    Button {
+                        model.completeCurrentStep(in: project.id)
+                    } label: {
+                        Text("project.continue \(Text(next.titleKey))")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .disabled(!ready)
+                    .help(ready ? "project.continue.help" : dynamicKey("project.continue.blocked.\(project.currentStep.rawValue)"))
+                    .keyboardShortcut("]", modifiers: .command)
+                }
+            }
+            .padding(12)
+        }
+    }
+
     // MARK: - Barre d'outils
 
     @ToolbarContentBuilder
@@ -407,21 +455,6 @@ struct MainWindowView: View {
                 Label("project.sidebar", systemImage: "sidebar.leading")
             }
             .help("project.sidebar.help")
-        }
-        // Bouton principal unique (P-02) : même place sur les six étapes, nommé d'après l'étape suivante.
-        ToolbarItem(placement: .primaryAction) {
-            if let project = openProject, let next = project.currentStep.next {
-                let ready = canCompleteCurrentStep(project)
-                Button {
-                    model.completeCurrentStep(in: project.id)
-                } label: {
-                    Text("project.continue \(Text(next.titleKey))")
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(!ready)
-                .help(ready ? "project.continue.help" : dynamicKey("project.continue.blocked.\(project.currentStep.rawValue)"))
-                .keyboardShortcut("]", modifiers: .command)
-            }
         }
         ToolbarItem {
             Toggle(isOn: Binding(
@@ -510,6 +543,8 @@ struct ProjectActionsMenu: View {
             Divider()
             Button("project.group.new") { model.projectForNewGroup = project.id }
         }
+        Divider()
+        Button("project.export") { ProjectPanels.export(project.id, model: model) }
         Divider()
         Button("project.delete", role: .destructive) { model.projectToDelete = project.id }
     }

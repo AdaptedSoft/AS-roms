@@ -18,6 +18,16 @@ struct PackImportSummary: Sendable, Equatable {
 }
 
 extension AppModel {
+    /// Un DAT plus ancien que celui de la bibliothèque ne le remplace qu'après confirmation.
+    static func askOlderDat(name: String, existing: String, candidate: String) -> Bool {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "datLibrary.older.title")
+        alert.informativeText = String(localized: "datLibrary.older.message \(name) \(existing) \(candidate)")
+        alert.addButton(withTitle: String(localized: "datLibrary.older.keep"))
+        alert.addButton(withTitle: String(localized: "datLibrary.older.replace"))
+        return alert.runModal() == .alertSecondButtonReturn
+    }
+
     func reloadDats() {
         datRecords = datLibrary.records()
     }
@@ -28,13 +38,17 @@ extension AppModel {
 
     /// Importe un fichier .dat ou .xml choisi par l'utilisateur. Renvoie la fiche importée.
     @discardableResult
-    func importDat(from url: URL) async -> DatRecord? {
+    func importDat(from url: URL, allowOlder: Bool = false) async -> DatRecord? {
         let library = datLibrary
         let result: Result<DatImportOutcome, Error> = await Task.detached {
             let granted = url.startAccessingSecurityScopedResource()
             defer { if granted { url.stopAccessingSecurityScopedResource() } }
-            return Result { try library.importDat(from: url) }
+            return Result { try library.importDat(from: url, allowOlder: allowOlder) }
         }.value
+        if case .failure(DatLibraryError.olderVersion(let name, let existing, let candidate)) = result {
+            guard confirmOlderDat(name, existing, candidate) else { return nil }
+            return await importDat(from: url, allowOlder: true)
+        }
         reloadDats()
         switch result {
         case .success(.added(let record)):
@@ -190,6 +204,7 @@ extension AppModel {
     func selectDat(_ datID: UUID?, for projectID: UUID) {
         guard var project = project(projectID), project.datID != datID else { return }
         project.datID = datID
+        if datID != nil { project.expectedDat = nil }
         if save(project) != nil, let datID, let record = datRecord(datID) {
             log(.datSelected, details: "\(project.name) : \(record.name) — \(record.version)", projectID: projectID)
         }

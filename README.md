@@ -1,8 +1,10 @@
-# Gestionnaire ROMS
+# AS-ROMS
+
+*Formerly “Gestionnaire ROMS” (version 1.0).*
 
 *[Version française](README.fr.md)*
 
-Gestionnaire ROMS is a native macOS application that analyses, sorts and verifies collections of emulator ROMs. It compares the files you own with reference lists (DAT files), helps you choose what to keep, then builds a clean folder ready for a frontend.
+AS-ROMS is a native macOS application that analyses, sorts and verifies collections of emulator ROMs. It compares the files you own with reference lists (DAT files), helps you choose what to keep, then builds a clean folder ready for a frontend.
 
 It ships no game, no BIOS and no DAT file: you only manage files you already own.
 
@@ -11,10 +13,11 @@ It ships no game, no BIOS and no DAT file: you only manage files you already own
 - **Reads several source folders together**, including for the same system, and reports duplicates between them.
 - **Compares your files with DAT files**: No-Intro (cartridge consoles), Redump (disc consoles), MAME, MAME 2003-Plus and FBNeo (arcade), TOSEC (retro computers).
 - **Understands the usual formats**: bare ROMs, `.zip`, `.7z` and `.rar` archives, `.bin/.cue`, `.gdi`, `.ccd`, `.iso` and `.chd`, read without extracting them.
-- **Helps you select**: one game per region (1G1R), categories, saved filters, manual choices.
+- **Helps you select**: one version per game (1G1R principle), categories, saved filters, manual choices.
 - **Handles arcade sets**: set status (complete, partial, missing), parent and BIOS ROMs, rebuilding as non-merged sets.
-- **Builds the output folder** for RetroBat, Batocera, ES-DE / RetroDECK or a plain folder, with optional conversion to `.zip` (TorrentZip), `.7z` or `.chd`.
-- **Finds images** in your own folders, on libretro-thumbnails and, optionally, on ScreenScraper.
+- **Builds the output folder** for RetroBat, Batocera, ES-DE, RetroDECK, MiSTer, Analogue Pocket or a plain folder, with optional conversion to `.zip` (TorrentZip), `.7z` or `.chd`.
+- **Finds images** in your own folders and on libretro-thumbnails.
+- **Exports and imports a project** as a small file, to find it again on another Mac.
 - **Produces reports** in CSV and PDF.
 - **Includes its own help**, in English and French, available offline.
 
@@ -34,7 +37,7 @@ It ships no game, no BIOS and no DAT file: you only manage files you already own
 ## Installing
 
 1. Download the `.dmg` file from the [releases page](https://github.com/AdaptedSoft/AS-roms/releases).
-2. Open it and drag "Gestionnaire ROMS" into the Applications folder.
+2. Open it and drag "AS-ROMS" into the Applications folder.
 3. Eject the disk image.
 
 ### First launch
@@ -43,14 +46,14 @@ The application is not signed by a developer registered with Apple, so macOS ref
 
 1. Launch the application once, then close the macOS message.
 2. Open **System Settings › Privacy & Security**.
-3. Scroll down to the Security section: a line mentions "Gestionnaire ROMS". Click **Open Anyway**.
+3. Scroll down to the Security section: a line mentions "AS-ROMS". Click **Open Anyway**.
 4. Confirm with your password or Touch ID.
 
 The same notice is in the application, under **Help › Installation and First Launch Notes**.
 
 ### Updating
 
-The application never updates itself. Choose **Gestionnaire ROMS › Check for Updates…** to see whether a newer version has been published; it then offers to open the download page in your browser.
+The application never updates itself. Choose **AS-ROMS › Check for Updates…** to see whether a newer version has been published; it then offers to open the download page in your browser.
 
 ## Network access
 
@@ -88,7 +91,7 @@ To use ScreenScraper in your own build, copy `Config/Secrets.example.xcconfig` t
 
 ## Licence
 
-Gestionnaire ROMS is free software, distributed under the [GNU General Public License version 3](LICENSE), without any warranty.
+AS-ROMS is free software, distributed under the [GNU General Public License version 3](LICENSE), without any warranty.
 
 ### Third-party components
 
